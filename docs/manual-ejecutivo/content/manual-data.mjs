@@ -47,6 +47,7 @@ export const manual = {
     {
       id: 'servicios',
       title: 'Servicios: orientar sin diagnosticar',
+      status: 'Pendiente de aprobacion',
       screenshot: 'servicios-desktop.png',
       mobileScreenshot: 'servicios-mobile.png',
       summary: 'La pagina de servicios organiza areas de atencion pediatrica de forma comprensible.',
@@ -54,6 +55,7 @@ export const manual = {
       communicates: 'Claridad sobre los temas que atiende la doctora sin resolver casos clinicos en linea.',
       rationale: 'Las tarjetas ayudan a escanear opciones y permiten ampliar informacion sin saturar la pagina.',
       care: 'Todo alcance medico y descripcion de servicio requiere aprobacion medica antes de produccion.',
+      pendingNote: 'Servicios y alcances permanecen pendientes de aprobacion medica antes de publicarse como contenido final.',
       notes: [
         { n: '01', tag: 'Contenido', text: 'Los nombres de servicios deben mantenerse trazables a contenido aprobado o pendiente.' },
         { n: '02', tag: 'Interaccion', text: 'El detalle de servicio debe ser informativo y conducir a contacto administrativo.' },
@@ -77,6 +79,7 @@ export const manual = {
     {
       id: 'perfil',
       title: 'Perfil: autoridad con cercania',
+      status: 'Pendiente de aprobacion',
       screenshot: 'perfil-desktop.png',
       mobileScreenshot: 'perfil-mobile.png',
       summary: 'La pagina de perfil construye credibilidad profesional sin perder tono humano.',
@@ -84,6 +87,7 @@ export const manual = {
       communicates: 'Formacion, experiencia regional, acompanamiento y actualizacion continua.',
       rationale: 'La mezcla de credenciales y narrativa ayuda a que el equipo comunique autoridad sin frialdad.',
       care: 'Credenciales, registros y afirmaciones de experiencia deben tener evidencia antes de produccion.',
+      pendingNote: 'Credenciales, experiencia y afirmaciones publicas de perfil permanecen pendientes de aprobacion y verificacion.',
       notes: [
         { n: '01', tag: 'Confianza', text: 'Las credenciales deben ser verificables y consistentes en todo el sitio.' },
         { n: '02', tag: 'Narrativa', text: 'Los principios traducen la practica medica a lenguaje entendible para familias.' },
@@ -93,6 +97,7 @@ export const manual = {
     {
       id: 'contacto',
       title: 'Contacto: canales seguros y humanos',
+      status: 'Pendiente de aprobacion',
       screenshot: 'contacto-desktop.png',
       mobileScreenshot: 'contacto-mobile.png',
       summary: 'La pagina de contacto orienta al visitante sin capturar datos clinicos.',
@@ -100,6 +105,7 @@ export const manual = {
       communicates: 'Disponibilidad administrativa con limites claros sobre urgencias e informacion clinica.',
       rationale: 'El contacto se disena como puente humano, no como sistema de atencion automatizada.',
       care: 'No activar telefono, WhatsApp, correo, sede u horario sin datos confirmados y aprobados.',
+      pendingNote: 'Sedes, horarios y canales de contacto quedan pendientes de aprobacion y confirmacion operativa.',
       notes: [
         { n: '01', tag: 'Privacidad', text: 'El aviso clinico debe permanecer visible junto a decisiones de contacto.' },
         { n: '02', tag: 'Operacion', text: 'Los canales dependen de datos reales y responsables humanos.' },
