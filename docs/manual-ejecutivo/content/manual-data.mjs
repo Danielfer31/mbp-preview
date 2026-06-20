@@ -32,12 +32,14 @@ export const manual = {
     {
       id: 'inicio',
       title: 'Inicio: confianza desde el primer vistazo',
+      status: 'Preview en revision',
       screenshot: 'inicio-desktop.png',
       summary: 'La pagina de inicio concentra la identidad, el tono y los accesos principales.',
       shows: 'Hero de marca, llamado a conocer servicios, resumen de confianza, perfil y contacto seguro.',
       communicates: 'Una pediatria profesional, cercana y ordenada, con rutas claras para seguir explorando.',
       rationale: 'El inicio funciona como mapa emocional y funcional: presenta valor, reduce incertidumbre y abre caminos hacia servicios, perfil y contacto.',
       care: 'No convertir el hero en una promesa medica. Mantener el estado de preview cuando haya datos pendientes.',
+      pendingNote: 'Puede resumir servicios, perfil y contacto con datos sujetos a aprobacion.',
       notes: [
         { n: '01', tag: 'Jerarquia', text: 'El primer bloque debe explicar quien es la doctora y por que la experiencia transmite confianza.' },
         { n: '02', tag: 'Accion', text: 'Los CTA deben llevar a exploracion o contacto seguro, no a una agenda no aprobada.' },
@@ -117,12 +119,14 @@ export const manual = {
     {
       id: 'avisos',
       title: 'Avisos: limites que protegen',
+      status: 'Pendiente de aprobacion',
       screenshot: 'avisos-desktop.png',
       summary: 'Los avisos explican reglas de seguridad, privacidad y uso correcto del sitio.',
       shows: 'Lista de mensajes importantes sobre contacto, privacidad, urgencias y contenido informativo.',
       communicates: 'El sitio informa y orienta, pero no reemplaza consulta ni servicios de urgencia.',
       rationale: 'Centralizar avisos ayuda a que marketing y contenido no diluyan mensajes sensibles.',
       care: 'Los avisos clinicos y legales requieren revision humana antes de produccion.',
+      pendingNote: 'Avisos clinicos y legales requieren revision humana antes de produccion.',
       notes: [
         { n: '01', tag: 'Seguridad', text: 'La pagina evita expectativas incorrectas sobre respuesta clinica.' },
         { n: '02', tag: 'Legal', text: 'Los textos deben conservar precision y no suavizarse en exceso.' },
