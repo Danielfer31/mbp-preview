@@ -7,12 +7,37 @@ const screenshotDir = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'assets', 
 const htmlFile = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'build', 'manual.html');
 const pdfFile = path.join(repoRoot, 'output', 'pdf', 'manual-ejecutivo-sitio.pdf');
 const sensitivePageIds = ['inicio', 'servicios', 'detalle-servicio', 'perfil', 'contacto', 'avisos'];
+const allowedSensitiveStatuses = new Set(['Preview en revision', 'Pendiente de aprobacion']);
 
 async function requireFile(file, minSize) {
   const info = await stat(file);
   if (info.size < minSize) {
     throw new Error(`${file} is too small: ${info.size}`);
   }
+}
+
+function esc(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function sectionSlice(html, page, followingPages) {
+  const heading = `<h2>${esc(page.title)}</h2>`;
+  const start = html.indexOf(heading);
+  if (start === -1) {
+    throw new Error(`manual html missing title section for ${page.id}: ${page.title}`);
+  }
+
+  const nextHeadings = followingPages.map((nextPage) => `<h2>${esc(nextPage.title)}</h2>`);
+  const endCandidates = nextHeadings
+    .map((marker) => html.indexOf(marker, start + heading.length))
+    .filter((index) => index !== -1);
+  const end = endCandidates.length > 0 ? Math.min(...endCandidates) : html.length;
+
+  return html.slice(start, end);
 }
 
 const requiredScreenshots = new Set();
@@ -38,6 +63,9 @@ for (const pageId of sensitivePageIds) {
   if (!page.status) {
     throw new Error(`manual page missing status: ${pageId}`);
   }
+  if (!allowedSensitiveStatuses.has(page.status)) {
+    throw new Error(`manual sensitive page has invalid status for ${pageId}: ${page.status}`);
+  }
   if (!page.pendingNote) {
     throw new Error(`manual page missing pendingNote: ${pageId}`);
   }
@@ -56,13 +84,19 @@ for (const expected of [
   }
 }
 
-for (const pageId of sensitivePageIds) {
-  const page = pagesById.get(pageId);
-  if (!html.includes(page.status)) {
-    throw new Error(`manual html missing status for ${pageId}: ${page.status}`);
+const sensitivePages = manual.pages.filter((page) => sensitivePageIds.includes(page.id));
+for (let index = 0; index < sensitivePages.length; index += 1) {
+  const page = sensitivePages[index];
+  const section = sectionSlice(html, page, sensitivePages.slice(index + 1));
+
+  if (!section.includes(`<h2>${esc(page.title)}</h2>`)) {
+    throw new Error(`manual html missing title inside section for ${page.id}: ${page.title}`);
   }
-  if (!html.includes(page.pendingNote)) {
-    throw new Error(`manual html missing pending note for ${pageId}: ${page.pendingNote}`);
+  if (!section.includes(esc(page.status))) {
+    throw new Error(`manual html missing status inside section for ${page.id}: ${page.status}`);
+  }
+  if (!section.includes(esc(page.pendingNote))) {
+    throw new Error(`manual html missing pending note inside section for ${page.id}: ${page.pendingNote}`);
   }
 }
 
