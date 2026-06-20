@@ -2,6 +2,7 @@ import { chromium, devices } from '@playwright/test';
 import { mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { manual } from '../docs/manual-ejecutivo/content/manual-data.mjs';
 
 const repoRoot = process.cwd();
 const defaultPreviewPaths = [
@@ -11,6 +12,8 @@ const defaultPreviewPaths = [
 ].filter(Boolean);
 
 const outputDir = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'assets', 'screenshots');
+const desktop = { width: 1440, height: 1000 };
+const mobile = devices['Pixel 5'].viewport;
 
 async function firstExisting(paths) {
   for (const candidate of paths) {
@@ -81,14 +84,41 @@ async function capture(page, previewFile, target, filename, viewport) {
 }
 
 async function captureServiceDetail(page, previewFile) {
-  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.setViewportSize(desktop);
   await openPreview(page, previewFile);
   await goTo(page, 'servicios');
 
   const firstService = page.locator('#page-servicios article[data-service]').first();
   await firstService.click();
   await page.waitForTimeout(600);
-  await captureActivePage(page, 'detalle-servicio-desktop.png');
+  const detailPage = manual.pages.find((entry) => entry.id === 'detalle-servicio');
+  await captureActivePage(page, detailPage?.screenshot ?? 'detalle-servicio-desktop.png');
+}
+
+function getCaptureTasks() {
+  return manual.pages.flatMap((entry) => {
+    const tasks = [];
+
+    if (entry.screenshot) {
+      tasks.push({
+        pageId: entry.id,
+        filename: entry.screenshot,
+        viewport: desktop,
+        mode: entry.id === 'detalle-servicio' ? 'service-detail' : 'default',
+      });
+    }
+
+    if (entry.mobileScreenshot) {
+      tasks.push({
+        pageId: entry.id,
+        filename: entry.mobileScreenshot,
+        viewport: mobile,
+        mode: 'default',
+      });
+    }
+
+    return tasks;
+  });
 }
 
 async function main() {
@@ -97,19 +127,14 @@ async function main() {
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ deviceScaleFactor: 1 });
+  for (const task of getCaptureTasks()) {
+    if (task.mode === 'service-detail') {
+      await captureServiceDetail(page, previewFile);
+      continue;
+    }
 
-  const desktop = { width: 1440, height: 1000 };
-  const mobile = devices['Pixel 5'].viewport;
-
-  await capture(page, previewFile, 'inicio', 'inicio-desktop.png', desktop);
-  await capture(page, previewFile, 'servicios', 'servicios-desktop.png', desktop);
-  await capture(page, previewFile, 'servicios', 'servicios-mobile.png', mobile);
-  await captureServiceDetail(page, previewFile);
-  await capture(page, previewFile, 'perfil', 'perfil-desktop.png', desktop);
-  await capture(page, previewFile, 'perfil', 'perfil-mobile.png', mobile);
-  await capture(page, previewFile, 'contacto', 'contacto-desktop.png', desktop);
-  await capture(page, previewFile, 'contacto', 'contacto-mobile.png', mobile);
-  await capture(page, previewFile, 'avisos', 'avisos-desktop.png', desktop);
+    await capture(page, previewFile, task.pageId, task.filename, task.viewport);
+  }
 
   await browser.close();
   console.log(`[manual] screenshots written to ${outputDir}`);
