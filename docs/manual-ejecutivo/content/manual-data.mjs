@@ -65,12 +65,14 @@ export const manual = {
     {
       id: 'detalle-servicio',
       title: 'Detalle de servicio: profundidad controlada',
+      status: 'Pendiente de aprobacion',
       screenshot: 'detalle-servicio-desktop.png',
       summary: 'El detalle permite explicar un servicio sin romper los limites clinicos del sitio.',
       shows: 'Titulo del servicio, icono, introduccion, bloques informativos y aviso administrativo.',
       communicates: 'Informacion suficiente para entender el area, con recordatorio de aprobacion y contacto humano.',
       rationale: 'Separar el detalle evita sobrecargar las tarjetas y mejora la comprension por tema.',
       care: 'No incluir recomendaciones personalizadas, sintomas interpretados ni rutas de triage.',
+      pendingNote: 'El detalle y el alcance del servicio permanecen pendientes de aprobacion medica antes de produccion.',
       notes: [
         { n: '01', tag: 'Estado', text: 'El rotulo de borrador protege contenido pendiente de aprobacion.' },
         { n: '02', tag: 'Privacidad', text: 'El aviso recuerda que el contacto no debe recibir informacion clinica.' },
