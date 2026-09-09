@@ -1,0 +1,221 @@
+{
+  "source": "Versión pública vigente en https://c366fdee.consultorio-mbp.pages.dev/ consultada el 2026-09-09",
+  "hero": {
+    "eyebrow": "Pediatría integral",
+    "title": "Desde antes de nacer, acompañando cada etapa de crecimiento hasta los 18 años de edad.",
+    "body": "Cuidamos la salud de tus hijos desde el embarazo y durante todas las etapas de su crecimiento y desarrollo. Consultas sin afán, con tiempo para escuchar, una valoración clínica completa y un plan diseñado especialmente para tu familia.",
+    "image": {
+      "src": "/assets/growth-02-exploring.webp",
+      "alt": "Bebé sentado jugando con juguetes de madera"
+    },
+    "primaryCta": {
+      "label": "Agendar cita",
+      "href": "#agendar"
+    },
+    "secondaryCta": {
+      "label": "Conocé a la Dra. Pacheco",
+      "href": "#dra"
+    }
+  },
+  "pillars": {
+    "eyebrow": "El recorrido que acompañamos",
+    "title": "Cómo puedo acompañar a tu familia",
+    "intro": "Acompañamos a cada niño desde antes de nacer y durante todas las etapas de su crecimiento y desarrollo. Cada consulta es una oportunidad para cuidar el presente y proteger el futuro.",
+    "items": [
+      {
+        "title": "Prevención y atención",
+        "body": "Atención desde el último trimestre del embarazo y durante los primeros días de vida.",
+        "icon": "heart"
+      },
+      {
+        "title": "Neurodesarrollo y crianza respetuosa",
+        "body": "Desarrollo, comportamiento y emociones con una mirada respetuosa para cada familia.",
+        "icon": "brain"
+      },
+      {
+        "title": "Acompañamiento familiar",
+        "body": "Un espacio para que la familia comprenda, participe y se sienta acompañada en el camino.",
+        "icon": "family"
+      },
+      {
+        "title": "Nutrición y microbiota infantil",
+        "body": "Lactancia, alimentación complementaria y salud intestinal entendidas como parte del cuidado integral.",
+        "icon": "apple"
+      }
+    ]
+  },
+  "profile": {
+    "eyebrow": "Pediatra integral",
+    "name": "Dra. María Bernarda Pacheco",
+    "paragraphs": [
+      "La salud de un niño comienza mucho antes de su nacimiento. Acompaño a cada familia desde el embarazo y durante todas las etapas de crecimiento y desarrollo.",
+      "Mi propósito es ayudarte a comprender la salud de tu hijo, prevenir cuando sea posible y detectar oportunamente cualquier alteración.",
+      "Busco encontrar la causa de los problemas de salud, no solamente aliviar sus síntomas. Comprender el origen ayuda a tomar mejores decisiones.",
+      "Sin afán y con tiempo para escuchar: una valoración clínica completa, explicaciones claras y un plan diseñado para tu familia."
+    ],
+    "quote": "Los niños solo tienen una infancia. Cuidémosla juntos.",
+    "stats": "+30 años de experiencia · Pediatría · Neurodesarrollo"
+  },
+  "services": {
+    "eyebrow": "Servicios especializados",
+    "title": "Atención pensada para cada etapa",
+    "items": [
+      {
+        "title": "Prevención y atención",
+        "description": "Atención desde el último trimestre del embarazo y durante los primeros días de vida.",
+        "detail": "Atención al recién nacido"
+      },
+      {
+        "title": "Primeros días de vida",
+        "description": "Acompañamiento cercano para resolver dudas y cuidar el inicio de la vida en familia.",
+        "detail": "Cuidados, tamizajes y lactancia"
+      },
+      {
+        "title": "Creciendo sanos",
+        "description": "Seguimiento del crecimiento y desarrollo en cada etapa hasta los 18 años de edad.",
+        "detail": "Control de crecimiento"
+      },
+      {
+        "title": "Alimentación y nutrición",
+        "description": "Lactancia materna, alimentación complementaria y una relación tranquila con la comida.",
+        "detail": "Nutrición pediátrica"
+      },
+      {
+        "title": "Sueño y descanso",
+        "description": "Orientación para construir rutinas de descanso que acompañen el bienestar familiar.",
+        "detail": "Hábitos y descanso"
+      },
+      {
+        "title": "Intestino y microbiota",
+        "description": "Alimentación y salud intestinal entendidas como parte del cuidado integral.",
+        "detail": "Salud digestiva"
+      },
+      {
+        "title": "Neurodesarrollo y crianza respetuosa",
+        "description": "Desarrollo, comportamiento y emociones con una mirada respetuosa para cada familia.",
+        "detail": "Conducta y desarrollo"
+      },
+      {
+        "title": "Acompañamiento familiar",
+        "description": "Un espacio para que la familia comprenda, participe y se sienta acompañada en el camino.",
+        "detail": "Consulta pediátrica general"
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Familias",
+    "title": "Lo que cuentan las familias",
+    "items": [
+      {
+        "quote": "Fue la primera consulta en la que no sentí que nos apuraban. Nos explicó todo dos veces, sin hacernos sentir que hacíamos preguntas tontas.",
+        "attribution": "Lucía Fernández · mamá de Mateo, 3 años"
+      },
+      {
+        "quote": "Llegamos con dos años de asma y ningún plan claro. Hoy mi hija sabe qué hacer y no volvimos a la guardia.",
+        "attribution": "Diego Ramírez · papá de Emma, 8 años"
+      },
+      {
+        "quote": "Como padres primerizos estábamos aterrados. Respondió mensajes durante esas primeras semanas y eso cambió todo.",
+        "attribution": "Carolina Ortiz · mamá de Julián, 5 meses"
+      },
+      {
+        "quote": "Escuchó a mi hijo antes que a mí. Tiene nueve años y por primera vez salió de una consulta sintiéndose escuchado.",
+        "attribution": "Valeria Sosa · mamá de Tomás, 9 años"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Antes de la primera consulta",
+    "title": "Preguntas frecuentes",
+    "intro": "Si tu duda no está acá, escribinos y la respondemos antes de que agendes.",
+    "items": [
+      {
+        "question": "¿Acompañan a la familia desde el embarazo?",
+        "answer": "Sí. La consulta empieza incluso antes del nacimiento: durante el último trimestre del embarazo preparo a los futuros padres resolviendo dudas sobre el nacimiento, la lactancia, el alojamiento conjunto y los primeros días. Además, contamos con un equipo especializado en lactancia materna que da acompañamiento cercano desde el nacimiento."
+      },
+      {
+        "question": "¿Cuánto dura una consulta?",
+        "answer": "Entre 40 y 45 minutos. Las primeras consultas suelen tomar una hora completa, porque ahí construimos la historia de tu hijo."
+      },
+      {
+        "question": "¿Atienden por medicina prepagada o póliza de salud?",
+        "answer": "Sí. Recibimos pacientes particulares y también atendemos a quienes cuentan con pólizas de salud o medicina prepagada. Para organizar la agenda, damos prioridad a los pacientes particulares. Si cuentas con un plan de salud, escribinos por WhatsApp para confirmar la disponibilidad y las condiciones de atención. En las consultas particulares entregamos factura para que puedas solicitar el reintegro correspondiente."
+      },
+      {
+        "question": "¿Qué llevo a la primera consulta?",
+        "answer": "La libreta de vacunación, estudios previos si los hay y una lista escrita de tus preguntas: ayuda más de lo que parece."
+      },
+      {
+        "question": "¿Hay consultas a distancia?",
+        "answer": "Sí, para seguimientos y revisión de resultados. La primera consulta y todo lo que requiera examen físico es presencial."
+      },
+      {
+        "question": "¿Y si surge algo urgente entre consultas?",
+        "answer": "Las familias en seguimiento tienen un canal directo para dudas en horario de consultorio. Ante una emergencia siempre dirigirse a la guardia más cercana."
+      }
+    ]
+  },
+  "office": {
+    "eyebrow": "Consultorio · Barranquilla",
+    "title": "Nuestro consultorio",
+    "summary": "Centro Empresarial Las Américas · 6.º piso · Oficina 619. Vigilancia, ascensor y parqueaderos.",
+    "address": [
+      "Centro Empresarial Las Américas",
+      "6.º piso · Oficina 619",
+      "Vigilancia · Ascensor · Parqueaderos"
+    ],
+    "hours": [
+      { "day": "Lunes", "time": "Tarde · 2:00 – 6:00 p.m." },
+      { "day": "Martes", "time": "Mañana · 8:30 a.m. – 12:30 p.m." },
+      { "day": "Miércoles", "time": "Tarde · 2:00 – 6:00 p.m." },
+      { "day": "Viernes", "time": "Mañana · 8:30 a.m. – 12:30 p.m." }
+    ],
+    "map": {
+      "src": "/assets/consultorio-map.webp",
+      "alt": "Mapa de ubicación del consultorio en Barranquilla"
+    },
+    "mapLink": {
+      "label": "Cómo llegar al consultorio en Google Maps",
+      "href": "https://www.google.com/maps/dir/?api=1&destination=Centro+Empresarial+Las+Am%C3%A9ricas%2C+Barranquilla%2C+Colombia"
+    },
+    "whatsapp": {
+      "label": "Escribir por WhatsApp",
+      "href": "https://wa.me/573243363349"
+    }
+  },
+  "appointment": {
+    "eyebrow": "Reservar un espacio",
+    "title": "Agenda tu cita",
+    "body": "Escribinos por WhatsApp para confirmar disponibilidad y coordinar tu consulta.",
+    "notice": "No envíe información clínica por este canal. Ante una emergencia, diríjase a la guardia más cercana.",
+    "image": {
+      "src": "/assets/contact-us.webp",
+      "alt": "Mano de un bebé sobre una manta suave"
+    },
+    "cta": {
+      "label": "Escribir por WhatsApp",
+      "href": "https://wa.me/573243363349"
+    },
+    "form": {
+      "title": "Cuéntanos cómo agendar",
+      "intro": "Completa estos datos administrativos y continúa por WhatsApp.",
+      "nameLabel": "Nombre de quien agenda",
+      "namePlaceholder": "Tu nombre",
+      "contactLabel": "Teléfono de contacto",
+      "contactPlaceholder": "300 000 0000",
+      "coverageLabel": "Modalidad de atención",
+      "coverageOptions": [
+        { "value": "particular", "label": "Paciente particular" },
+        { "value": "prepaid", "label": "Medicina prepagada" },
+        { "value": "policy", "label": "Póliza de salud" }
+      ],
+      "scheduleLabel": "Horario preferido",
+      "scheduleOptions": [
+        { "value": "morning", "label": "En la mañana" },
+        { "value": "afternoon", "label": "En la tarde" }
+      ],
+      "submitLabel": "Continuar por WhatsApp",
+      "notice": "No incluyas síntomas, diagnósticos ni documentos médicos. Este formulario es solo para coordinar la cita."
+    }
+  }
+}

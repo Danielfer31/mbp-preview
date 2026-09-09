@@ -68,7 +68,8 @@
      Fallback: sans-serif del sistema
      ------------------------------------------------------------------ */
 
-  --font-sans: 'Josefin Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
 
   /** Pesos */
   --font-thin:    100;

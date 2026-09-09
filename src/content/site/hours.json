@@ -1,8 +1,8 @@
 [
   {
     "id": "PH-PUBLIC-HOURS",
-    "value": "Horario pendiente de confirmacion",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-O02 verificar"
+    "value": "Lunes y miércoles: 2:00 – 6:00 p.m.; martes y viernes: 8:30 a.m. – 12:30 p.m.",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   }
 ]

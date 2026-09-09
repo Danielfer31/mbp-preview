@@ -1,14 +1,14 @@
 [
   {
     "id": "PH-ADDRESS",
-    "value": "Informacion disponible proximamente",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-I05 verificar"
+    "value": "Centro Empresarial Las Américas · 6.º piso · Oficina 619",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-CITY",
-    "value": "Barranquilla, pendiente de confirmacion final",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-I04 pendiente doctora"
+    "value": "Barranquilla, Colombia",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   }
 ]

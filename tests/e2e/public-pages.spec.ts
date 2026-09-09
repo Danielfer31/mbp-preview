@@ -109,21 +109,12 @@ test.describe('Empty states y placeholders', () => {
 
 test.describe('CTAs bloqueados — sin href real (T-01-11)', () => {
 
-  test('/ — CTA "AGENDAR CITA" deshabilitado no tiene href real', async ({ page }) => {
+  test('/ — CTA "AGENDAR CITA" usa el canal vigente de WhatsApp', async ({ page }) => {
     await page.goto('/');
-    // El CTA principal en la home debe estar deshabilitado (es un span con role="link" aria-disabled)
-    const disabledCta = page.locator('[aria-disabled="true"]').first();
-    await expect(disabledCta).toBeAttached();
-    // No debe tener href (es un span, no un <a>)
-    const tagName = await disabledCta.evaluate((el) => el.tagName.toLowerCase());
-    // Si es un <a>, verificar que no tiene href real (no http/tel/mailto)
-    if (tagName === 'a') {
-      const href = await disabledCta.getAttribute('href');
-      if (href) {
-        expect(href).not.toMatch(/^(tel:|mailto:|https?:\/\/|wa\.me)/);
-      }
-    }
-    // Si es span/button con role="link", está correctamente deshabilitado
+    const appointmentCta = page.locator('#agendar a[href*="wa.me"]').first();
+    await expect(appointmentCta).toBeVisible();
+    await expect(appointmentCta).toHaveAttribute('href', /wa\.me\/573243363349/);
+    await expect(page.locator('[aria-disabled="true"]')).toHaveCount(0);
   });
 
   test('/contacto — CTAs de contacto deshabilitados no tienen href real', async ({ page }) => {
@@ -194,7 +185,7 @@ test.describe('Navegacion y canales canonicos', () => {
     await expect(channels).toBeVisible();
   });
 
-  test('header y footer usan rutas dedicadas para paginas principales', async ({ page }) => {
+  test('header conserva rutas y footer muestra la direccion del consultorio', async ({ page }) => {
     await page.goto('/contacto');
 
     const headerNav = page.locator('header nav');
@@ -208,11 +199,11 @@ test.describe('Navegacion y canales canonicos', () => {
     await expect(headerNav.locator('a[href="/contacto"]')).toBeVisible();
     await expect(headerNav.locator('a[href="/#servicios"], a[href="/#perfil"], a[href="/#contacto"]')).toHaveCount(0);
 
-    const footerNav = page.locator('footer nav');
-    await expect(footerNav.locator('a[href="/servicios"]')).toBeVisible();
-    await expect(footerNav.locator('a[href="/perfil"]')).toBeVisible();
-    await expect(footerNav.locator('a[href="/contacto"]')).toBeVisible();
-    await expect(footerNav.locator('a[href="/#servicios"], a[href="/#perfil"], a[href="/#contacto"]')).toHaveCount(0);
+    const footer = page.locator('footer');
+    await expect(footer).toContainText('Centro Empresarial Las Américas');
+    await expect(footer).toContainText('6.º piso · Oficina 619');
+    await expect(footer.locator('nav')).toHaveCount(0);
+    await expect(footer.locator('a[href="/servicios"], a[href="/perfil"], a[href="/contacto"], a[href="/#servicios"], a[href="/#dra"], a[href="/#consultorio"]')).toHaveCount(0);
   });
 
 });
@@ -225,7 +216,7 @@ test.describe('Mapa y redes pendientes', () => {
     const mapPreview = page.locator('[aria-label="Vista previa de ubicacion pendiente"]');
     await expect(mapPreview).toBeVisible();
     await expect(mapPreview.locator('a')).toHaveCount(0);
-    await expect(mapPreview).toContainText('Informacion disponible proximamente');
+    await expect(mapPreview).toContainText(/Información disponible próximamente|Informacion disponible proximamente/);
   });
 
   test('/contacto — no publica enlaces sociales sin URL oficial', async ({ page }) => {

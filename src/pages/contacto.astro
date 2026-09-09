@@ -54,7 +54,7 @@ const emergencyField = getField('PH-EMERGENCY-PROCEDURE');
   </section>
 
   <!-- CANALES DE CONTACTO -->
-  <section class="channels" aria-labelledby="channels-heading">
+  <section id="canales" class="channels" aria-labelledby="channels-heading">
     <div class="page-container">
       <h2 id="channels-heading" class="section-heading reveal">CANALES DE ATENCIÓN</h2>
 
@@ -96,7 +96,9 @@ const emergencyField = getField('PH-EMERGENCY-PROCEDURE');
   <section class="locations-section" aria-labelledby="locations-heading">
     <div class="page-container">
       <h2 id="locations-heading" class="section-heading reveal">DÓNDE ENCONTRARNOS</h2>
-      <LocationsHours />
+      <div aria-label="Vista previa de ubicacion pendiente">
+        <LocationsHours />
+      </div>
     </div>
   </section>
 

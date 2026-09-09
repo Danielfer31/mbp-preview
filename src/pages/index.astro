@@ -1,483 +1,392 @@
 ---
-/**
- * index.astro — Página de inicio
- *
- * Hero con nombre/propuesta aprobada y CTA.
- * Lee datos del contenido estructurado via getCollection.
- * NO hardcodea afirmaciones médicas.
- */
-
+import data from '../content/landing/home.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PlaceholderNotice from '../components/PlaceholderNotice.astro';
-import { getCollection } from 'astro:content';
-import { BLOCKING_PLACEHOLDER_IDS } from '../lib/placeholders';
 import SplashScreen from '../components/SplashScreen.astro';
 
-const profileEntries = await getCollection('profile');
-const profileFields = profileEntries.flatMap((e) => e.data);
-
-function getField(id: string) {
-  return profileFields.find((f) => f.id === id);
-}
-
-const nameField = getField('PH-PUBLIC-NAME');
-const titleField = getField('PH-PROFESSIONAL-TITLE');
-
-/** El nombre público no es bloqueante — se puede mostrar con la advertencia de pendiente */
-const doctorName = nameField?.value ?? 'Dra. María Bernarda Pacheco Martelo';
-const isNamePending = nameField?.status !== 'aprobado';
-
-/** El título profesional es bloqueante */
-const isTitleBlocking = BLOCKING_PLACEHOLDER_IDS.includes('PH-PROFESSIONAL-TITLE' as any);
-const professionalTitle =
-  !isTitleBlocking && titleField?.status === 'aprobado' ? titleField.value : null;
+const iconPaths: Record<string, string> = {
+  heart: '<path d="M12 20s-7-4.35-7-9.1A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.9C19 15.65 12 20 12 20Z" />',
+  brain: '<path d="M9.5 5.2a3 3 0 0 0-5.2 2.1 3.2 3.2 0 0 0 .5 1.7A3.6 3.6 0 0 0 6.5 16a3.1 3.1 0 0 0 5.5 1.9V6.8a3 3 0 0 0-2.5-1.6Z" /><path d="M14.5 5.2a3 3 0 0 1 5.2 2.1 3.2 3.2 0 0 1-.5 1.7 3.6 3.6 0 0 1-1.7 7 3.1 3.1 0 0 1-5.5 1.9V6.8a3 3 0 0 1 2.5-1.6Z" />',
+  family: '<circle cx="8" cy="8" r="2.5" /><circle cx="16" cy="8" r="2.5" /><path d="M3.5 18c.3-2.7 1.8-4.2 4.5-4.2s4.2 1.5 4.5 4.2M11.5 18c.3-2.7 1.8-4.2 4.5-4.2s4.2 1.5 4.5 4.2" />',
+  apple: '<path d="M12 7.5c-2-2.2-5.5-.8-5.5 2.6 0 3.5 2.3 7.4 5.5 7.4s5.5-3.9 5.5-7.4c0-3.4-3.5-4.8-5.5-2.6Z" /><path d="M12 7c-.3-2.3 1.1-3.8 3-4.5M12 5.5c-1.4-1.3-3-1.5-4.3-.9" />',
+} as const;
 ---
 
 <BaseLayout
-  title="Dra. María Bernarda Pacheco Martelo — Pediatra"
-  description="Sitio profesional de medicina pediátrica en Barranquilla. Información en proceso de verificación."
+  title="Dra. María Bernarda Pacheco · Pediatría integral"
+  description={data.hero.body}
   robots="noindex, nofollow"
   currentPath="/"
 >
-  <!-- HERO: fondo lavanda, nombre y propuesta aprobada -->
-  <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero__content">
-      {isNamePending && (
-        <PlaceholderNotice
-          message="El nombre profesional está pendiente de verificación final."
-          placeholderId="PH-PUBLIC-NAME"
-        />
-      )}
-
-      <p class="hero__eyebrow">PEDIATRÍA</p>
-
-      <h1 id="hero-heading" class="hero__title">{doctorName}</h1>
-
-      {professionalTitle ? (
-        <p class="hero__subtitle">{professionalTitle}</p>
-      ) : (
-        <p class="hero__subtitle hero__subtitle--pending">
-          Especialista en pediatría
-        </p>
-      )}
-
-      <div class="hero__cta-group">
-        <!-- CTA principal: deshabilitado hasta verificar contacto (WEB-10) -->
-        <span
-          role="link"
-          aria-disabled="true"
-          title="Este enlace estará disponible cuando se confirme la información de contacto."
-          class="btn btn--primary btn--disabled"
-        >
-          AGENDAR CITA
-        </span>
-
-        <a href="/perfil" class="btn btn--outline">
-          CONOCER MÁS
-        </a>
+  <section id="hero" class="landing-band hero-band" data-band aria-labelledby="hero-heading">
+    <div class="hero-band__inner page-shell">
+      <div class="hero-band__copy">
+        <p class="eyebrow">{data.hero.eyebrow}</p>
+        <h1 id="hero-heading">{data.hero.title}</h1>
+        <p class="hero-band__body">{data.hero.body}</p>
+        <div class="hero-band__actions">
+          <a class="button button--primary" href={data.hero.primaryCta.href}>{data.hero.primaryCta.label}</a>
+          <a class="button button--outline" href={data.hero.secondaryCta.href}>{data.hero.secondaryCta.label}</a>
+        </div>
       </div>
-
-      <p class="hero__disclaimer">
-        No envíe información clínica por este canal.
-      </p>
+      <figure class="hero-band__media">
+        <img src={data.hero.image.src} alt={data.hero.image.alt} width="900" height="1100" fetchpriority="high" />
+      </figure>
     </div>
   </section>
 
-  <!-- PILARES: valores confirmados del branding MBP -->
-  <section class="pillars" aria-labelledby="pillars-heading">
-    <div class="pillars__container">
-      <p class="pillars__eyebrow reveal">PEDIATRÍA CON EXPERIENCIA</p>
-      <h2 id="pillars-heading" class="pillars__statement reveal" style="--reveal-delay: 100ms">
-        CUIDADO INTEGRAL CENTRADO EN EL BIENESTAR DEL NIÑO Y SU FAMILIA
-      </h2>
-
-      <ul class="pillars__list" role="list">
-        <li class="pillars__item reveal" style="--reveal-delay: 0ms">
-          <div class="pillars__circle" aria-hidden="true"></div>
-          <span class="pillars__label">PREVENCIÓN Y PROMOCIÓN DE LA SALUD</span>
-        </li>
-        <li class="pillars__item reveal" style="--reveal-delay: 120ms">
-          <div class="pillars__circle" aria-hidden="true"></div>
-          <span class="pillars__label">NEURODESARROLLO Y CRIANZA RESPETUOSA</span>
-        </li>
-        <li class="pillars__item reveal" style="--reveal-delay: 240ms">
-          <div class="pillars__circle" aria-hidden="true"></div>
-          <span class="pillars__label">ACOMPAÑAMIENTO INTEGRAL DE LA FAMILIA</span>
-        </li>
-        <li class="pillars__item reveal" style="--reveal-delay: 360ms">
-          <div class="pillars__circle" aria-hidden="true"></div>
-          <span class="pillars__label">NUTRICIÓN Y MICROBIOTA INFANTIL</span>
-        </li>
+  <section id="enfoque" class="landing-band pillars-band" data-band aria-labelledby="pillars-heading">
+    <div class="page-shell pillars-band__inner">
+      <p class="eyebrow">{data.pillars.eyebrow}</p>
+      <h2 id="pillars-heading">{data.pillars.title}</h2>
+      <p class="section-intro">{data.pillars.intro}</p>
+      <ul class="pillar-grid" role="list">
+        {data.pillars.items.map((item) => (
+          <li class="pillar-card">
+            <span class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={iconPaths[item.icon]} />
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta-final" aria-labelledby="cta-final-heading">
-    <div class="cta-final__content">
-      <h2 id="cta-final-heading" class="cta-final__title reveal">¿TIENES DUDAS SOBRE LA SALUD DE TU BEBÉ?</h2>
-      <p class="cta-final__body reveal" style="--reveal-delay: 150ms">
-        Cuando estés lista, estaremos disponibles para acompañarte.
-      </p>
-      <a href="/contacto#canales" class="btn btn--outline-light reveal" style="--reveal-delay: 300ms">
-        VER FORMAS DE CONTACTO
-      </a>
+  <section id="dra" class="landing-band profile-band" data-band aria-labelledby="profile-heading">
+    <div class="page-shell profile-band__inner">
+      <div class="profile-band__visual" aria-label="Identidad de la pediatra">
+        <span class="profile-band__visual-mark" aria-hidden="true">MBP</span>
+        <span class="profile-band__visual-caption">{data.profile.eyebrow}</span>
+      </div>
+      <div class="profile-band__copy">
+        <p class="eyebrow">{data.profile.eyebrow}</p>
+        <h2 id="profile-heading">{data.profile.name}</h2>
+        {data.profile.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <blockquote>«{data.profile.quote}»</blockquote>
+        <p class="profile-band__stats">{data.profile.stats}</p>
+      </div>
     </div>
   </section>
 
-  <!-- SPLASH SCREEN — visible solo en primera visita por sesión -->
+  <section id="servicios" class="landing-band services-band" data-band aria-labelledby="services-heading">
+    <div class="page-shell">
+      <p class="eyebrow">{data.services.eyebrow}</p>
+      <h2 id="services-heading">{data.services.title}</h2>
+      <ul class="services-grid" role="list">
+        {data.services.items.map((service) => (
+          <li class="service-card">
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <span>{service.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="familias" class="landing-band testimonials-band" data-band aria-labelledby="testimonials-heading">
+    <div class="page-shell">
+      <p class="eyebrow">{data.testimonials.eyebrow}</p>
+      <div class="testimonials-band__heading-row">
+        <h2 id="testimonials-heading">{data.testimonials.title}</h2>
+        <span class="testimonials-band__mark" aria-hidden="true">← →</span>
+      </div>
+      <ul class="testimonials-grid" role="list">
+        {data.testimonials.items.map((testimonial) => (
+          <li class="testimonial-card">
+            <p>«{testimonial.quote}»</p>
+            <span>{testimonial.attribution}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="landing-band faq-band" data-band aria-labelledby="faq-heading">
+    <div class="page-shell faq-band__inner">
+      <div class="faq-band__heading">
+        <p class="eyebrow">{data.faq.eyebrow}</p>
+        <h2 id="faq-heading">{data.faq.title}</h2>
+        <p>{data.faq.intro}</p>
+      </div>
+      <div class="faq-list">
+        {data.faq.items.map((item) => (
+          <details>
+            <summary>{item.question}<span aria-hidden="true">+</span></summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="consultorio" class="landing-band office-band" data-band aria-labelledby="office-heading">
+    <div class="page-shell office-band__inner">
+      <div class="office-band__map">
+        <img src={data.office.map.src} alt={data.office.map.alt} width="900" height="650" loading="lazy" />
+        <a href={data.office.mapLink.href} target="_blank" rel="noreferrer">{data.office.mapLink.label}</a>
+      </div>
+      <div class="office-band__copy">
+        <p class="eyebrow">{data.office.eyebrow}</p>
+        <h2 id="office-heading">{data.office.title}</h2>
+        <p>{data.office.summary}</p>
+        <div class="office-band__details">
+          <div>
+            <span class="detail-label">Dirección</span>
+            {data.office.address.map((line) => <span>{line}</span>)}
+          </div>
+          <div>
+            <span class="detail-label">Horarios de consulta</span>
+            {data.office.hours.map((slot) => <span><strong>{slot.day}</strong> {slot.time}</span>)}
+          </div>
+        </div>
+        <a class="text-link" href={data.office.whatsapp.href} target="_blank" rel="noreferrer">{data.office.whatsapp.label}</a>
+      </div>
+    </div>
+
+    <div id="agendar" class="appointment-panel" aria-labelledby="appointment-heading">
+      <figure class="appointment-panel__image">
+        <img
+          src="/assets/contact-us.webp"
+          alt="Mano de un bebé con manga lila sobre una manta tejida."
+          width="1400"
+          height="1400"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="appointment-panel__form-shell">
+        <form id="appointment-form" class="appointment-form">
+          <div class="appointment-form__heading">
+            <p class="eyebrow">{data.appointment.form.title}</p>
+            <p>{data.appointment.form.intro}</p>
+          </div>
+
+          <div class="appointment-form__fields">
+            <label>
+              <span>{data.appointment.form.nameLabel}</span>
+              <input name="name" type="text" autocomplete="name" placeholder={data.appointment.form.namePlaceholder} required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.contactLabel}</span>
+              <input name="contact" type="tel" autocomplete="tel" placeholder={data.appointment.form.contactPlaceholder} required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.coverageLabel}</span>
+              <select name="coverage" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                {data.appointment.form.coverageOptions.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              <span>{data.appointment.form.scheduleLabel}</span>
+              <select name="schedule" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                {data.appointment.form.scheduleOptions.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <button class="button button--primary appointment-form__submit" type="submit">{data.appointment.form.submitLabel}</button>
+          <p class="appointment-form__notice">{data.appointment.form.notice}</p>
+          <p id="appointment-form-status" class="appointment-form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+      <div class="appointment-panel__copy">
+        <p class="eyebrow">{data.appointment.eyebrow}</p>
+        <h2 id="appointment-heading">{data.appointment.title}</h2>
+        <p>{data.appointment.body}</p>
+        <a class="button button--light" href={data.appointment.cta.href} target="_blank" rel="noreferrer">{data.appointment.cta.label}</a>
+        <p class="appointment-panel__notice">{data.appointment.notice}</p>
+      </div>
+    </div>
+  </section>
+
   <SplashScreen />
 </BaseLayout>
 
+<script define:vars={{ whatsappHref: data.appointment.cta.href }}>
+  const appointmentForm = document.querySelector('#appointment-form');
+  const appointmentStatus = document.querySelector('#appointment-form-status');
+
+  if (appointmentForm instanceof HTMLFormElement && appointmentStatus instanceof HTMLElement) {
+    appointmentForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(appointmentForm);
+      const name = String(formData.get('name') ?? '').trim();
+      const contact = String(formData.get('contact') ?? '').trim();
+      const coverage = appointmentForm.querySelector('select[name="coverage"] option:checked')?.textContent?.trim() ?? '';
+      const schedule = appointmentForm.querySelector('select[name="schedule"] option:checked')?.textContent?.trim() ?? '';
+
+      if (!name || !contact || !coverage || !schedule) {
+        appointmentStatus.textContent = 'Completa los campos para continuar.';
+        appointmentStatus.hidden = false;
+        return;
+      }
+
+      const whatsappUrl = new URL(whatsappHref);
+      whatsappUrl.searchParams.set('text', [
+        'Hola, quisiera agendar una cita.',
+        `Nombre: ${name}`,
+        `Contacto: ${contact}`,
+        `Modalidad: ${coverage}`,
+        `Horario preferido: ${schedule}`,
+      ].join('\n'));
+
+      window.open(whatsappUrl.toString(), '_blank', 'noopener,noreferrer');
+      appointmentStatus.textContent = 'Abrimos WhatsApp para confirmar disponibilidad.';
+      appointmentStatus.hidden = false;
+    });
+  }
+</script>
+
 <style>
-  /* --- HERO --- */
-  .hero {
-    background-color: var(--color-lavender);
-    padding-block: var(--space-3xl);
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
+  .landing-band { width: 100%; }
+  .page-shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+  .eyebrow { margin: 0 0 1.15rem; color: var(--color-primary); font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.24em; line-height: 1.3; text-transform: uppercase; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; text-transform: none; }
+  h1 { max-width: 640px; color: var(--color-primary); font-size: clamp(2.7rem, 5.4vw, 5.7rem); line-height: 0.98; }
+  h2 { color: var(--color-primary); font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1; }
+  h3 { color: var(--color-primary); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.35; text-transform: uppercase; }
+  .section-intro { max-width: 590px; color: #4a4a39; font-size: 0.95rem; line-height: 1.7; }
+  .hero-band { background: var(--color-lavender); }
+  .hero-band__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr); min-height: 670px; }
+  .hero-band__copy { display: flex; flex-direction: column; justify-content: center; padding: 7rem 4rem 7rem 0; }
+  .hero-band__body { max-width: 560px; margin-top: 2rem; color: #3f4034; font-size: 1rem; line-height: 1.7; }
+  .hero-band__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; padding: 0.8rem 1.4rem; font-family: var(--font-sans); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+  .button--primary { background: var(--color-primary); color: var(--color-cream); }
+  .button--outline { border-color: var(--color-primary); color: var(--color-primary); }
+  .button--light { background: var(--color-lavender); color: var(--color-primary); }
+  .button:hover { text-decoration: none; }
+  .button--primary:hover { background: #444b18; }
+  .button--outline:hover { background: var(--color-primary); color: var(--color-cream); }
+  .button--light:hover { background: var(--color-cream); }
+  .hero-band__media { height: 100%; min-height: 670px; margin: 0; overflow: hidden; }
+  .hero-band__media img, .office-band__map img, .appointment-panel > img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-band__media img { object-position: center; }
+  .pillars-band { background: var(--color-white); padding-block: 7rem 8rem; text-align: center; }
+  .pillars-band__inner { display: flex; flex-direction: column; align-items: center; }
+  .pillars-band .section-intro { margin-top: 1.5rem; }
+  .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; width: 100%; margin-top: 4rem; }
+  .pillar-card { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+  .icon-circle { display: grid; width: 72px; height: 72px; place-items: center; border: 1px solid var(--color-primary); border-radius: 50%; color: var(--color-primary); }
+  .icon-circle svg { width: 31px; height: 31px; }
+  .pillar-card p { max-width: 210px; color: #5c5d4d; font-size: 0.8rem; line-height: 1.55; }
+  .profile-band { background: #dfe9e9; padding-block: 5.5rem; }
+  .profile-band__inner { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(3rem, 9vw, 8rem); }
+  .profile-band__visual { display: flex; min-height: 360px; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #d5d9da, #c5ccce); color: var(--color-primary); }
+  .profile-band__visual-mark { font-family: var(--font-display); font-size: clamp(4rem, 9vw, 8rem); line-height: 0.8; }
+  .profile-band__visual-caption { margin-top: 2.2rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+  .profile-band__copy { max-width: 540px; }
+  .profile-band__copy h2 { max-width: 450px; margin-bottom: 1.5rem; }
+  .profile-band__copy > p:not(.eyebrow):not(.profile-band__stats) { margin-top: 0.9rem; color: #41483f; font-size: 0.91rem; line-height: 1.65; }
+  .profile-band blockquote { margin: 2rem 0 1.1rem; color: var(--color-primary); font-family: var(--font-display); font-size: 1.45rem; line-height: 1.15; }
+  .profile-band__stats { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+  .services-band { background: var(--color-cream); padding-block: 5.8rem 6.5rem; }
+  .services-band > .page-shell { text-align: center; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem 2rem; margin-top: 4.2rem; text-align: left; }
+  .service-card { min-height: 170px; border-top: 1px solid rgb(45 50 15 / 0.35); padding-top: 1.2rem; }
+  .service-card h3 { margin-bottom: 0.75rem; }
+  .service-card p { color: #555643; font-size: 0.78rem; line-height: 1.55; }
+  .service-card span { display: block; margin-top: 0.85rem; color: var(--color-primary); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
+  .testimonials-band { background-color: var(--color-lavender); background-image: url('/assets/background.webp'); background-position: center; background-repeat: no-repeat; background-size: cover; padding-block: 4.7rem 5.7rem; }
+  .testimonials-band__heading-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+  .testimonials-band__mark { color: var(--color-primary); font-size: 1.2rem; letter-spacing: 0.3em; white-space: nowrap; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .testimonial-card { min-height: 225px; display: flex; flex-direction: column; justify-content: space-between; background: var(--color-white); border-radius: 11px; padding: 1.7rem; }
+  .testimonial-card p { color: #4a4a39; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
+  .testimonial-card span { color: #666656; font-size: 0.64rem; line-height: 1.4; }
+  .faq-band { background: var(--color-white); padding-block: 6rem; }
+  .faq-band__inner { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); gap: clamp(3rem, 9vw, 9rem); }
+  .faq-band__heading > p:last-child { margin-top: 1.3rem; color: #555643; font-size: 0.9rem; line-height: 1.65; }
+  .faq-list { border-top: 1px solid rgb(45 50 15 / 0.28); }
+  .faq-list details { border-bottom: 1px solid rgb(45 50 15 / 0.28); }
+  .faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; padding: 1.3rem 0; font-size: 0.85rem; font-weight: 600; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary span { font-size: 1.25rem; font-weight: 300; }
+  .faq-list details[open] summary span { transform: rotate(45deg); }
+  .faq-list details p { max-width: 650px; padding: 0 2rem 1.3rem 0; color: #555643; font-size: 0.84rem; line-height: 1.65; }
+  .office-band { background: var(--color-white); padding-top: 1rem; }
+  .office-band__inner { display: grid; grid-template-columns: minmax(300px, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(3rem, 8vw, 8rem); padding-block: 5rem 6rem; }
+  .office-band__map { overflow: hidden; }
+  .office-band__map img { height: 400px; filter: saturate(0.85); }
+  .office-band__map a { display: inline-block; margin-top: 0.9rem; color: var(--color-primary); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-decoration: underline; }
+  .office-band__copy h2 { margin-bottom: 1.4rem; }
+  .office-band__copy > p:not(.eyebrow) { color: #555643; font-size: 0.9rem; line-height: 1.65; }
+  .office-band__details { display: grid; gap: 1.4rem; margin-top: 2rem; }
+  .office-band__details > div { display: flex; flex-direction: column; gap: 0.22rem; color: #555643; font-size: 0.76rem; line-height: 1.4; }
+  .detail-label { margin-bottom: 0.25rem; color: var(--color-primary); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+  .office-band__details strong { color: var(--color-primary); font-weight: 600; }
+  .text-link { display: inline-block; margin-top: 1.7rem; color: var(--color-primary); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-decoration: underline; text-transform: uppercase; }
+  .appointment-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--color-cream); color: var(--color-cream); }
+  .appointment-panel__copy { display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'eyebrow cta' 'title cta' 'body cta' 'notice cta'; align-items: center; column-gap: 2rem; max-width: none; padding: 2.8rem max(3rem, calc((100vw - 1180px) / 2)); background: var(--color-primary); }
+  .appointment-panel__copy > .eyebrow { grid-area: eyebrow; margin-bottom: 0.35rem; }
+  .appointment-panel .eyebrow, .appointment-panel h2 { color: var(--color-cream); }
+  .appointment-panel h2 { grid-area: title; max-width: 500px; }
+  .appointment-panel__copy > p:not(.eyebrow):not(.appointment-panel__notice) { grid-area: body; max-width: 520px; margin-top: 0.6rem; color: rgb(240 240 230 / 0.82); font-size: 0.95rem; line-height: 1.55; }
+  .appointment-panel .button { grid-area: cta; margin-top: 0; }
+  .appointment-panel__notice { grid-area: notice; max-width: 520px; margin-top: 0.8rem; color: rgb(240 240 230 / 0.62); font-size: 0.68rem; line-height: 1.5; }
+  .appointment-panel__image { grid-column: 1; grid-row: 1; min-height: 520px; height: 100%; margin: 0; overflow: hidden; }
+  .appointment-panel__image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .appointment-panel__form-shell { grid-column: 2; grid-row: 1; display: flex; min-height: 520px; align-items: center; justify-content: center; padding: 4rem clamp(2rem, 5vw, 5rem); background: var(--color-cream); }
+  .appointment-panel__copy, .appointment-panel__image, .appointment-panel__form-shell { min-width: 0; }
+  .appointment-form { width: min(100%, 680px); padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-white); color: var(--color-primary); }
+  .appointment-form .eyebrow { color: var(--color-primary); }
+  .appointment-form__heading p:last-child { margin-top: -0.35rem; color: #555643; font-size: 0.8rem; line-height: 1.5; }
+  .appointment-form__fields { display: grid; gap: 1rem; margin-top: 1.6rem; }
+  .appointment-form label { display: grid; gap: 0.42rem; }
+  .appointment-form label span { color: var(--color-primary); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .appointment-form input, .appointment-form select { width: 100%; min-height: 44px; border: 1px solid rgb(45 50 15 / 0.28); border-radius: 0; padding: 0.7rem 0.8rem; background: var(--color-white); color: #3f4034; font: inherit; font-size: 0.82rem; }
+  .appointment-form input::placeholder { color: #858578; }
+  .appointment-form input:focus-visible, .appointment-form select:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .appointment-form__submit { width: 100%; margin-top: 1.5rem !important; }
+  .appointment-form__notice, .appointment-form__status { margin-top: 1rem; color: #666656; font-size: 0.68rem; line-height: 1.5; }
+  .appointment-form__status { color: var(--color-primary); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .hero-band__inner, .profile-band__inner, .faq-band__inner, .office-band__inner { grid-template-columns: 1fr; }
+    .hero-band__copy { padding: 5rem 0 3rem; }
+    .hero-band__media { min-height: 480px; }
+    .profile-band__visual { min-height: 300px; }
+    .pillar-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .faq-band__inner { gap: 3rem; }
+    .office-band__map img { height: 300px; }
+    .appointment-panel { grid-template-columns: 1fr; }
+    .appointment-panel__copy { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; align-items: flex-start; max-width: none; padding: 3.5rem 32px; }
+    .appointment-panel__image { grid-column: 1; grid-row: 1; min-height: 360px; }
+    .appointment-panel__form-shell { grid-column: 1; grid-row: 2; min-height: 0; padding: 2rem 32px 4.5rem; }
   }
 
-  .hero__content {
-    max-width: var(--max-content);
-    margin-inline: auto;
-    padding-inline: var(--page-padding-mob);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
+  @media (max-width: 560px) {
+    .page-shell { width: min(100% - 40px, 1180px); }
+    h1 { font-size: clamp(2.35rem, 12vw, 4rem); }
+    h2 { font-size: clamp(2rem, 11vw, 3rem); }
+    .hero-band__copy { padding-top: 4rem; }
+    .hero-band__media { min-height: 390px; }
+    .pillars-band { padding-block: 5rem; }
+    .pillar-grid, .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .pillar-grid { gap: 2.4rem; }
+    .services-grid { gap: 2rem; }
+    .testimonial-card { min-height: 190px; }
+    .profile-band, .faq-band, .office-band__inner { padding-block: 4.5rem; }
+    .appointment-panel__copy { padding-inline: 20px; }
+    .appointment-panel__form-shell { padding-inline: 20px; }
+    .appointment-panel__image { min-height: 300px; }
   }
 
-  @media (min-width: 768px) {
-    .hero__content {
-      padding-inline: var(--page-padding-desk);
-      max-width: 680px;
-    }
-  }
-
-  .hero__eyebrow {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    margin: 0;
-  }
-
-  .hero__title {
-    font-family: var(--font-sans);
-    font-weight: var(--font-thin);
-    font-size: var(--text-h1);
-    letter-spacing: var(--tracking-heading);
-    text-transform: uppercase;
-    color: var(--color-primary);
-    line-height: var(--leading-heading);
-    margin: 0;
-  }
-
-  @media (min-width: 768px) {
-    .hero__title {
-      font-size: var(--text-display);
-    }
-  }
-
-  .hero__subtitle {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: var(--text-body);
-    letter-spacing: var(--tracking-body);
-    color: var(--color-text);
-    margin: 0;
-  }
-
-  .hero__subtitle--pending {
-    color: var(--color-text-muted);
-    font-style: italic;
-  }
-
-  .hero__cta-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    margin-top: var(--space-sm);
-  }
-
-  .hero__disclaimer {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: 0.75rem;
-    color: var(--color-destructive);
-    margin: 0;
-  }
-
-  /* --- ORB DE FONDO --- */
-  @media (prefers-reduced-motion: no-preference) {
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(
-        ellipse 60% 70% at 75% 40%,
-        var(--color-sage) 0%,
-        transparent 65%
-      );
-      opacity: 0.28;
-      animation: orb-drift 9s ease-in-out infinite alternate;
-    }
-  }
-
-  /* --- HERO ENTRANCE --- */
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__eyebrow {
-      --enter-y: 20px;
-      animation: hero-enter 600ms var(--ease-expo-out) both;
-      animation-delay: 0ms;
-    }
-
-    .hero__title {
-      --enter-y: 40px;
-      animation: hero-enter 850ms var(--ease-expo-out) both;
-      animation-delay: 150ms;
-    }
-
-    .hero__subtitle {
-      --enter-y: 20px;
-      animation: hero-enter 650ms var(--ease-expo-out) both;
-      animation-delay: 380ms;
-    }
-
-    .hero__cta-group {
-      --enter-y: 20px;
-      animation: hero-enter 600ms var(--ease-expo-out) both;
-      animation-delay: 560ms;
-    }
-
-    .hero__disclaimer {
-      --enter-y: 0px;
-      animation: hero-enter 500ms var(--ease-expo-out) both;
-      animation-delay: 750ms;
-    }
-  }
-
-  /* --- BOTONES --- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--btn-min-height);
-    padding: var(--btn-padding);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-button);
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color var(--transition-btn), color var(--transition-btn);
-    white-space: nowrap;
-  }
-
-  .btn--primary {
-    background-color: var(--color-primary);
-    color: var(--color-cream);
-    border: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .btn--primary:hover:not(.btn--disabled) {
-      background-color: #3D4420;
-    }
-  }
-
-  .btn--disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  .btn--outline {
-    background-color: transparent;
-    color: var(--color-primary);
-    border: 1.5px solid var(--color-primary);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .btn--outline:hover {
-      background-color: var(--color-primary);
-      color: var(--color-cream);
-    }
-  }
-
-  .btn--outline:focus-visible {
-    outline: 3px solid var(--color-sage);
-    outline-offset: 2px;
-  }
-
-  .btn--outline-light {
-    background-color: transparent;
-    color: var(--color-cream);
-    border: 1.5px solid var(--color-cream);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .btn--outline-light:hover {
-      background-color: var(--color-cream);
-      color: var(--color-primary);
-    }
-  }
-
-  .btn--outline-light:focus-visible {
-    outline: 3px solid var(--color-lavender);
-    outline-offset: 2px;
-  }
-
-  /* --- PILARES --- */
-  .pillars {
-    background-color: var(--color-white);
-    padding-block: var(--space-3xl);
-  }
-
-  .pillars__container {
-    max-width: var(--max-content);
-    margin-inline: auto;
-    padding-inline: var(--page-padding-mob);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xl);
-  }
-
-  @media (min-width: 768px) {
-    .pillars__container {
-      padding-inline: var(--page-padding-desk);
-    }
-  }
-
-  .pillars__eyebrow {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: 0.6875rem; /* 11px */
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    margin: 0;
-  }
-
-  .pillars__statement {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: 1.25rem; /* 20px */
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-text);
-    max-width: 680px;
-    line-height: var(--leading-heading);
-    margin: 0;
-  }
-
-  .pillars__list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-xl);
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    max-width: 680px;
-  }
-
-  @media (min-width: 768px) {
-    .pillars__list {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  .pillars__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-md);
-  }
-
-  .pillars__circle {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-sage) 100%);
-    flex-shrink: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .pillars__item.revealed .pillars__circle {
-      animation: circle-pop 550ms var(--ease-spring) both;
-      animation-delay: var(--reveal-delay, 0ms);
-    }
-  }
-
-  .pillars__label {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: 0.625rem; /* 10px */
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    text-align: center;
-    line-height: 1.5;
-  }
-
-  /* --- CTA FINAL --- */
-  .cta-final {
-    background-color: var(--color-primary);
-    padding-block: var(--space-3xl);
-  }
-
-  .cta-final__content {
-    max-width: var(--max-content);
-    margin-inline: auto;
-    padding-inline: var(--page-padding-mob);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-lg);
-  }
-
-  @media (min-width: 768px) {
-    .cta-final__content {
-      padding-inline: var(--page-padding-desk);
-      max-width: 560px;
-    }
-  }
-
-  .cta-final__title {
-    font-family: var(--font-sans);
-    font-weight: var(--font-thin);
-    font-size: var(--text-h2-mob);
-    letter-spacing: var(--tracking-heading);
-    text-transform: uppercase;
-    color: var(--color-cream);
-    margin: 0;
-    line-height: var(--leading-heading);
-  }
-
-  @media (min-width: 768px) {
-    .cta-final__title {
-      font-size: var(--text-h2);
-    }
-  }
-
-  .cta-final__body {
-    font-family: var(--font-sans);
-    font-weight: var(--font-light);
-    font-size: var(--text-body);
-    color: var(--color-cream);
-    opacity: 0.85;
-    margin: 0;
-    line-height: var(--leading-body);
+  @media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
   }
 </style>
