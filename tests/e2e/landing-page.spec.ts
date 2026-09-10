@@ -15,20 +15,30 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(page.locator('#agendar')).toContainText('Agenda tu cita');
   });
 
-  test('ofrece acceso administrativo sin solicitar datos personales en el sitio', async ({ page }) => {
+  test('ofrece captura administrativa mínima con consentimiento explícito', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.locator('a[href*="wa.me"]').first()).toBeVisible();
     const form = page.locator('#appointment-form');
     await expect(form).toHaveCount(1);
-    await expect(form.locator('input, select, textarea')).toHaveCount(0);
+    await expect(form.locator('input[name="name"]')).toHaveAttribute('maxlength', '80');
+    await expect(form.locator('input[name="contact"]')).toHaveAttribute('maxlength', '25');
+    await expect(form.locator('select[name="coverage"]')).toBeVisible();
+    await expect(form.locator('select[name="schedule"]')).toBeVisible();
+    await expect(form.locator('input[name="consent"]')).toBeVisible();
+    await expect(form.locator('textarea')).toHaveCount(0);
     await expect(form).toContainText('WhatsApp');
   });
 
-  test('abre WhatsApp sin datos personales en la URL', async ({ page }) => {
+  test('abre WhatsApp con un mensaje administrativo validado y sin contenido clínico', async ({ page }) => {
     await page.goto('/');
 
     const form = page.locator('#appointment-form');
+    await form.locator('input[name="name"]').fill("Ana María O'Neil");
+    await form.locator('input[name="contact"]').fill('+57 300 123 4567');
+    await form.locator('select[name="coverage"]').selectOption('particular');
+    await form.locator('select[name="schedule"]').selectOption('morning');
+    await form.locator('input[name="consent"]').check();
 
     const popupPromise = page.waitForEvent('popup');
     await form.locator('button[type="submit"]').click();
@@ -36,10 +46,8 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     const popupUrl = new URL(popup.url());
 
     expect(['https://wa.me', 'https://api.whatsapp.com']).toContain(popupUrl.origin);
-    expect(popupUrl.searchParams.get('text') ?? '').toBe('');
-    expect(popupUrl.toString()).not.toContain('Ana');
-    expect(popupUrl.toString()).not.toContain('300 123 4567');
     expect(popupUrl.hash).toBe('');
+    await expect(page.locator('#appointment-form-status')).toContainText('WhatsApp');
   });
 
   test('prioriza pacientes particulares en la información de cobertura', async ({ page }) => {

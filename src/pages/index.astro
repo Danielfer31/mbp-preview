@@ -163,6 +163,43 @@ const iconPaths: Record<string, string> = {
             <p>{data.appointment.form.intro}</p>
           </div>
 
+          <div class="appointment-form__fields">
+            <label>
+              <span>{data.appointment.form.nameLabel}</span>
+              <input name="name" type="text" autocomplete="off" inputmode="text" minlength="2" maxlength="80" pattern="[A-Za-zÀ-ÿ .'-]{2,80}" placeholder={data.appointment.form.namePlaceholder} required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.contactLabel}</span>
+              <input name="contact" type="tel" autocomplete="off" inputmode="tel" maxlength="25" pattern="[+0-9 ()\-.]{7,25}" placeholder={data.appointment.form.contactPlaceholder} required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.coverageLabel}</span>
+              <select name="coverage" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                {data.appointment.form.coverageOptions.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              <span>{data.appointment.form.scheduleLabel}</span>
+              <select name="schedule" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                {data.appointment.form.scheduleOptions.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label class="appointment-form__consent">
+            <input name="consent" type="checkbox" value="yes" required />
+            <span>He leído y acepto la <a href="/privacidad">política de privacidad</a>. Solo enviaré datos administrativos.</span>
+          </label>
+
           <button class="button button--primary appointment-form__submit" type="submit">{data.appointment.form.submitLabel}</button>
           <p class="appointment-form__notice">{data.appointment.form.notice}</p>
           <p id="appointment-form-status" class="appointment-form__status" role="status" aria-live="polite" hidden></p>
@@ -284,6 +321,10 @@ const iconPaths: Record<string, string> = {
   .appointment-form input, .appointment-form select { width: 100%; min-height: 44px; border: 1px solid rgb(45 50 15 / 0.28); border-radius: 0; padding: 0.7rem 0.8rem; background: var(--color-white); color: #3f4034; font: inherit; font-size: 0.82rem; }
   .appointment-form input::placeholder { color: #858578; }
   .appointment-form input:focus-visible, .appointment-form select:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .appointment-form__consent { display: flex !important; grid-template-columns: none; align-items: flex-start; gap: 0.65rem !important; margin-top: 1.35rem; }
+  .appointment-form__consent input { width: 1rem; min-width: 1rem; height: 1rem; min-height: 1rem; margin-top: 0.12rem; padding: 0; accent-color: var(--color-primary); }
+  .appointment-form__consent span { color: #555643; font-size: 0.72rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-transform: none; }
+  .appointment-form__consent a { color: var(--color-primary); text-decoration: underline; }
   .appointment-form__submit { width: 100%; margin-top: 1.5rem !important; }
   .appointment-form__notice, .appointment-form__status { margin-top: 1rem; color: #666656; font-size: 0.68rem; line-height: 1.5; }
   .appointment-form__status { color: var(--color-primary); font-weight: 600; }

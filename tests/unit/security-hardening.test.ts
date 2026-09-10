@@ -44,12 +44,13 @@ describe('contrato de hardening de seguridad', () => {
     expect(config).not.toContain('doctora-maria-bernarlda.pages.dev');
   });
 
-  it('no serializa datos del formulario en la URL de WhatsApp', () => {
+  it('mantiene la serialización del formulario fuera del HTML inline de Astro', () => {
     const page = readProjectFile('src/pages/index.astro');
 
     expect(page).not.toContain('searchParams.set(');
     expect(page).not.toContain("formData.get('name')");
     expect(page).not.toContain("formData.get('contact')");
     expect(page).not.toContain('define:vars');
+    expect(page).toContain('data-whatsapp-href={data.appointment.cta.href}');
   });
 });

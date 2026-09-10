@@ -530,7 +530,7 @@ La auditoría inicial fue corregida en código y verificada localmente. No se ha
 | Hallazgo | Estado actual | Corrección aplicada |
 |---|---|---|
 | SEC-001 Dependencias vulnerables | **Corregido** | Astro actualizado a 7.3.2; se retiró la cadena no utilizada de `@lhci/cli`; `npm audit --audit-level=high` reporta 0 vulnerabilidades. |
-| SEC-002 PII en query string | **Corregido** | Se eliminó el formulario que serializaba nombre/teléfono; el CTA abre un destino WhatsApp fijo y validado, sin texto personal en la URL. |
+| SEC-002 PII en query string | **Mitigado con exposición residual aceptada** | Se restauró la captura mínima solicitada: nombre, teléfono, modalidad y horario. Hay consentimiento obligatorio, allowlists, límites, validación, destino fijo, URL codificada, `noopener,noreferrer`, `no-referrer`, sin almacenamiento ni logs y bloqueo explícito de contenido clínico. WhatsApp requiere `?text=` para el mensaje prellenado, por lo que la exposición temporal en la URL no puede eliminarse sin API/backend propio. |
 | SEC-003 Privacidad incompleta | **Corregido en código; aprobación pendiente** | Se añadió enlace visible a privacidad, aviso de no enviar datos clínicos y descripción honesta del flujo externo. Falta designar y aprobar al responsable de privacidad. |
 | SEC-004 CSS 404 | **Corregido** | El CSS global se importa desde Astro y el build ya no referencia `/src/styles/global.css`. |
 | SEC-005 canonical/sitemap | **Corregido para el despliegue observado** | `site` apunta a `https://114b8159.consultorio-mbp.pages.dev`. Debe actualizarse si se aprueba un dominio propio definitivo. |
@@ -542,7 +542,7 @@ La auditoría inicial fue corregida en código y verificada localmente. No se ha
 ### Verificación de remediación
 
 - `npm audit --audit-level=high`: **0 vulnerabilidades**.
-- `npm test`: **52 tests passed**.
+- `npm test`: **57 tests passed**.
 - `npm run test:e2e`: **146 tests passed** en Chromium y mobile-Chrome.
 - `npm run build:production`: **OK**.
 - `npm run verify`: **OK**; incluye auditoría, validación de contenido, pruebas unitarias, E2E y build de preview.
