@@ -21,7 +21,7 @@ export const GET: APIRoute = ({ url }) => {
   const sitemapUrl = new URL('/sitemap.xml', url.origin).href;
 
   const content = [
-    '# robots.txt — Sitio de Dra. María Bernarda Pacheco Martelo',
+    '# robots.txt — Sitio de Dra. María Bernarda Pacheco',
     '# Contenido pendiente de verificación médica — rastreo bloqueado temporalmente.',
     '',
     'User-agent: *',

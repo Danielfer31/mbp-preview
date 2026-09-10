@@ -26,7 +26,7 @@ const ageRangeField = getField('PH-AGE-RANGE');
 const careModalityField = getField('PH-CARE-MODALITY');
 
 /** El nombre público no es bloqueante — se puede mostrar */
-const doctorName = nameField?.value ?? 'Dra. María Bernarda Pacheco Martelo';
+const doctorName = nameField?.value ?? 'Dra. María Bernarda Pacheco';
 
 /** Credenciales — todas son bloqueantes hasta verificar */
 const isTitleBlocking = BLOCKING_PLACEHOLDER_IDS.includes('PH-PROFESSIONAL-TITLE' as any);
@@ -44,8 +44,8 @@ const hasAnyCredential = !!(titleApproved || registryApproved || ageRangeApprove
 ---
 
 <BaseLayout
-  title="Perfil — Dra. María Bernarda Pacheco Martelo"
-  description="Perfil profesional de la Dra. María Bernarda Pacheco Martelo, pediatra."
+  title="Perfil — Dra. María Bernarda Pacheco"
+  description="Perfil profesional de la Dra. María Bernarda Pacheco, pediatra."
   robots="noindex, nofollow"
   currentPath="/perfil"
 >

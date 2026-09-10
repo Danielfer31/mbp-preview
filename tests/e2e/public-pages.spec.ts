@@ -30,8 +30,7 @@ test.describe('Rutas públicas — existencia y encabezados', () => {
     await page.goto('/perfil');
     const h1 = page.locator('h1').first();
     await expect(h1).toBeVisible();
-    const h1Text = await h1.textContent();
-    expect(h1Text).toBeTruthy();
+    await expect(h1).toHaveText('Dra. María Bernarda Pacheco');
   });
 
   test('/servicios — página de servicios carga con encabezado', async ({ page }) => {
