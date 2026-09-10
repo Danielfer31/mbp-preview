@@ -105,20 +105,6 @@ const landingSchema = z.object({
     form: z.object({
       title: z.string().min(1),
       intro: z.string().min(1),
-      nameLabel: z.string().min(1),
-      namePlaceholder: z.string().min(1),
-      contactLabel: z.string().min(1),
-      contactPlaceholder: z.string().min(1),
-      coverageLabel: z.string().min(1),
-      coverageOptions: z.array(z.object({
-        value: z.string().min(1),
-        label: z.string().min(1),
-      })).min(1),
-      scheduleLabel: z.string().min(1),
-      scheduleOptions: z.array(z.object({
-        value: z.string().min(1),
-        label: z.string().min(1),
-      })).min(1),
       submitLabel: z.string().min(1),
       notice: z.string().min(1),
     }),

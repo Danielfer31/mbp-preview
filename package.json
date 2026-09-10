@@ -25,20 +25,19 @@
     "manual:pdf": "node scripts/export-executive-manual.mjs",
     "manual:verify": "node scripts/verify-executive-manual.mjs",
     "manual:build": "npm run manual:screenshots && npm run manual:html && npm run manual:pdf && npm run manual:verify",
-    "lhci": "lhci autorun",
     "verify": "npm run audit && npm run validate:preview && npm run check:hardcoded && npm test && npm run test:e2e && npm run build:preview",
     "_dep-update-policy": "OPS-04: revisar y actualizar dependencias cada trimestre (enero/abril/julio/octubre). Ejecutar: npm outdated, npm audit, y npm update con pruebas completas antes de merge."
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "astro": "6.4.6"
+    "@astrojs/check": "0.9.10",
+    "astro": "7.3.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
-    "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.60.0",
+    "@types/node": "22.20.2",
     "typescript": "^5.9.3",
-    "vitest": "4.1.8"
+    "vitest": "4.1.11"
   },
   "overrides": {
     "esbuild": "0.28.1"

@@ -157,42 +157,10 @@ const iconPaths: Record<string, string> = {
         />
       </figure>
       <div class="appointment-panel__form-shell">
-        <form id="appointment-form" class="appointment-form">
+        <form id="appointment-form" class="appointment-form" data-whatsapp-href={data.appointment.cta.href}>
           <div class="appointment-form__heading">
             <p class="eyebrow">{data.appointment.form.title}</p>
             <p>{data.appointment.form.intro}</p>
-          </div>
-
-          <div class="appointment-form__fields">
-            <label>
-              <span>{data.appointment.form.nameLabel}</span>
-              <input name="name" type="text" autocomplete="name" placeholder={data.appointment.form.namePlaceholder} required />
-            </label>
-
-            <label>
-              <span>{data.appointment.form.contactLabel}</span>
-              <input name="contact" type="tel" autocomplete="tel" placeholder={data.appointment.form.contactPlaceholder} required />
-            </label>
-
-            <label>
-              <span>{data.appointment.form.coverageLabel}</span>
-              <select name="coverage" required>
-                <option value="" disabled selected>Selecciona una opción</option>
-                {data.appointment.form.coverageOptions.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              <span>{data.appointment.form.scheduleLabel}</span>
-              <select name="schedule" required>
-                <option value="" disabled selected>Selecciona una opción</option>
-                {data.appointment.form.scheduleOptions.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
-              </select>
-            </label>
           </div>
 
           <button class="button button--primary appointment-form__submit" type="submit">{data.appointment.form.submitLabel}</button>
@@ -213,41 +181,7 @@ const iconPaths: Record<string, string> = {
   <SplashScreen />
 </BaseLayout>
 
-<script define:vars={{ whatsappHref: data.appointment.cta.href }}>
-  const appointmentForm = document.querySelector('#appointment-form');
-  const appointmentStatus = document.querySelector('#appointment-form-status');
-
-  if (appointmentForm instanceof HTMLFormElement && appointmentStatus instanceof HTMLElement) {
-    appointmentForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const formData = new FormData(appointmentForm);
-      const name = String(formData.get('name') ?? '').trim();
-      const contact = String(formData.get('contact') ?? '').trim();
-      const coverage = appointmentForm.querySelector('select[name="coverage"] option:checked')?.textContent?.trim() ?? '';
-      const schedule = appointmentForm.querySelector('select[name="schedule"] option:checked')?.textContent?.trim() ?? '';
-
-      if (!name || !contact || !coverage || !schedule) {
-        appointmentStatus.textContent = 'Completa los campos para continuar.';
-        appointmentStatus.hidden = false;
-        return;
-      }
-
-      const whatsappUrl = new URL(whatsappHref);
-      whatsappUrl.searchParams.set('text', [
-        'Hola, quisiera agendar una cita.',
-        `Nombre: ${name}`,
-        `Contacto: ${contact}`,
-        `Modalidad: ${coverage}`,
-        `Horario preferido: ${schedule}`,
-      ].join('\n'));
-
-      window.open(whatsappUrl.toString(), '_blank', 'noopener,noreferrer');
-      appointmentStatus.textContent = 'Abrimos WhatsApp para confirmar disponibilidad.';
-      appointmentStatus.hidden = false;
-    });
-  }
-</script>
+<script type="module" src="/scripts/appointment.mjs" is:inline></script>
 
 <style>
   .landing-band { width: 100%; }

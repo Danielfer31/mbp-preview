@@ -197,25 +197,10 @@
       "href": "https://wa.me/573243363349"
     },
     "form": {
-      "title": "Cuéntanos cómo agendar",
-      "intro": "Completa estos datos administrativos y continúa por WhatsApp.",
-      "nameLabel": "Nombre de quien agenda",
-      "namePlaceholder": "Tu nombre",
-      "contactLabel": "Teléfono de contacto",
-      "contactPlaceholder": "300 000 0000",
-      "coverageLabel": "Modalidad de atención",
-      "coverageOptions": [
-        { "value": "particular", "label": "Paciente particular" },
-        { "value": "prepaid", "label": "Medicina prepagada" },
-        { "value": "policy", "label": "Póliza de salud" }
-      ],
-      "scheduleLabel": "Horario preferido",
-      "scheduleOptions": [
-        { "value": "morning", "label": "En la mañana" },
-        { "value": "afternoon", "label": "En la tarde" }
-      ],
-      "submitLabel": "Continuar por WhatsApp",
-      "notice": "No incluyas síntomas, diagnósticos ni documentos médicos. Este formulario es solo para coordinar la cita."
+      "title": "Continúa por WhatsApp",
+      "intro": "Este sitio no recopila datos personales. Al continuar, se abrirá WhatsApp para que escribas directamente al consultorio.",
+      "submitLabel": "Abrir WhatsApp",
+      "notice": "Por tu privacidad, escribe únicamente los datos administrativos necesarios y no incluyas síntomas, diagnósticos ni documentos médicos."
     }
   }
 }

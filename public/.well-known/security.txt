@@ -1,0 +1,4 @@
+Contact: https://114b8159.consultorio-mbp.pages.dev/contacto/
+Expires: 2027-09-09T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://114b8159.consultorio-mbp.pages.dev/.well-known/security.txt

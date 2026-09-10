@@ -33,8 +33,6 @@ function getContactField(id: string) {
 const privacyOwnerField = getProfileField('PH-PRIVACY-OWNER') ?? getContactField('PH-PRIVACY-OWNER');
 const clinicalProcedureField = getContactField('PH-CLINICAL-MESSAGE-PROCEDURE');
 const emergencyField = getContactField('PH-EMERGENCY-PROCEDURE');
-const domainField = getProfileField('PH-DOMAIN') ?? { value: null, status: 'pendiente' };
-
 const isPrivacyOwnerBlocking = BLOCKING_PLACEHOLDER_IDS.includes('PH-PRIVACY-OWNER' as any);
 const privacyOwner = !isPrivacyOwnerBlocking && privacyOwnerField?.status === 'aprobado'
   ? privacyOwnerField.value
@@ -89,8 +87,8 @@ const privacyOwner = !isPrivacyOwnerBlocking && privacyOwnerField?.status === 'a
         </p>
         <p>
           Estos canales no son seguros para la transmisión de información clínica y no están habilitados
-          para la gestión de situaciones médicas. Los mensajes con contenido clínico no recibirán
-          respuesta médica y serán eliminados para proteger la privacidad del remitente.
+          para la gestión de situaciones médicas. No envíe información clínica; este sitio no ofrece
+          recepción, almacenamiento ni gestión de historias clínicas.
         </p>
         <p>
           Esta restricción existe en cumplimiento de la <strong>Ley 23 de 1981 (Ética Médica, Colombia)</strong>
@@ -121,9 +119,10 @@ const privacyOwner = !isPrivacyOwnerBlocking && privacyOwnerField?.status === 'a
         )}
 
         <p>
-          Los datos proporcionados a través de los formularios o canales de contacto serán utilizados
-          únicamente para responder solicitudes de información y agendar citas médicas.
-          No serán compartidos con terceros salvo obligación legal.
+          Este sitio estático no almacena formularios ni crea registros propios. Al pulsar el botón de
+          WhatsApp, el navegador abre un servicio externo; cualquier dato que la persona escriba allí
+          queda sujeto a las políticas del proveedor y al manejo del consultorio, conforme a las
+          autorizaciones y obligaciones aplicables.
         </p>
       </section>
 

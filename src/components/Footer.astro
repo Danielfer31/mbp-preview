@@ -74,6 +74,10 @@ const currentYear = new Date().getFullYear();
 
     </div>
 
+    <p class="footer-legal">
+      <a href="/privacidad">Privacidad y condiciones de contacto</a>
+    </p>
+
     <!-- Copyright -->
     <p class="footer-copy">
       &copy; {currentYear} María Bernarda Pacheco Martelo. Todos los derechos reservados.
@@ -223,6 +227,18 @@ const currentYear = new Date().getFullYear();
     letter-spacing: 0.05em;
     color: rgb(240 240 230 / 0.5);
     text-align: center;
+  }
+
+  .footer-legal {
+    margin: 0;
+    text-align: center;
+  }
+
+  .footer-legal a {
+    color: var(--color-footer-text);
+    font-size: var(--text-label);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* ======================================================================

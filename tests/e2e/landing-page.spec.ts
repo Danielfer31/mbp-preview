@@ -15,38 +15,31 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(page.locator('#agendar')).toContainText('Agenda tu cita');
   });
 
-  test('ofrece formulario administrativo y no solicita información clínica', async ({ page }) => {
+  test('ofrece acceso administrativo sin solicitar datos personales en el sitio', async ({ page }) => {
     await page.goto('/');
 
     await expect(page.locator('a[href*="wa.me"]').first()).toBeVisible();
     const form = page.locator('#appointment-form');
     await expect(form).toHaveCount(1);
-    await expect(form.locator('input[name="name"]')).toHaveAttribute('required', '');
-    await expect(form.locator('input[name="contact"]')).toHaveAttribute('required', '');
-    await expect(form.locator('select[name="coverage"]')).toHaveAttribute('required', '');
-    await expect(form.locator('select[name="schedule"]')).toHaveAttribute('required', '');
-    await expect(page.locator('textarea, input[name="motivo"]')).toHaveCount(0);
+    await expect(form.locator('input, select, textarea')).toHaveCount(0);
+    await expect(form).toContainText('WhatsApp');
   });
 
-  test('envía los datos administrativos codificados a WhatsApp', async ({ page }) => {
+  test('abre WhatsApp sin datos personales en la URL', async ({ page }) => {
     await page.goto('/');
 
     const form = page.locator('#appointment-form');
-    await form.locator('input[name="name"]').fill('Ana Pérez');
-    await form.locator('input[name="contact"]').fill('300 123 4567');
-    await form.locator('select[name="coverage"]').selectOption('particular');
-    await form.locator('select[name="schedule"]').selectOption('morning');
 
     const popupPromise = page.waitForEvent('popup');
     await form.locator('button[type="submit"]').click();
     const popup = await popupPromise;
-    const message = decodeURIComponent(new URL(popup.url()).searchParams.get('text') ?? '');
+    const popupUrl = new URL(popup.url());
 
-    expect(popup.url()).toMatch(/(?:wa\.me|api\.whatsapp\.com).*573243363349/);
-    expect(message).toContain('Nombre: Ana Pérez');
-    expect(message).toContain('Contacto: 300 123 4567');
-    expect(message).toContain('Modalidad: Paciente particular');
-    expect(message).toContain('Horario preferido: En la mañana');
+    expect(['https://wa.me', 'https://api.whatsapp.com']).toContain(popupUrl.origin);
+    expect(popupUrl.searchParams.get('text') ?? '').toBe('');
+    expect(popupUrl.toString()).not.toContain('Ana');
+    expect(popupUrl.toString()).not.toContain('300 123 4567');
+    expect(popupUrl.hash).toBe('');
   });
 
   test('prioriza pacientes particulares en la información de cobertura', async ({ page }) => {
