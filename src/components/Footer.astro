@@ -10,7 +10,10 @@
  * estática, no una alerta de error dinámica — confirmado en 01-UI-SPEC.md)
  */
 
+import landingData from '../content/landing/home.json';
+
 const currentYear = new Date().getFullYear();
+const officeAddress = landingData.office.address;
 ---
 
 <footer class="site-footer" role="contentinfo">
@@ -66,8 +69,7 @@ const currentYear = new Date().getFullYear();
       <div class="footer-location">
         <p class="footer-location-label">Consultorio</p>
         <address class="footer-location-address">
-          Centro Empresarial Las Américas<br />
-          6.º piso · Oficina 619<br />
+          {officeAddress.map((line) => <>{line}<br /></>)}
           Barranquilla
         </address>
       </div>

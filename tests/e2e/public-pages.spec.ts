@@ -199,8 +199,8 @@ test.describe('Navegacion y canales canonicos', () => {
     await expect(headerNav.locator('a[href="/#servicios"], a[href="/#perfil"], a[href="/#contacto"]')).toHaveCount(0);
 
     const footer = page.locator('footer');
-    await expect(footer).toContainText('Centro Empresarial Las Américas');
-    await expect(footer).toContainText('6.º piso · Oficina 619');
+    await expect(footer).toContainText('Calle 77B número 57-141');
+    await expect(footer).toContainText('Centro Empresarial Las Américas 1 · Oficina 619');
     await expect(footer.locator('nav')).toHaveCount(0);
     await expect(footer.locator('a[href="/servicios"], a[href="/perfil"], a[href="/contacto"], a[href="/#servicios"], a[href="/#dra"], a[href="/#consultorio"]')).toHaveCount(0);
   });

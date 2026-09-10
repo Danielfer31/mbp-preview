@@ -102,28 +102,6 @@
       }
     ]
   },
-  "testimonials": {
-    "eyebrow": "Familias",
-    "title": "Lo que cuentan las familias",
-    "items": [
-      {
-        "quote": "Fue la primera consulta en la que no sentí que nos apuraban. Nos explicó todo dos veces, sin hacernos sentir que hacíamos preguntas tontas.",
-        "attribution": "Lucía Fernández · mamá de Mateo, 3 años"
-      },
-      {
-        "quote": "Llegamos con dos años de asma y ningún plan claro. Hoy mi hija sabe qué hacer y no volvimos a la guardia.",
-        "attribution": "Diego Ramírez · papá de Emma, 8 años"
-      },
-      {
-        "quote": "Como padres primerizos estábamos aterrados. Respondió mensajes durante esas primeras semanas y eso cambió todo.",
-        "attribution": "Carolina Ortiz · mamá de Julián, 5 meses"
-      },
-      {
-        "quote": "Escuchó a mi hijo antes que a mí. Tiene nueve años y por primera vez salió de una consulta sintiéndose escuchado.",
-        "attribution": "Valeria Sosa · mamá de Tomás, 9 años"
-      }
-    ]
-  },
   "faq": {
     "eyebrow": "Antes de la primera consulta",
     "title": "Preguntas frecuentes",
@@ -139,7 +117,7 @@
       },
       {
         "question": "¿Atienden por medicina prepagada o póliza de salud?",
-        "answer": "Sí. Recibimos pacientes particulares y también atendemos a quienes cuentan con pólizas de salud o medicina prepagada. Para organizar la agenda, damos prioridad a los pacientes particulares. Si cuentas con un plan de salud, escribinos por WhatsApp para confirmar la disponibilidad y las condiciones de atención. En las consultas particulares entregamos factura para que puedas solicitar el reintegro correspondiente."
+        "answer": "Sí. Atiendo pacientes particulares, pólizas de salud y medicina prepagada."
       },
       {
         "question": "¿Qué llevo a la primera consulta?",
@@ -156,13 +134,12 @@
     ]
   },
   "office": {
-    "eyebrow": "Consultorio · Barranquilla",
+    "eyebrow": "Consultorio · Centro Empresarial Las Américas 1",
     "title": "Nuestro consultorio",
-    "summary": "Centro Empresarial Las Américas · 6.º piso · Oficina 619. Vigilancia, ascensor y parqueaderos.",
+    "summary": "Calle 77B número 57-141 · Oficina 619 · Centro Empresarial Las Américas 1.",
     "address": [
-      "Centro Empresarial Las Américas",
-      "6.º piso · Oficina 619",
-      "Vigilancia · Ascensor · Parqueaderos"
+      "Calle 77B número 57-141",
+      "Centro Empresarial Las Américas 1 · Oficina 619"
     ],
     "hours": [
       { "day": "Lunes", "time": "Tarde · 2:00 – 6:00 p.m." },
@@ -176,7 +153,7 @@
     },
     "mapLink": {
       "label": "Cómo llegar al consultorio en Google Maps",
-      "href": "https://www.google.com/maps/dir/?api=1&destination=Centro+Empresarial+Las+Am%C3%A9ricas%2C+Barranquilla%2C+Colombia"
+      "href": "https://www.google.com/maps/dir/?api=1&destination=Calle+77B+57-141%2C+Centro+Empresarial+Las+Am%C3%A9ricas+1%2C+Barranquilla%2C+Colombia"
     },
     "whatsapp": {
       "label": "Escribir por WhatsApp",

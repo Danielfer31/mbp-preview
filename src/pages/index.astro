@@ -85,24 +85,6 @@ const iconPaths: Record<string, string> = {
     </div>
   </section>
 
-  <section id="familias" class="landing-band testimonials-band" data-band aria-labelledby="testimonials-heading">
-    <div class="page-shell">
-      <p class="eyebrow">{data.testimonials.eyebrow}</p>
-      <div class="testimonials-band__heading-row">
-        <h2 id="testimonials-heading">{data.testimonials.title}</h2>
-        <span class="testimonials-band__mark" aria-hidden="true">← →</span>
-      </div>
-      <ul class="testimonials-grid" role="list">
-        {data.testimonials.items.map((testimonial) => (
-          <li class="testimonial-card">
-            <p>«{testimonial.quote}»</p>
-            <span>{testimonial.attribution}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <section id="faq" class="landing-band faq-band" data-band aria-labelledby="faq-heading">
     <div class="page-shell faq-band__inner">
       <div class="faq-band__heading">
@@ -271,13 +253,6 @@ const iconPaths: Record<string, string> = {
   .service-card h3 { margin-bottom: 0.75rem; }
   .service-card p { color: #555643; font-size: 0.78rem; line-height: 1.55; }
   .service-card span { display: block; margin-top: 0.85rem; color: var(--color-primary); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; }
-  .testimonials-band { background-color: var(--color-lavender); background-image: url('/assets/background.webp'); background-position: center; background-repeat: no-repeat; background-size: cover; padding-block: 4.7rem 5.7rem; }
-  .testimonials-band__heading-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
-  .testimonials-band__mark { color: var(--color-primary); font-size: 1.2rem; letter-spacing: 0.3em; white-space: nowrap; }
-  .testimonials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
-  .testimonial-card { min-height: 225px; display: flex; flex-direction: column; justify-content: space-between; background: var(--color-white); border-radius: 11px; padding: 1.7rem; }
-  .testimonial-card p { color: #4a4a39; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
-  .testimonial-card span { color: #666656; font-size: 0.64rem; line-height: 1.4; }
   .faq-band { background: var(--color-white); padding-block: 6rem; }
   .faq-band__inner { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); gap: clamp(3rem, 9vw, 9rem); }
   .faq-band__heading > p:last-child { margin-top: 1.3rem; color: #555643; font-size: 0.9rem; line-height: 1.65; }
@@ -335,7 +310,6 @@ const iconPaths: Record<string, string> = {
     .hero-band__media { min-height: 480px; }
     .profile-band__visual { min-height: 300px; }
     .pillar-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
     .faq-band__inner { gap: 3rem; }
     .office-band__map img { height: 300px; }
     .appointment-panel { grid-template-columns: 1fr; }
@@ -351,10 +325,9 @@ const iconPaths: Record<string, string> = {
     .hero-band__copy { padding-top: 4rem; }
     .hero-band__media { min-height: 390px; }
     .pillars-band { padding-block: 5rem; }
-    .pillar-grid, .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .pillar-grid, .services-grid { grid-template-columns: 1fr; }
     .pillar-grid { gap: 2.4rem; }
     .services-grid { gap: 2rem; }
-    .testimonial-card { min-height: 190px; }
     .profile-band, .faq-band, .office-band__inner { padding-block: 4.5rem; }
     .appointment-panel__copy { padding-inline: 20px; }
     .appointment-panel__form-shell { padding-inline: 20px; }

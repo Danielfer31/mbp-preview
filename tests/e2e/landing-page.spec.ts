@@ -9,9 +9,9 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(page.locator('#servicios')).toContainText('Neurodesarrollo y crianza respetuosa');
     await expect(page.locator('#dra')).toContainText('Dra. María Bernarda Pacheco');
     await expect(page.locator('#dra')).toContainText('+30 años de experiencia');
-    await expect(page.locator('#familias')).toContainText('Lo que cuentan las familias');
     await expect(page.locator('#faq')).toContainText('Antes de la primera consulta');
-    await expect(page.locator('#consultorio')).toContainText('Centro Empresarial Las Américas');
+    await expect(page.locator('#consultorio')).toContainText('Calle 77B número 57-141');
+    await expect(page.locator('#consultorio')).toContainText('Centro Empresarial Las Américas 1');
     await expect(page.locator('#agendar')).toContainText('Agenda tu cita');
   });
 
@@ -50,21 +50,21 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(page.locator('#appointment-form-status')).toContainText('WhatsApp');
   });
 
-  test('prioriza pacientes particulares en la información de cobertura', async ({ page }) => {
+  test('informa las modalidades de atención sin priorizar una cobertura', async ({ page }) => {
     await page.goto('/');
 
     const coverageAnswer = page.locator('#faq details').filter({ hasText: '¿Atienden por medicina prepagada o póliza de salud?' }).locator('p');
     await expect(coverageAnswer).toContainText('pacientes particulares');
     await expect(coverageAnswer).toContainText('pólizas de salud');
     await expect(coverageAnswer).toContainText('medicina prepagada');
-    await expect(coverageAnswer).toContainText('damos prioridad a los pacientes particulares');
+    await expect(coverageAnswer).not.toContainText('prioridad');
   });
 
   test('mantiene bandas visuales diferenciadas en la landing', async ({ page }) => {
     await page.goto('/');
 
     const bands = page.locator('[data-band]');
-    await expect(bands).toHaveCount(7);
+    await expect(bands).toHaveCount(6);
 
     const backgrounds = await bands.evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).backgroundColor),
@@ -73,10 +73,10 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     expect(new Set(backgrounds).size).toBeGreaterThanOrEqual(4);
   });
 
-  test('aplica la textura de referencia a testimonios y muestra la imagen final al agendar', async ({ page }) => {
+  test('retira testimonios no aprobados y muestra la imagen final al agendar', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('#familias')).toHaveCSS('background-image', /background\.webp/);
+    await expect(page.locator('#familias')).toHaveCount(0);
     await expect(page.locator('#agendar .appointment-panel__image img'))
       .toHaveAttribute('src', '/assets/contact-us.webp');
   });
