@@ -102,6 +102,24 @@
       }
     ]
   },
+  "testimonials": {
+    "eyebrow": "Experiencias compartidas",
+    "title": "Lo que dicen las familias",
+    "items": [
+      {
+        "quote": "De verdad le agradezco todo su apoyo y estar pendiente de mi hijo.",
+        "attribution": "Comentario anónimo"
+      },
+      {
+        "quote": "No me había sentido tan bien atendida y escuchada.",
+        "attribution": "Comentario anónimo"
+      },
+      {
+        "quote": "Gracias por haberme dado el diagnóstico oportunamente.",
+        "attribution": "Comentario anónimo"
+      }
+    ]
+  },
   "faq": {
     "eyebrow": "Antes de la primera consulta",
     "title": "Preguntas frecuentes",

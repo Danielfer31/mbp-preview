@@ -9,6 +9,7 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(page.locator('#servicios')).toContainText('Neurodesarrollo y crianza respetuosa');
     await expect(page.locator('#dra')).toContainText('Dra. María Bernarda Pacheco');
     await expect(page.locator('#dra')).toContainText('+30 años de experiencia');
+    await expect(page.locator('#familias')).toContainText('Lo que dicen las familias');
     await expect(page.locator('#faq')).toContainText('Antes de la primera consulta');
     await expect(page.locator('#consultorio')).toContainText('Calle 77B número 57-141');
     await expect(page.locator('#consultorio')).toContainText('Centro Empresarial Las Américas 1');
@@ -64,7 +65,7 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await page.goto('/');
 
     const bands = page.locator('[data-band]');
-    await expect(bands).toHaveCount(6);
+    await expect(bands).toHaveCount(7);
 
     const backgrounds = await bands.evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).backgroundColor),
@@ -73,10 +74,11 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     expect(new Set(backgrounds).size).toBeGreaterThanOrEqual(4);
   });
 
-  test('retira testimonios no aprobados y muestra la imagen final al agendar', async ({ page }) => {
+  test('muestra comentarios anónimos aprobados y la imagen final al agendar', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('#familias')).toHaveCount(0);
+    await expect(page.locator('#familias')).toContainText('Comentario anónimo');
+    await expect(page.locator('#familias')).toContainText('diagnóstico oportunamente');
     await expect(page.locator('#agendar .appointment-panel__image img'))
       .toHaveAttribute('src', '/assets/contact-us.webp');
   });
