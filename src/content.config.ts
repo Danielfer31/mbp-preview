@@ -70,7 +70,6 @@ const landingSchema = z.object({
     title: z.string().min(1),
     items: z.array(z.object({
       quote: z.string().min(1),
-      attribution: z.string().min(1),
     })).min(1),
   }),
   faq: z.object({

@@ -74,11 +74,12 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     expect(new Set(backgrounds).size).toBeGreaterThanOrEqual(4);
   });
 
-  test('muestra comentarios anónimos aprobados y la imagen final al agendar', async ({ page }) => {
+  test('muestra comentarios aprobados sin atribución y la imagen final al agendar', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('#familias')).toContainText('Comentario anónimo');
+    await expect(page.locator('#familias')).not.toContainText('Comentario anónimo');
     await expect(page.locator('#familias')).toContainText('diagnóstico oportunamente');
+    await expect(page.locator('#familias .testimonial-card p').first()).toHaveCSS('font-size', '21.6px');
     await expect(page.locator('#agendar .appointment-panel__image img'))
       .toHaveAttribute('src', '/assets/contact-us.webp');
   });
