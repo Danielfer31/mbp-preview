@@ -91,7 +91,7 @@ const canonicalUrl = Astro.url.href;
       FOOTER — importado directamente; contiene el disclaimer clínico persistente
       requerido por Ley 23/1981 (Colombia) y el threat model T-01-09
     -->
-    <Footer />
+    <Footer currentPath={currentPath} />
 
     <!-- Reveal script externo: permite CSP sin unsafe-inline. -->
     <script src="/scripts/reveal.js" is:inline defer></script>

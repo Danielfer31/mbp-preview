@@ -12,6 +12,11 @@
 
 import landingData from '../content/landing/home.json';
 
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
 const currentYear = new Date().getFullYear();
 const officeAddress = landingData.office.address;
 ---
@@ -65,14 +70,16 @@ const officeAddress = landingData.office.address;
         </a>
       </div>
 
-      <!-- Columna: Dirección del consultorio -->
-      <div class="footer-location">
-        <p class="footer-location-label">Consultorio</p>
-        <address class="footer-location-address">
-          {officeAddress.map((line) => <>{line}<br /></>)}
-          Barranquilla
-        </address>
-      </div>
+      <!-- La dirección ya se muestra en la sección Consultorio de la página de inicio. -->
+      {currentPath !== '/' && (
+        <div class="footer-location">
+          <p class="footer-location-label">Consultorio</p>
+          <address class="footer-location-address">
+            {officeAddress.map((line) => <>{line}<br /></>)}
+            Barranquilla
+          </address>
+        </div>
+      )}
 
     </div>
 

@@ -15,6 +15,7 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(page.locator('#consultorio')).toContainText('Calle 77B número 57-141');
     await expect(page.locator('#consultorio')).toContainText('Centro Empresarial Las Américas 1');
     await expect(page.locator('#consultorio .office-band__copy > p:not(.eyebrow)')).toHaveCount(0);
+    await expect(page.getByText('Calle 77B número 57-141', { exact: true })).toHaveCount(1);
     await expect(page.locator('#agendar')).toContainText('Agenda tu cita');
   });
 
