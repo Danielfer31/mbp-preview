@@ -28,7 +28,7 @@
         "icon": "heart"
       },
       {
-        "title": "Neurodesarrollo y crianza respetuosa",
+        "title": "Crianza respetuosa",
         "body": "Desarrollo, comportamiento y emociones con una mirada respetuosa para cada familia.",
         "icon": "brain"
       },
@@ -54,7 +54,7 @@
       "Sin afán y con tiempo para escuchar: una valoración clínica completa, explicaciones claras y un plan diseñado para tu familia."
     ],
     "quote": "Los niños solo tienen una infancia. Cuidémosla juntos.",
-    "stats": "+30 años de experiencia · Pediatría · Neurodesarrollo"
+    "stats": "+30 años de experiencia · Pediatría"
   },
   "services": {
     "eyebrow": "Servicios especializados",
@@ -78,7 +78,7 @@
       {
         "title": "Alimentación y nutrición",
         "description": "Lactancia materna, alimentación complementaria y una relación tranquila con la comida.",
-        "detail": "Nutrición pediátrica"
+        "detail": "Lactancia y alimentación"
       },
       {
         "title": "Sueño y descanso",
@@ -91,7 +91,7 @@
         "detail": "Salud digestiva"
       },
       {
-        "title": "Neurodesarrollo y crianza respetuosa",
+        "title": "Crianza respetuosa",
         "description": "Desarrollo, comportamiento y emociones con una mirada respetuosa para cada familia.",
         "detail": "Conducta y desarrollo"
       },
@@ -136,7 +136,7 @@
       },
       {
         "question": "¿Qué llevo a la primera consulta?",
-        "answer": "La libreta de vacunación, estudios previos si los hay y una lista escrita de tus preguntas: ayuda más de lo que parece."
+        "answer": "El carnet de vacuna, estudios previos si los hay y una lista escrita de tus preguntas: ayuda más de lo que parece."
       },
       {
         "question": "¿Hay consultas a distancia?",
@@ -144,14 +144,13 @@
       },
       {
         "question": "¿Y si surge algo urgente entre consultas?",
-        "answer": "Las familias en seguimiento tienen un canal directo para dudas en horario de consultorio. Ante una emergencia siempre dirigirse a la guardia más cercana."
+        "answer": "Si surge una urgencia entre consultas, asiste a la urgencia más cercana. No esperes respuesta por mensajería."
       }
     ]
   },
   "office": {
     "eyebrow": "Consultorio · Centro Empresarial Las Américas 1",
     "title": "Nuestro consultorio",
-    "summary": "Calle 77B número 57-141 · Oficina 619 · Centro Empresarial Las Américas 1.",
     "address": [
       "Calle 77B número 57-141",
       "Centro Empresarial Las Américas 1 · Oficina 619"
@@ -179,7 +178,7 @@
     "eyebrow": "Reservar un espacio",
     "title": "Agenda tu cita",
     "body": "Escribinos por WhatsApp para confirmar disponibilidad y coordinar tu consulta.",
-    "notice": "No envíe información clínica por este canal. Ante una emergencia, diríjase a la guardia más cercana.",
+    "notice": "No envíe información clínica por este canal. Ante una emergencia, diríjase al servicio de urgencias más cercano.",
     "image": {
       "src": "/assets/contact-us.webp",
       "alt": "Mano de un bebé sobre una manta suave"

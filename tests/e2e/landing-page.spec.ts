@@ -6,13 +6,15 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
 
     await expect(page.locator('#hero')).toContainText('Desde antes de nacer');
     await expect(page.locator('#enfoque')).toContainText('Cómo puedo acompañar a tu familia');
-    await expect(page.locator('#servicios')).toContainText('Neurodesarrollo y crianza respetuosa');
+    await expect(page.locator('#servicios')).toContainText('Crianza respetuosa');
+    await expect(page.locator('#servicios')).not.toContainText('Nutrición pediátrica');
     await expect(page.locator('#dra')).toContainText('Dra. María Bernarda Pacheco');
     await expect(page.locator('#dra')).toContainText('+30 años de experiencia');
     await expect(page.locator('#familias')).toContainText('Lo que dicen las familias');
     await expect(page.locator('#faq')).toContainText('Antes de la primera consulta');
     await expect(page.locator('#consultorio')).toContainText('Calle 77B número 57-141');
     await expect(page.locator('#consultorio')).toContainText('Centro Empresarial Las Américas 1');
+    await expect(page.locator('#consultorio .office-band__copy > p:not(.eyebrow)')).toHaveCount(0);
     await expect(page.locator('#agendar')).toContainText('Agenda tu cita');
   });
 
@@ -59,6 +61,19 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await expect(coverageAnswer).toContainText('pólizas de salud');
     await expect(coverageAnswer).toContainText('medicina prepagada');
     await expect(coverageAnswer).not.toContainText('prioridad');
+  });
+
+  test('usa el vocabulario aprobado para documentos y urgencias', async ({ page }) => {
+    await page.goto('/');
+
+    const firstVisitAnswer = page.locator('#faq details').filter({ hasText: '¿Qué llevo a la primera consulta?' }).locator('p');
+    const emergencyAnswer = page.locator('#faq details').filter({ hasText: '¿Y si surge algo urgente entre consultas?' }).locator('p');
+
+    await expect(firstVisitAnswer).toContainText('carnet de vacuna');
+    await expect(firstVisitAnswer).not.toContainText('libreta');
+    await expect(emergencyAnswer).toContainText('urgencia más cercana');
+    await expect(emergencyAnswer).not.toContainText('guardia');
+    await expect(page.locator('#agendar')).not.toContainText('guardia');
   });
 
   test('mantiene bandas visuales diferenciadas en la landing', async ({ page }) => {

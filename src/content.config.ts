@@ -84,7 +84,6 @@ const landingSchema = z.object({
   office: z.object({
     eyebrow: z.string().min(1),
     title: z.string().min(1),
-    summary: z.string().min(1),
     address: z.array(z.string().min(1)).min(1),
     hours: z.array(z.object({
       day: z.string().min(1),

@@ -95,6 +95,7 @@ test.describe('Empty states y placeholders', () => {
     // (ServiceCard muestra nombre aunque descripción esté bloqueada)
     const servicesSection = page.locator('[aria-labelledby="services-grid-heading"], [aria-labelledby="services-heading"]').first();
     await expect(servicesSection).toBeAttached();
+    expect(body).not.toContain('Nutrición Pediátrica');
   });
 
   test('/contacto — muestra aviso de placeholder cuando datos de contacto están pendientes', async ({ page }) => {
