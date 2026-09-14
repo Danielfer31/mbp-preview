@@ -58,7 +58,11 @@ export interface CrearReservaInput {
 
 export class ReservaError extends Error {
   constructor(
-    public readonly code: "CALENDAR_UNAVAILABLE" | "SERVICE_NOT_FOUND" | "RESERVATION_NOT_REPROGRAMMABLE",
+    public readonly code:
+      | "CALENDAR_UNAVAILABLE"
+      | "SERVICE_NOT_FOUND"
+      | "RESERVATION_NOT_REPROGRAMMABLE"
+      | "RESERVATION_NOT_CANCELLABLE",
     message?: string
   ) {
     super(message ?? code);

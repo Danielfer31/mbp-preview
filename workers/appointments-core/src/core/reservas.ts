@@ -239,4 +239,40 @@ export async function reprogramarReserva(
   return rowToReserva(updated);
 }
 
+export async function cancelarReserva(env: Env, reservaId: string): Promise<Reserva> {
+  const current = await env.APPTS_DB
+    .prepare("SELECT * FROM reservas WHERE id = ?")
+    .bind(reservaId)
+    .first<ReservaRow>();
+  if (!current) throw new Error("RESERVATION_NOT_FOUND");
+  if (current.estado === "CANCELADA") return rowToReserva(current);
+  if (current.estado !== "CONFIRMADA" || !current.gcal_event_id) {
+    throw new ReservaError(
+      "RESERVATION_NOT_CANCELLABLE",
+      "Solo se pueden cancelar reservas confirmadas"
+    );
+  }
+
+  try {
+    await calendar.deleteEvent(env, env.GOOGLE_CALENDAR_ID, current.gcal_event_id);
+  } catch {
+    throw new ReservaError("CALENDAR_UNAVAILABLE", "Calendar no disponible");
+  }
+
+  const result = await env.APPTS_DB
+    .prepare("UPDATE reservas SET estado = 'CANCELADA' WHERE id = ? AND estado = 'CONFIRMADA'")
+    .bind(reservaId)
+    .run();
+  if (result.meta.changes !== 1) {
+    throw new ReservaError("RESERVATION_NOT_CANCELLABLE", "La reserva cambió mientras se cancelaba");
+  }
+
+  const updated = await env.APPTS_DB
+    .prepare("SELECT * FROM reservas WHERE id = ?")
+    .bind(reservaId)
+    .first<ReservaRow>();
+  if (!updated) throw new Error("RESERVATION_NOT_FOUND_AFTER_CANCELLATION");
+  return rowToReserva(updated);
+}
+
 export { rowToReserva };

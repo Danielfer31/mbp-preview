@@ -1,6 +1,5 @@
 import type { Env } from "../types";
-import * as calendar from "../calendar/client";
-import { reprogramarReserva } from "../core/reservas";
+import { cancelarReserva, reprogramarReserva } from "../core/reservas";
 import { ConflictoError, ReservaError } from "../types";
 
 interface AccessIdentity {
@@ -100,24 +99,21 @@ async function verifyAccessJwt(assertion: string, env: Env): Promise<AccessIdent
 }
 
 async function cancelReservation(request: Request, env: Env, id: string): Promise<Response> {
-  const reservation = await env.APPTS_DB
-    .prepare("SELECT id, estado, gcal_event_id FROM reservas WHERE id = ?")
-    .bind(id)
-    .first<{ id: string; estado: string; gcal_event_id: string | null }>();
-  if (!reservation) return json({ error: "NOT_FOUND" }, 404);
-  if (reservation.estado === "CANCELADA") return json({ ok: true, estado: "CANCELADA" }, 200);
-  if (reservation.gcal_event_id) {
-    try {
-      await calendar.deleteEvent(env, env.GOOGLE_CALENDAR_ID, reservation.gcal_event_id);
-    } catch {
-      return json({ error: "CALENDAR_UNAVAILABLE" }, 503);
+  try {
+    const reservation = await cancelarReserva(env, id);
+    return json({ ok: true, estado: reservation.estado }, 200);
+  } catch (error) {
+    if (error instanceof ReservaError && error.code === "CALENDAR_UNAVAILABLE") {
+      return json({ error: error.code }, 503);
     }
+    if (error instanceof ReservaError && error.code === "RESERVATION_NOT_CANCELLABLE") {
+      return json({ error: error.code }, 409);
+    }
+    if (error instanceof Error && error.message === "RESERVATION_NOT_FOUND") {
+      return json({ error: "NOT_FOUND" }, 404);
+    }
+    throw error;
   }
-  await env.APPTS_DB
-    .prepare("UPDATE reservas SET estado = 'CANCELADA' WHERE id = ? AND estado = 'CONFIRMADA'")
-    .bind(id)
-    .run();
-  return json({ ok: true, estado: "CANCELADA" }, 200);
 }
 
 async function reprogramReservation(request: Request, env: Env, id: string): Promise<Response> {
