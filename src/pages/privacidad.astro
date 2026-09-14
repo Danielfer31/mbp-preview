@@ -119,17 +119,37 @@ const privacyOwner = !isPrivacyOwnerBlocking && privacyOwnerField?.status === 'a
         )}
 
         <p>
-          Este sitio estático no almacena formularios ni crea registros propios. Al pulsar el botón de
-          WhatsApp, el navegador abre un servicio externo; cualquier dato que la persona escriba allí
-          queda sujeto a las políticas del proveedor y al manejo del consultorio, conforme a las
-          autorizaciones y obligaciones aplicables.
+          La página pública no guarda formularios en el navegador. Cuando la agenda esté habilitada,
+          el servicio temporal registra únicamente los datos administrativos necesarios para coordinar
+          la cita y aplica las políticas de los proveedores autorizados.
         </p>
       </section>
 
-      <!-- 4. PROCEDIMIENTO ANTE MENSAJES CLÍNICOS -->
+      <!-- 4. AGENDA TEMPORAL Y ELIMINACIÓN -->
+      <section class="privacy-section" aria-labelledby="retention-heading">
+        <h2 id="retention-heading" class="privacy-section__heading">
+          4. DATOS ADMINISTRATIVOS DE AGENDA
+        </h2>
+        <p>
+          Para solicitar una cita pueden tratarse temporalmente el nombre de quien agenda, el nombre
+          del niño o la niña, el servicio y el horario elegido. No se solicitan síntomas, diagnósticos,
+          resultados, documentos médicos, EPS, fecha de nacimiento ni motivo de consulta.
+        </p>
+        <p>
+          Los datos personales de una reserva se eliminan automáticamente como máximo 7 días después
+          de la cita, incluyendo nombres y datos de contacto protegidos. El registro administrativo de
+          una cita no es una historia clínica y no se crea una historia clínica desde este sitio.
+        </p>
+        <p>
+          El canal para solicitar una eliminación anticipada se informará junto con la activación de la
+          agenda. La puesta en producción requiere aprobación de privacidad, operación y coordinación técnica.
+        </p>
+      </section>
+
+      <!-- 5. PROCEDIMIENTO ANTE MENSAJES CLÍNICOS -->
       <section class="privacy-section" aria-labelledby="procedure-heading">
         <h2 id="procedure-heading" class="privacy-section__heading">
-          4. PROCEDIMIENTO ANTE MENSAJES CON CONTENIDO CLÍNICO
+          5. PROCEDIMIENTO ANTE MENSAJES CON CONTENIDO CLÍNICO
         </h2>
 
         {clinicalProcedureField?.status === 'aprobado' && clinicalProcedureField.value ? (
@@ -149,10 +169,10 @@ const privacyOwner = !isPrivacyOwnerBlocking && privacyOwnerField?.status === 'a
         </ul>
       </section>
 
-      <!-- 5. URGENCIAS -->
+      <!-- 6. URGENCIAS -->
       <section class="privacy-section privacy-section--emergency" aria-labelledby="emergency-heading">
         <h2 id="emergency-heading" class="privacy-section__heading">
-          5. SITUACIONES DE URGENCIA MÉDICA
+          6. SITUACIONES DE URGENCIA MÉDICA
         </h2>
 
         {emergencyField?.status === 'aprobado' && emergencyField.value ? (
@@ -170,10 +190,10 @@ const privacyOwner = !isPrivacyOwnerBlocking && privacyOwnerField?.status === 'a
         )}
       </section>
 
-      <!-- 6. ACTUALIZACIÓN -->
+      <!-- 7. ACTUALIZACIÓN -->
       <section class="privacy-section" aria-labelledby="updates-heading">
         <h2 id="updates-heading" class="privacy-section__heading">
-          6. ACTUALIZACIÓN DE ESTA POLÍTICA
+          7. ACTUALIZACIÓN DE ESTA POLÍTICA
         </h2>
         <p>
           Esta política puede actualizarse conforme el sitio complete su proceso de verificación de contenidos.
