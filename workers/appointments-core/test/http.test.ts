@@ -5,6 +5,18 @@ import { testEnv } from "./test-env";
 
 const origin = "https://doctora-maria-bernarda.pages.dev";
 
+async function webhookSignature(body: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(testEnv.WHATSAPP_APP_SECRET),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const digest = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body));
+  return `sha256=${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
 function reservationRequest(body: Record<string, unknown>, ip: string): Request {
   return new Request("https://api.example.test/reservas", {
     method: "POST",
@@ -121,5 +133,18 @@ describe("API web de reservas", () => {
 
     expect(first.status).toBe(201);
     expect(second.status).toBe(409);
+  });
+
+  it("accepts a valid Meta webhook without a browser Origin header", async () => {
+    const body = JSON.stringify({ entry: [] });
+    const request = new Request("https://api.example.test/webhook/whatsapp", {
+      method: "POST",
+      headers: { "X-Hub-Signature-256": await webhookSignature(body) },
+      body,
+    });
+
+    const response = await worker.fetch(request, testEnv);
+
+    expect(response.status).toBe(200);
   });
 });

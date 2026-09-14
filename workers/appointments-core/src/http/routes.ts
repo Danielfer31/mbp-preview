@@ -2,6 +2,7 @@ import type { CrearReservaInput, Env } from "../types";
 import { ConflictoError, ReservaError } from "../types";
 import { disponibilidad } from "../core/appointments-core";
 import { crearReserva } from "../core/reservas";
+import { webhook } from "../whatsapp/webhook";
 
 const OFFICIAL_SITE_ORIGIN = "https://doctora-maria-bernarda.pages.dev";
 const MAX_BODY_BYTES = 16 * 1024;
@@ -188,9 +189,21 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders(origin) });
   }
+  const url = new URL(request.url);
+  if (url.pathname === "/webhook/whatsapp") {
+    if (request.method === "GET") {
+      const mode = url.searchParams.get("hub.mode");
+      const token = url.searchParams.get("hub.verify_token");
+      const challenge = url.searchParams.get("hub.challenge");
+      if (mode === "subscribe" && token === env.WHATSAPP_VERIFY_TOKEN && challenge) {
+        return new Response(challenge, { status: 200 });
+      }
+      return new Response(null, { status: 403 });
+    }
+    return webhook(request, env);
+  }
   if (!isOfficialOrigin(request)) return new Response(null, { status: 403 });
 
-  const url = new URL(request.url);
   if (request.method === "GET" && url.pathname === "/servicios") {
     return getServices(env, origin);
   }

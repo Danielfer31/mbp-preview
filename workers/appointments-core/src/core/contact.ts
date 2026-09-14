@@ -68,6 +68,10 @@ async function hmacContacto(normalized: string, secret: string): Promise<string>
   return base64Encode(new Uint8Array(digest));
 }
 
+export async function calcularHmacContacto(raw: string, secret: string): Promise<string> {
+  return hmacContacto(normalizarContacto(raw), secret);
+}
+
 async function encryptContacto(normalized: string, secret: string): Promise<string> {
   const key = await importEncryptionKey(secret, ["encrypt"]);
   const iv = crypto.getRandomValues(new Uint8Array(CONTACT_IV_BYTES));

@@ -6,3 +6,7 @@ GOOGLE_CALENDAR_ID=consultorio@group.calendar.google.com
 MOTIVO_ENCRYPTION_KEY=reemplazar-con-clave-aes-256-base64-generada-localmente
 CONTACT_HMAC_KEY=reemplazar-con-secreto-hmac-generado-localmente
 CONTACT_ENCRYPTION_KEY=reemplazar-con-clave-aes-256-base64-generada-localmente
+WHATSAPP_APP_SECRET=reemplazar-con-app-secret-de-meta
+WHATSAPP_VERIFY_TOKEN=reemplazar-con-token-de-verificacion
+WHATSAPP_ACCESS_TOKEN=reemplazar-con-token-de-acceso
+WHATSAPP_PHONE_NUMBER_ID=reemplazar-con-id-del-numero

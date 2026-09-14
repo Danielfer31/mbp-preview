@@ -6,6 +6,10 @@ export interface Env {
   MOTIVO_ENCRYPTION_KEY: string;
   CONTACT_HMAC_KEY: string;
   CONTACT_ENCRYPTION_KEY: string;
+  WHATSAPP_APP_SECRET: string;
+  WHATSAPP_VERIFY_TOKEN: string;
+  WHATSAPP_ACCESS_TOKEN: string;
+  WHATSAPP_PHONE_NUMBER_ID: string;
 }
 
 export type EstadoReserva = "CONFIRMADA" | "CANCELADA" | "PENDIENTE";
