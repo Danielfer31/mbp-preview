@@ -4,6 +4,7 @@ import * as calendar from "../src/calendar/client";
 import { crearCita, cancelar, reprogramar } from "../src/core/appointments-core";
 import { ConflictoError } from "../src/types";
 import type { DatosPaciente, Slot } from "../src/types";
+import { testEnv } from "./test-env";
 
 const paciente: DatosPaciente = {
   acudienteNombre: "Ana Perez",
@@ -74,7 +75,7 @@ describe("cancelar", () => {
     expect(cancelada.estado).toBe("CANCELADA");
     expect(calendar.deleteEvent).toHaveBeenCalledWith(
       env,
-      env.GOOGLE_CALENDAR_ID,
+      testEnv.GOOGLE_CALENDAR_ID,
       "gcal-evt-3"
     );
 
@@ -101,7 +102,7 @@ describe("reprogramar", () => {
       reprogramar(env as any, original.id, slot("2026-09-09T15:00:00.000Z"), "secretaria")
     ).rejects.toBeInstanceOf(ConflictoError);
 
-    const { results } = await env.APPTS_DB.prepare("SELECT estado FROM citas WHERE id = ?")
+    const { results } = await testEnv.APPTS_DB.prepare("SELECT estado FROM citas WHERE id = ?")
       .bind(original.id)
       .all<{ estado: string }>();
     expect(results[0]?.estado).toBe("CONFIRMADA");

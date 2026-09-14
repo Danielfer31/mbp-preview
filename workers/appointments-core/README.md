@@ -7,6 +7,9 @@ citas. Sin WhatsApp, sin bot, sin dashboard, sin formulario web — eso es Etapa
 ## Alcance de Etapa 1
 
 - Esquema D1 con prevencion de doble reserva (`migrations/0001_init.sql`, `0002_seed.sql`).
+- Contrato de reservas efimeras con HMAC y cifrado del contacto (`migrations/0003_reservas_efimeras.sql`,
+  `src/core/contact.ts`, `src/core/reservas.ts`). Los datos personales se purgan siete dias
+  despues de terminar la cita.
 - Cliente de Google Calendar via service account (`src/calendar/client.ts`).
 - `appointments-core`: `disponibilidad`, `crearCita`, `cancelar`, `reprogramar`
   (`src/core/appointments-core.ts`).
@@ -15,7 +18,8 @@ citas. Sin WhatsApp, sin bot, sin dashboard, sin formulario web — eso es Etapa
 
 ## Secretos
 
-`GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_CALENDAR_ID`, `MOTIVO_ENCRYPTION_KEY`. En local: copiar
+`GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_CALENDAR_ID`, `MOTIVO_ENCRYPTION_KEY`, `CONTACT_HMAC_KEY`
+y `CONTACT_ENCRYPTION_KEY`. En local: copiar
 `.dev.vars.example` a `.dev.vars` (gitignored). En produccion: `wrangler secret put <NOMBRE>` —
 nunca en `wrangler.toml` ni en el repositorio (Cloudflare Secrets, ver Seccion 8.1 del design doc).
 

@@ -18,6 +18,8 @@ export default defineConfig(async () => {
           bindings: {
             TEST_MIGRATIONS: migrations,
             MOTIVO_ENCRYPTION_KEY: TEST_MOTIVO_KEY,
+            CONTACT_HMAC_KEY: "test-contact-hmac-key",
+            CONTACT_ENCRYPTION_KEY: TEST_MOTIVO_KEY,
             GOOGLE_CALENDAR_ID: "test-calendar@example.com",
             GOOGLE_SERVICE_ACCOUNT_JSON: "{}",
           },

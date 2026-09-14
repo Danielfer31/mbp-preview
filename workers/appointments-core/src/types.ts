@@ -38,6 +38,26 @@ export interface Reserva {
   creadaEn: string;
 }
 
+export interface CrearReservaInput {
+  profesionalId: number;
+  servicioId: number;
+  inicio: string;
+  fin: string;
+  acudienteNombre: string;
+  menorNombre: string;
+  contacto?: string;
+}
+
+export class ReservaError extends Error {
+  constructor(
+    public readonly code: "CALENDAR_UNAVAILABLE" | "SERVICE_NOT_FOUND",
+    message?: string
+  ) {
+    super(message ?? code);
+    this.name = "ReservaError";
+  }
+}
+
 export type EstadoCita = "RETENIDA" | "CONFIRMADA" | "PENDIENTE" | "CANCELADA";
 
 export type Canal = "web" | "whatsapp" | "dashboard";

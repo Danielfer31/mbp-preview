@@ -4,3 +4,5 @@
 GOOGLE_SERVICE_ACCOUNT_JSON={"type":"service_account","...":"..."}
 GOOGLE_CALENDAR_ID=consultorio@group.calendar.google.com
 MOTIVO_ENCRYPTION_KEY=reemplazar-con-clave-aes-256-base64-generada-localmente
+CONTACT_HMAC_KEY=reemplazar-con-secreto-hmac-generado-localmente
+CONTACT_ENCRYPTION_KEY=reemplazar-con-clave-aes-256-base64-generada-localmente

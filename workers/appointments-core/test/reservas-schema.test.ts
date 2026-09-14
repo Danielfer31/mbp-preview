@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { env } from "cloudflare:test";
+import { testEnv } from "./test-env";
 
 async function insertReserva(id: string, estado: "CONFIRMADA" | "PENDIENTE") {
-  return env.APPTS_DB
+  return testEnv.APPTS_DB
     .prepare(
       `INSERT INTO reservas (
         id, referencia, profesional_id, servicio_id, inicio, fin, estado,
