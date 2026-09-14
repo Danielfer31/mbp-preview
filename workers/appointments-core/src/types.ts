@@ -11,6 +11,9 @@ export interface Env {
   WHATSAPP_ACCESS_TOKEN: string;
   WHATSAPP_PHONE_NUMBER_ID: string;
   WHATSAPP_REMINDER_TEMPLATE: string;
+  ACCESS_TEAM_DOMAIN: string;
+  ACCESS_AUDIENCE: string;
+  ADMIN_EMAIL_ALLOWLIST: string;
 }
 
 export type EstadoReserva = "CONFIRMADA" | "CANCELADA" | "PENDIENTE";

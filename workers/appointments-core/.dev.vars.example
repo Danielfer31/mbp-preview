@@ -11,3 +11,6 @@ WHATSAPP_VERIFY_TOKEN=reemplazar-con-token-de-verificacion
 WHATSAPP_ACCESS_TOKEN=reemplazar-con-token-de-acceso
 WHATSAPP_PHONE_NUMBER_ID=reemplazar-con-id-del-numero
 WHATSAPP_REMINDER_TEMPLATE=reemplazar-con-nombre-de-plantilla-aprobada
+ACCESS_TEAM_DOMAIN=reemplazar-con-tu-dominio-de-cloudflare-access
+ACCESS_AUDIENCE=reemplazar-con-audience-de-cloudflare-access
+ADMIN_EMAIL_ALLOWLIST=secretaria@example.com

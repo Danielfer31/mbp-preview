@@ -3,6 +3,7 @@ import { ConflictoError, ReservaError } from "../types";
 import { disponibilidad } from "../core/appointments-core";
 import { crearReserva } from "../core/reservas";
 import { webhook } from "../whatsapp/webhook";
+import { handleAdminRequest } from "./admin-routes";
 
 const OFFICIAL_SITE_ORIGIN = "https://doctora-maria-bernarda.pages.dev";
 const MAX_BODY_BYTES = 16 * 1024;
@@ -202,6 +203,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     }
     return webhook(request, env);
   }
+  if (url.pathname.startsWith("/admin/")) return handleAdminRequest(request, env);
   if (!isOfficialOrigin(request)) return new Response(null, { status: 403 });
 
   if (request.method === "GET" && url.pathname === "/servicios") {
