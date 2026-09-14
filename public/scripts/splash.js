@@ -2,6 +2,8 @@ function initSplash() {
   const splash = document.getElementById('splash');
   if (!(splash instanceof HTMLElement)) return;
   const splashElement = splash;
+  if (splashElement.dataset.initialized === 'true') return;
+  splashElement.dataset.initialized = 'true';
 
   try {
     if (sessionStorage.getItem('splash-seen')) {
@@ -48,3 +50,8 @@ function initSplash() {
 }
 
 document.addEventListener('astro:page-load', initSplash);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSplash, { once: true });
+} else {
+  initSplash();
+}

@@ -39,3 +39,8 @@ function initNavigation() {
 }
 
 document.addEventListener('astro:page-load', initNavigation);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNavigation, { once: true });
+} else {
+  initNavigation();
+}
