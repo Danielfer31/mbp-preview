@@ -4,10 +4,17 @@
 
 import type { Env } from "./types";
 import { handleRequest } from "./http/routes";
+import { enviarRecordatorios, purgarReservas } from "./jobs/reminders";
 
 export { disponibilidad, crearCita, cancelar, reprogramar } from "./core/appointments-core";
 export type { Env, Slot, DatosPaciente, Cita, Canal, EstadoCita } from "./types";
 export { ConflictoError } from "./types";
+export { enviarRecordatorios, purgarReservas } from "./jobs/reminders";
+
+export async function scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+  const now = new Date();
+  await Promise.all([enviarRecordatorios(env, now), purgarReservas(env, now)]);
+}
 
 export default {
   async fetch(_request: Request, _env: Env): Promise<Response> {

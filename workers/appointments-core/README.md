@@ -20,7 +20,7 @@ citas. Sin WhatsApp, sin bot, sin dashboard, sin formulario web — eso es Etapa
 
 `GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_CALENDAR_ID`, `MOTIVO_ENCRYPTION_KEY`, `CONTACT_HMAC_KEY`,
 `CONTACT_ENCRYPTION_KEY`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`,
-`WHATSAPP_ACCESS_TOKEN` y `WHATSAPP_PHONE_NUMBER_ID`. En local: copiar
+`WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` y `WHATSAPP_REMINDER_TEMPLATE`. En local: copiar
 `.dev.vars.example` a `.dev.vars` (gitignored). En produccion: `wrangler secret put <NOMBRE>` —
 nunca en `wrangler.toml` ni en el repositorio (Cloudflare Secrets, ver Seccion 8.1 del design doc).
 

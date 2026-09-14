@@ -24,6 +24,7 @@ export default defineConfig(async () => {
             WHATSAPP_VERIFY_TOKEN: "test-whatsapp-verify-token",
             WHATSAPP_ACCESS_TOKEN: "test-whatsapp-access-token",
             WHATSAPP_PHONE_NUMBER_ID: "test-phone-number-id",
+            WHATSAPP_REMINDER_TEMPLATE: "recordatorio_cita_aprobado",
             GOOGLE_CALENDAR_ID: "test-calendar@example.com",
             GOOGLE_SERVICE_ACCOUNT_JSON: "{}",
           },

@@ -10,3 +10,4 @@ WHATSAPP_APP_SECRET=reemplazar-con-app-secret-de-meta
 WHATSAPP_VERIFY_TOKEN=reemplazar-con-token-de-verificacion
 WHATSAPP_ACCESS_TOKEN=reemplazar-con-token-de-acceso
 WHATSAPP_PHONE_NUMBER_ID=reemplazar-con-id-del-numero
+WHATSAPP_REMINDER_TEMPLATE=reemplazar-con-nombre-de-plantilla-aprobada
