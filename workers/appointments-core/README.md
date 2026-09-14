@@ -1,0 +1,34 @@
+# appointments-core
+
+Etapa 1 del diseno de agenda digital (`docs/superpowers/specs/2026-08-10-agenda-whatsapp-dashboard-design.md`,
+`.planning/adr/ADR-010-agenda-digital.md`). Motor de citas: unica pieza autorizada a crear
+citas. Sin WhatsApp, sin bot, sin dashboard, sin formulario web — eso es Etapa 2-4.
+
+## Alcance de Etapa 1
+
+- Esquema D1 con prevencion de doble reserva (`migrations/0001_init.sql`, `0002_seed.sql`).
+- Cliente de Google Calendar via service account (`src/calendar/client.ts`).
+- `appointments-core`: `disponibilidad`, `crearCita`, `cancelar`, `reprogramar`
+  (`src/core/appointments-core.ts`).
+- Cifrado AES-GCM del motivo de consulta (`src/core/crypto.ts`).
+- Puerta de salida: cero doble reserva bajo prueba de concurrencia (`test/concurrency.test.ts`).
+
+## Secretos
+
+`GOOGLE_SERVICE_ACCOUNT_JSON`, `GOOGLE_CALENDAR_ID`, `MOTIVO_ENCRYPTION_KEY`. En local: copiar
+`.dev.vars.example` a `.dev.vars` (gitignored). En produccion: `wrangler secret put <NOMBRE>` —
+nunca en `wrangler.toml` ni en el repositorio (Cloudflare Secrets, ver Seccion 8.1 del design doc).
+
+## Pendientes humanos antes de correr contra Calendar real
+
+Ver `.planning/phases/02-agenda-digital/02-01-PLAN.md` (`user_setup`): crear el service
+account de Google y compartir el calendario del consultorio; aprobar ADR-010.
+
+## Comandos
+
+```
+npm install
+npm run migrate:local
+npm test
+npm run dev
+```
