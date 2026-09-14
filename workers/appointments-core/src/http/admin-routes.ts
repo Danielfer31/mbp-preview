@@ -1,5 +1,7 @@
 import type { Env } from "../types";
 import * as calendar from "../calendar/client";
+import { reprogramarReserva } from "../core/reservas";
+import { ConflictoError, ReservaError } from "../types";
 
 interface AccessIdentity {
   email: string;
@@ -118,6 +120,41 @@ async function cancelReservation(request: Request, env: Env, id: string): Promis
   return json({ ok: true, estado: "CANCELADA" }, 200);
 }
 
+async function reprogramReservation(request: Request, env: Env, id: string): Promise<Response> {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "INVALID_JSON" }, 400);
+  }
+  if (
+    typeof body !== "object" ||
+    body === null ||
+    Array.isArray(body) ||
+    typeof (body as { inicio?: unknown }).inicio !== "string"
+  ) {
+    return json({ error: "START_REQUIRED" }, 400);
+  }
+
+  try {
+    const reserva = await reprogramarReserva(env, id, (body as { inicio: string }).inicio);
+    return json({ reserva }, 200);
+  } catch (error) {
+    if (error instanceof ConflictoError) return json({ error: "SLOT_UNAVAILABLE" }, 409);
+    if (error instanceof ReservaError) {
+      if (error.code === "CALENDAR_UNAVAILABLE") return json({ error: error.code }, 503);
+      if (error.code === "RESERVATION_NOT_REPROGRAMMABLE") return json({ error: error.code }, 409);
+    }
+    if (error instanceof Error && error.message === "RESERVATION_NOT_FOUND") {
+      return json({ error: "NOT_FOUND" }, 404);
+    }
+    if (error instanceof Error && error.message === "INVALID_RESERVATION_START") {
+      return json({ error: "INVALID_START" }, 400);
+    }
+    throw error;
+  }
+}
+
 export async function handleAdminRequest(request: Request, env: Env): Promise<Response> {
   const assertion = request.headers.get("Cf-Access-Jwt-Assertion");
   if (!assertion || !(await verifyAccessJwt(assertion, env))) return json({ error: "UNAUTHORIZED" }, 401);
@@ -142,6 +179,11 @@ export async function handleAdminRequest(request: Request, env: Env): Promise<Re
   const cancelMatch = url.pathname.match(/^\/admin\/reservas\/([^/]+)\/cancelar$/);
   if (request.method === "POST" && cancelMatch) {
     return cancelReservation(request, env, cancelMatch[1]);
+  }
+
+  const reprogramMatch = url.pathname.match(/^\/admin\/reservas\/([^/]+)\/reprogramar$/);
+  if (request.method === "POST" && reprogramMatch) {
+    return reprogramReservation(request, env, reprogramMatch[1]);
   }
 
   return json({ error: "NOT_FOUND" }, 404);

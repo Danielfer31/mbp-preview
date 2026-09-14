@@ -32,6 +32,18 @@ La secretaria usa Cloudflare Access: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUDIENCE` y
 Ver `.planning/phases/02-agenda-digital/02-01-PLAN.md` (`user_setup`): crear el service
 account de Google y compartir el calendario del consultorio; aprobar ADR-010.
 
+## Operación protegida
+
+Las rutas de secretaria requieren Cloudflare Access y una identidad cuyo correo esté en
+`ADMIN_EMAIL_ALLOWLIST`:
+
+- `GET /admin/reservas` muestra solo reservas activas y datos administrativos necesarios.
+- `POST /admin/reservas/:id/cancelar` elimina primero el evento de Calendar y luego cancela en D1.
+- `POST /admin/reservas/:id/reprogramar` recibe `{ "inicio": "<ISO-8601>" }` y rechaza destinos ocupados.
+
+La respuesta administrativa nunca expone el contacto cifrado. Si Calendar no responde, la
+operación falla cerrada y no se modifica la reserva.
+
 ## Comandos
 
 ```

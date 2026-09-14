@@ -157,4 +157,86 @@ export async function crearReserva(
   return rowToReserva(row);
 }
 
+export async function reprogramarReserva(
+  env: Env,
+  reservaId: string,
+  nuevoInicio: string
+): Promise<Reserva> {
+  const inicioMs = Date.parse(nuevoInicio);
+  if (!Number.isFinite(inicioMs)) throw new Error("INVALID_RESERVATION_START");
+
+  const current = await env.APPTS_DB
+    .prepare(
+      `SELECT r.*, s.nombre AS servicio_nombre, s.duracion_min
+       FROM reservas r
+       JOIN servicios s ON s.id = r.servicio_id
+       WHERE r.id = ?`
+    )
+    .bind(reservaId)
+    .first<ReservaRow & { servicio_nombre: string; duracion_min: number }>();
+  if (!current) throw new Error("RESERVATION_NOT_FOUND");
+  if (current.estado !== "CONFIRMADA" || !current.gcal_event_id) {
+    throw new ReservaError(
+      "RESERVATION_NOT_REPROGRAMMABLE",
+      "Solo se pueden reprogramar reservas confirmadas"
+    );
+  }
+
+  const nuevoFin = new Date(inicioMs + current.duracion_min * 60_000).toISOString();
+  const destination = await env.APPTS_DB
+    .prepare(
+      `SELECT id FROM reservas
+       WHERE profesional_id = ? AND inicio = ? AND estado IN ('CONFIRMADA', 'PENDIENTE') AND id <> ?
+       LIMIT 1`
+    )
+    .bind(current.profesional_id, new Date(inicioMs).toISOString(), reservaId)
+    .first<{ id: string }>();
+  if (destination) throw new ConflictoError();
+
+  try {
+    await calendar.updateEvent(env, env.GOOGLE_CALENDAR_ID, current.gcal_event_id, {
+      startISO: new Date(inicioMs).toISOString(),
+      endISO: nuevoFin,
+      timeZone: TIMEZONE,
+    });
+  } catch {
+    throw new ReservaError("CALENDAR_UNAVAILABLE", "Calendar no disponible");
+  }
+
+  try {
+    const updateResult = await env.APPTS_DB
+      .prepare(
+        `UPDATE reservas SET inicio = ?, fin = ?
+         WHERE id = ? AND estado = 'CONFIRMADA'`
+      )
+      .bind(new Date(inicioMs).toISOString(), nuevoFin, reservaId)
+      .run();
+    if (updateResult.meta.changes !== 1) {
+      throw new ReservaError(
+        "RESERVATION_NOT_REPROGRAMMABLE",
+        "La reserva cambió mientras se reprogramaba"
+      );
+    }
+  } catch (error) {
+    try {
+      await calendar.updateEvent(env, env.GOOGLE_CALENDAR_ID, current.gcal_event_id, {
+        startISO: current.inicio,
+        endISO: current.fin,
+        timeZone: TIMEZONE,
+      });
+    } catch {
+      throw new ReservaError("CALENDAR_UNAVAILABLE", "No se pudo revertir Calendar");
+    }
+    if (isUniqueConstraint(error)) throw new ConflictoError();
+    throw error;
+  }
+
+  const updated = await env.APPTS_DB
+    .prepare("SELECT * FROM reservas WHERE id = ?")
+    .bind(reservaId)
+    .first<ReservaRow>();
+  if (!updated) throw new Error("RESERVATION_NOT_FOUND_AFTER_REPROGRAMMING");
+  return rowToReserva(updated);
+}
+
 export { rowToReserva };
