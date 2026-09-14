@@ -40,8 +40,8 @@ describe('contrato de hardening de seguridad', () => {
   it('usa el host real del despliegue en canonical y sitemap', () => {
     const config = readProjectFile('astro.config.ts');
 
-    expect(config).toContain("site: 'https://114b8159.consultorio-mbp.pages.dev'");
-    expect(config).not.toContain('doctora-maria-bernarlda.pages.dev');
+    expect(config).toContain("site: 'https://doctora-maria-bernarda.pages.dev'");
+    expect(config).not.toContain('114b8159.consultorio-mbp.pages.dev');
   });
 
   it('mantiene la serialización del formulario fuera del HTML inline de Astro', () => {
@@ -49,8 +49,8 @@ describe('contrato de hardening de seguridad', () => {
 
     expect(page).not.toContain('searchParams.set(');
     expect(page).not.toContain("formData.get('name')");
-    expect(page).not.toContain("formData.get('contact')");
+    expect(page).not.toContain("formData.get('childName')");
     expect(page).not.toContain('define:vars');
-    expect(page).toContain('data-whatsapp-href={data.appointment.cta.href}');
+    expect(page).toContain("data-api-url={import.meta.env.PUBLIC_APPOINTMENTS_API_URL ?? '/api'}");
   });
 });

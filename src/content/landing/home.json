@@ -177,7 +177,7 @@
   "appointment": {
     "eyebrow": "Reservar un espacio",
     "title": "Agenda tu cita",
-    "body": "Escribinos por WhatsApp para confirmar disponibilidad y coordinar tu consulta.",
+    "body": "Elige un servicio y un horario disponible. La confirmación se realiza de forma segura y solo con datos administrativos.",
     "notice": "No envíe información clínica por este canal. Ante una emergencia, diríjase al servicio de urgencias más cercano.",
     "image": {
       "src": "/assets/contact-us.webp",
@@ -188,25 +188,17 @@
       "href": "https://wa.me/573243363349"
     },
     "form": {
-      "title": "Cuéntanos cómo agendar",
-      "intro": "Completa estos datos administrativos y continúa por WhatsApp.",
+      "title": "Elige tu horario",
+      "intro": "Completa estos datos administrativos para solicitar una cita.",
       "nameLabel": "Nombre de quien agenda",
       "namePlaceholder": "Tu nombre",
-      "contactLabel": "Teléfono de contacto",
-      "contactPlaceholder": "300 000 0000",
-      "coverageLabel": "Modalidad de atención",
-      "coverageOptions": [
-        { "value": "particular", "label": "Paciente particular" },
-        { "value": "prepaid", "label": "Medicina prepagada" },
-        { "value": "policy", "label": "Póliza de salud" }
-      ],
-      "scheduleLabel": "Horario preferido",
-      "scheduleOptions": [
-        { "value": "morning", "label": "En la mañana" },
-        { "value": "afternoon", "label": "En la tarde" }
-      ],
-      "submitLabel": "Continuar por WhatsApp",
-      "notice": "Este formulario es solo para coordinar la cita. No incluyas síntomas, diagnósticos ni documentos médicos."
+      "childNameLabel": "Nombre del niño o la niña",
+      "childNamePlaceholder": "Nombre",
+      "serviceLabel": "Servicio",
+      "dateLabel": "Fecha",
+      "startLabel": "Horario disponible",
+      "submitLabel": "Solicitar cita",
+      "notice": "Este formulario solo solicita una cita. No incluyas síntomas, diagnósticos ni documentos médicos."
     }
   }
 }

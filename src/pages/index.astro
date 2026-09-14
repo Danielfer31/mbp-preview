@@ -155,7 +155,7 @@ const iconPaths: Record<string, string> = {
         />
       </figure>
       <div class="appointment-panel__form-shell">
-        <form id="appointment-form" class="appointment-form" data-whatsapp-href={data.appointment.cta.href}>
+        <form id="appointment-form" class="appointment-form" data-api-url={import.meta.env.PUBLIC_APPOINTMENTS_API_URL ?? '/api'}>
           <div class="appointment-form__heading">
             <p class="eyebrow">{data.appointment.form.title}</p>
             <p>{data.appointment.form.intro}</p>
@@ -168,27 +168,26 @@ const iconPaths: Record<string, string> = {
             </label>
 
             <label>
-              <span>{data.appointment.form.contactLabel}</span>
-              <input name="contact" type="tel" autocomplete="off" inputmode="tel" maxlength="25" pattern="[+0-9 ()\-.]{7,25}" placeholder={data.appointment.form.contactPlaceholder} required />
+              <span>{data.appointment.form.childNameLabel}</span>
+              <input name="childName" type="text" autocomplete="off" inputmode="text" minlength="2" maxlength="80" pattern="[A-Za-zÀ-ÿ .'-]{2,80}" placeholder={data.appointment.form.childNamePlaceholder} required />
             </label>
 
             <label>
-              <span>{data.appointment.form.coverageLabel}</span>
-              <select name="coverage" required>
-                <option value="" disabled selected>Selecciona una opción</option>
-                {data.appointment.form.coverageOptions.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
+              <span>{data.appointment.form.serviceLabel}</span>
+              <select name="serviceId" required disabled>
+                <option value="" disabled selected>Cargando servicios</option>
               </select>
             </label>
 
             <label>
-              <span>{data.appointment.form.scheduleLabel}</span>
-              <select name="schedule" required>
-                <option value="" disabled selected>Selecciona una opción</option>
-                {data.appointment.form.scheduleOptions.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
+              <span>{data.appointment.form.dateLabel}</span>
+              <input name="date" type="date" autocomplete="off" required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.startLabel}</span>
+              <select name="start" required disabled>
+                <option value="" disabled selected>Selecciona una fecha y un servicio</option>
               </select>
             </label>
           </div>

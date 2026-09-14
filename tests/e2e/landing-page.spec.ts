@@ -26,32 +26,69 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     const form = page.locator('#appointment-form');
     await expect(form).toHaveCount(1);
     await expect(form.locator('input[name="name"]')).toHaveAttribute('maxlength', '80');
-    await expect(form.locator('input[name="contact"]')).toHaveAttribute('maxlength', '25');
-    await expect(form.locator('select[name="coverage"]')).toBeVisible();
-    await expect(form.locator('select[name="schedule"]')).toBeVisible();
+    await expect(form.locator('input[name="childName"]')).toHaveAttribute('maxlength', '80');
+    await expect(form.locator('select[name="serviceId"]')).toBeVisible();
+    await expect(form.locator('input[name="date"]')).toBeVisible();
+    await expect(form.locator('select[name="start"]')).toBeVisible();
     await expect(form.locator('input[name="consent"]')).toBeVisible();
     await expect(form.locator('textarea')).toHaveCount(0);
     await expect(form).toContainText('WhatsApp');
   });
 
-  test('abre WhatsApp con un mensaje administrativo validado y sin contenido clínico', async ({ page }) => {
+  test('envía una reserva mínima y muestra la referencia confirmada', async ({ page }) => {
+    let reservationBody: Record<string, unknown> | undefined;
+    await page.route('**/api/servicios', (route) => route.fulfill({
+      json: { servicios: [{ id: 1, nombre: 'Consulta pediátrica', duracionMin: 45 }] },
+    }));
+    await page.route('**/api/disponibilidad**', (route) => route.fulfill({
+      json: {
+        slots: [{
+          profesionalId: 1,
+          servicioId: 1,
+          inicio: '2030-01-02T14:00:00.000Z',
+          fin: '2030-01-02T14:45:00.000Z',
+        }],
+      },
+    }));
+    await page.route('**/api/reservas', async (route) => {
+      reservationBody = JSON.parse(route.request().postData() ?? '{}') as Record<string, unknown>;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          reserva: {
+            referencia: 'AB12CD34',
+            inicio: '2030-01-02T14:00:00.000Z',
+            fin: '2030-01-02T14:45:00.000Z',
+            estado: 'CONFIRMADA',
+          },
+          whatsappHandoffUrl: 'https://wa.me/?text=VINCULAR%3Atest-token',
+        }),
+      });
+    });
     await page.goto('/');
+    await page.locator('#splash').evaluate((element) => {
+      (element as HTMLElement).style.display = 'none';
+    });
 
     const form = page.locator('#appointment-form');
     await form.locator('input[name="name"]').fill("Ana María O'Neil");
-    await form.locator('input[name="contact"]').fill('+57 300 123 4567');
-    await form.locator('select[name="coverage"]').selectOption('particular');
-    await form.locator('select[name="schedule"]').selectOption('morning');
+    await form.locator('input[name="childName"]').fill("Sofía O'Neil");
+    await form.locator('select[name="serviceId"]').selectOption('1');
+    await form.locator('input[name="date"]').fill('2030-01-02');
+    await form.locator('select[name="start"]').selectOption({ index: 1 });
     await form.locator('input[name="consent"]').check();
 
-    const popupPromise = page.waitForEvent('popup');
     await form.locator('button[type="submit"]').click();
-    const popup = await popupPromise;
-    const popupUrl = new URL(popup.url());
-
-    expect(['https://wa.me', 'https://api.whatsapp.com']).toContain(popupUrl.origin);
-    expect(popupUrl.hash).toBe('');
-    await expect(page.locator('#appointment-form-status')).toContainText('WhatsApp');
+    await expect(page.locator('#appointment-form-status')).toContainText(/confirmada/i);
+    await expect(page.locator('#appointment-form-status')).toContainText('AB12CD34');
+    expect(reservationBody).toEqual({
+      servicioId: 1,
+      inicio: '2030-01-02T14:00:00.000Z',
+      acudienteNombre: "Ana María O'Neil",
+      menorNombre: "Sofía O'Neil",
+      consentimiento: true,
+    });
   });
 
   test('informa las modalidades de atención sin priorizar una cobertura', async ({ page }) => {
