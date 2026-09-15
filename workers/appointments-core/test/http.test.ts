@@ -31,6 +31,7 @@ function reservationRequest(body: Record<string, unknown>, ip: string): Request 
 
 beforeEach(() => {
   vi.restoreAllMocks();
+  vi.spyOn(calendar, "freebusy").mockResolvedValue([]);
 });
 
 describe("API web de reservas", () => {
@@ -122,7 +123,7 @@ describe("API web de reservas", () => {
     vi.spyOn(calendar, "createEvent").mockResolvedValue({ id: "gcal-http-2" });
     const body = {
       servicioId: 1,
-      inicio: "2026-10-18T13:00:00.000Z",
+      inicio: "2026-10-19T13:00:00.000Z",
       acudienteNombre: "Ana Perez",
       menorNombre: "Sofia Perez",
       consentimiento: true,

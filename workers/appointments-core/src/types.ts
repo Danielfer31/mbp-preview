@@ -60,6 +60,7 @@ export class ReservaError extends Error {
   constructor(
     public readonly code:
       | "CALENDAR_UNAVAILABLE"
+      | "SLOT_UNAVAILABLE"
       | "SERVICE_NOT_FOUND"
       | "RESERVATION_NOT_REPROGRAMMABLE"
       | "RESERVATION_NOT_CANCELLABLE",

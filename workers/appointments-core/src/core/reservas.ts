@@ -7,6 +7,7 @@ import type {
 } from "../types";
 import { ConflictoError, ReservaError } from "../types";
 import * as calendar from "../calendar/client";
+import { disponibilidad } from "./appointments-core";
 import { protegerContacto } from "./contact";
 import { TIMEZONE } from "./schedule-config";
 
@@ -67,13 +68,48 @@ function reference(): string {
   return crypto.randomUUID().replaceAll("-", "").slice(0, 16).toUpperCase();
 }
 
+function bogotaDate(iso: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(iso));
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 export async function crearReserva(
   env: Env,
   input: CrearReservaInput,
   canal: CanalReserva
 ): Promise<Reserva> {
+  const inicioMs = Date.parse(input.inicio);
+  const finMs = Date.parse(input.fin);
+  if (!Number.isFinite(inicioMs) || !Number.isFinite(finMs) || finMs <= inicioMs) {
+    throw new ReservaError("SLOT_UNAVAILABLE", "El horario solicitado no es valido");
+  }
+
+  const inicioISO = new Date(inicioMs).toISOString();
+  const finISO = new Date(finMs).toISOString();
+  const servicio = await env.APPTS_DB
+    .prepare("SELECT nombre FROM servicios WHERE id = ? AND activo = 1")
+    .bind(input.servicioId)
+    .first<{ nombre: string }>();
+  if (!servicio) {
+    throw new ReservaError("SERVICE_NOT_FOUND", "Servicio no encontrado");
+  }
+
+  const slots = await disponibilidad(env, input.servicioId, input.profesionalId, {
+    desde: bogotaDate(inicioISO),
+    hasta: bogotaDate(inicioISO),
+  });
+  if (!slots.some((slot) => slot.inicio === inicioISO && slot.fin === finISO)) {
+    throw new ReservaError("SLOT_UNAVAILABLE", "El horario solicitado no esta disponible");
+  }
+
   const now = new Date().toISOString();
-  const purgarEn = retentionDeadline(input.fin);
+  const purgarEn = retentionDeadline(finISO);
   const reservaId = crypto.randomUUID();
   const reservaReferencia = reference();
   const contacto = input.contacto
@@ -99,8 +135,8 @@ export async function crearReserva(
         reservaReferencia,
         input.profesionalId,
         input.servicioId,
-        input.inicio,
-        input.fin,
+        inicioISO,
+        finISO,
         input.acudienteNombre,
         input.menorNombre,
         contacto?.hmac ?? null,
@@ -116,24 +152,12 @@ export async function crearReserva(
     throw error;
   }
 
-  const servicio = await env.APPTS_DB
-    .prepare("SELECT nombre FROM servicios WHERE id = ? AND activo = 1")
-    .bind(input.servicioId)
-    .first<{ nombre: string }>();
-  if (!servicio) {
-    await env.APPTS_DB
-      .prepare("UPDATE reservas SET estado = 'CANCELADA' WHERE id = ?")
-      .bind(reservaId)
-      .run();
-    throw new ReservaError("SERVICE_NOT_FOUND", "Servicio no encontrado");
-  }
-
   let event: { id: string };
   try {
     event = await calendar.createEvent(env, env.GOOGLE_CALENDAR_ID, {
       summary: `${servicio.nombre} ${reservaReferencia}`,
-      startISO: input.inicio,
-      endISO: input.fin,
+      startISO: inicioISO,
+      endISO: finISO,
       timeZone: TIMEZONE,
     });
   } catch {

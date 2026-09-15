@@ -178,6 +178,9 @@ async function createWebReservation(request: Request, env: Env): Promise<Respons
     return json({ reserva, whatsappHandoffUrl }, 201, origin);
   } catch (error) {
     if (error instanceof ConflictoError) return json({ error: "SLOT_UNAVAILABLE" }, 409, origin);
+    if (error instanceof ReservaError && error.code === "SLOT_UNAVAILABLE") {
+      return json({ error: "SLOT_UNAVAILABLE" }, 409, origin);
+    }
     if (error instanceof ReservaError && error.code === "CALENDAR_UNAVAILABLE") {
       return json({ error: "CALENDAR_UNAVAILABLE" }, 503, origin);
     }

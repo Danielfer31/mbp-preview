@@ -8,6 +8,32 @@ import { encryptMotivo, decryptMotivo, loadKeyFromEnv } from "./crypto";
 import { PLANTILLA_SEMANAL, TIMEZONE } from "./schedule-config";
 
 const MOTIVO_RETENCION_DIAS = 30;
+const MAX_MOTIVO_NOTA_CARACTERES = 200;
+const MOTIVO_CATEGORIAS = new Set([
+  "Control de crecimiento",
+  "Recién nacido",
+  "Enfermedad respiratoria",
+  "Fiebre / infección",
+  "Conducta y desarrollo",
+  "Nutrición",
+  "Control de programa",
+  "Prefiero no decir",
+]);
+
+function validarMotivo(paciente: DatosPaciente): void {
+  if (
+    paciente.motivoCategoria !== undefined &&
+    !MOTIVO_CATEGORIAS.has(paciente.motivoCategoria)
+  ) {
+    throw new Error("MOTIVO_CATEGORIA_INVALIDA");
+  }
+  if (
+    paciente.motivoNota !== undefined &&
+    Array.from(paciente.motivoNota).length > MAX_MOTIVO_NOTA_CARACTERES
+  ) {
+    throw new Error("MOTIVO_NOTA_DEMASIADO_LARGA");
+  }
+}
 
 // --- Utilidades de horario (Bogota = UTC-5 constante, sin horario de verano) ---
 
@@ -74,11 +100,32 @@ export async function disponibilidad(
   const timeMin = candidatos[0].inicio;
   const timeMax = candidatos[candidatos.length - 1].fin;
   const ocupados = await calendar.freebusy(env, env.GOOGLE_CALENDAR_ID, timeMin, timeMax);
+  const { results: citasActivas } = await env.APPTS_DB
+    .prepare(
+      `SELECT inicio, fin FROM citas
+       WHERE profesional_id = ? AND estado != 'CANCELADA'
+         AND inicio < ? AND fin > ?`
+    )
+    .bind(profesionalId, timeMax, timeMin)
+    .all<{ inicio: string; fin: string }>();
+  const { results: reservasActivas } = await env.APPTS_DB
+    .prepare(
+      `SELECT inicio, fin FROM reservas
+       WHERE profesional_id = ? AND estado IN ('CONFIRMADA', 'PENDIENTE')
+         AND inicio < ? AND fin > ?`
+    )
+    .bind(profesionalId, timeMax, timeMin)
+    .all<{ inicio: string; fin: string }>();
+  const bloqueos = [
+    ...ocupados,
+    ...citasActivas.map((cita) => ({ start: cita.inicio, end: cita.fin })),
+    ...reservasActivas.map((reserva) => ({ start: reserva.inicio, end: reserva.fin })),
+  ];
 
   return candidatos.filter((slot) => {
     const slotInicio = new Date(slot.inicio);
     const slotFin = new Date(slot.fin);
-    return !ocupados.some((busy) =>
+    return !bloqueos.some((busy) =>
       seSuperponen(slotInicio, slotFin, new Date(busy.start), new Date(busy.end))
     );
   });
@@ -143,6 +190,7 @@ export async function crearCita(
   paciente: DatosPaciente,
   canal: Canal
 ): Promise<Cita> {
+  validarMotivo(paciente);
   const id = crypto.randomUUID();
   const nowISO = new Date().toISOString();
 
@@ -158,18 +206,6 @@ export async function crearCita(
 
   const acudienteId = crypto.randomUUID();
   const menorId = crypto.randomUUID();
-  await env.APPTS_DB.batch([
-    env.APPTS_DB.prepare(
-      "INSERT INTO acudientes (id, telefono, nombre, correo) VALUES (?, ?, ?, ?)"
-    ).bind(acudienteId, paciente.acudienteTelefono ?? null, paciente.acudienteNombre, paciente.acudienteCorreo ?? null),
-    env.APPTS_DB.prepare(
-      "INSERT INTO menores (id, nombre, fecha_nacimiento_aprox) VALUES (?, ?, ?)"
-    ).bind(menorId, paciente.menorNombre, paciente.menorFechaNacimientoAprox ?? null),
-    env.APPTS_DB.prepare(
-      "INSERT INTO acudiente_menor (acudiente_id, menor_id, parentesco) VALUES (?, ?, NULL)"
-    ).bind(acudienteId, menorId),
-  ]);
-
   // 1) Retencion: INSERT falla en seco si el slot ya existe (indice unico parcial, Seccion 6).
   try {
     await env.APPTS_DB.prepare(
@@ -177,7 +213,7 @@ export async function crearCita(
         (id, gcal_event_id, profesional_id, servicio_id, inicio, fin, canal, estado,
          menor_id, acudiente_id, motivo_categoria, motivo_nota_cifrada, motivo_expira_en,
          creada_en, creada_por)
-       VALUES (?, NULL, ?, ?, ?, ?, ?, 'RETENIDA', ?, ?, ?, ?, ?, ?, ?)`
+       VALUES (?, NULL, ?, ?, ?, ?, ?, 'RETENIDA', NULL, NULL, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
@@ -186,8 +222,6 @@ export async function crearCita(
         slot.inicio,
         slot.fin,
         canal,
-        menorId,
-        acudienteId,
         paciente.motivoCategoria ?? null,
         motivoNotaCifrada,
         motivoExpiraEn,
@@ -199,6 +233,35 @@ export async function crearCita(
     if (String(err).includes("UNIQUE")) {
       throw new ConflictoError();
     }
+    throw err;
+  }
+
+  // Los datos de paciente se escriben solo despues de ganar la retencion. El batch evita
+  // dejar acudientes/menores huerfanos si alguna de sus filas no puede persistirse.
+  try {
+    await env.APPTS_DB.batch([
+      env.APPTS_DB.prepare(
+        "INSERT INTO acudientes (id, telefono, nombre, correo) VALUES (?, ?, ?, ?)"
+      ).bind(
+        acudienteId,
+        paciente.acudienteTelefono ?? null,
+        paciente.acudienteNombre,
+        paciente.acudienteCorreo ?? null
+      ),
+      env.APPTS_DB.prepare(
+        "INSERT INTO menores (id, nombre, fecha_nacimiento_aprox) VALUES (?, ?, ?)"
+      ).bind(menorId, paciente.menorNombre, paciente.menorFechaNacimientoAprox ?? null),
+      env.APPTS_DB.prepare(
+        "INSERT INTO acudiente_menor (acudiente_id, menor_id, parentesco) VALUES (?, ?, NULL)"
+      ).bind(acudienteId, menorId),
+      env.APPTS_DB.prepare(
+        "UPDATE citas SET menor_id = ?, acudiente_id = ? WHERE id = ?"
+      ).bind(menorId, acudienteId, id),
+    ]);
+  } catch (err) {
+    await env.APPTS_DB.prepare("UPDATE citas SET estado = 'CANCELADA' WHERE id = ?")
+      .bind(id)
+      .run();
     throw err;
   }
 
@@ -275,7 +338,9 @@ export async function cancelar(env: Env, citaId: string, motivo: string, actor: 
   if (row.gcal_event_id) {
     await calendar.deleteEvent(env, env.GOOGLE_CALENDAR_ID, row.gcal_event_id);
   }
-  await auditar(env, actor, `CANCELAR:${motivo}`, citaId);
+  // El motivo se recibe para el contrato de la operacion, pero no se copia a auditoria:
+  // los registros operativos solo contienen acciones estructuradas, nunca texto libre.
+  await auditar(env, actor, "CANCELAR", citaId);
 
   return filaACita({ ...row, estado: "CANCELADA" });
 }
@@ -318,7 +383,7 @@ export async function reprogramar(
   await cancelar(env, citaId, "reprogramacion", actor);
 
   try {
-    return await crearCita(
+    const nuevaCita = await crearCita(
       env,
       nuevoSlot,
       {
@@ -332,6 +397,11 @@ export async function reprogramar(
       },
       original.canal
     );
+    if (nuevaCita.estado !== "CONFIRMADA") {
+      await cancelar(env, nuevaCita.id, "reprogramacion_no_confirmada", actor);
+      throw new Error("REPROGRAMACION_NO_CONFIRMADA");
+    }
+    return nuevaCita;
   } catch (err) {
     // Seccion 9.1: si la segunda operacion falla, la primera se revierte — el paciente
     // nunca queda sin cita.
