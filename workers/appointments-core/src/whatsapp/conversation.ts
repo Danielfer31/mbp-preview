@@ -14,6 +14,7 @@ import { crearReserva } from "../core/reservas";
 import { ConflictoError, ReservaError } from "../types";
 import type { Env, Slot } from "../types";
 import type { OutboundMessage } from "./fsm";
+import { pausar, pideHumano } from "./handoff";
 import { MSG, matchFaq } from "./messages";
 import {
   looksClinical,
@@ -276,6 +277,10 @@ async function reservar(env: Env, waId: string, draft: Draft, slot: Slot, now: D
 }
 
 export async function conversar(env: Env, waId: string, text: string, now: Date): Promise<OutboundMessage[]> {
+  if (pideHumano(text)) {
+    await pausar(env, waId, now);
+    return responder(waId, MSG.derivado_a_secretaria());
+  }
   const existente = await leer(env, waId);
   let prefijo = "";
   let draft: Draft;

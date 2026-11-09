@@ -2,6 +2,7 @@ import type { Env } from "../types";
 import type { IncomingWhatsAppMessage } from "./fsm";
 import { procesarMensaje } from "./fsm";
 import * as client from "./client";
+import { estaPausado, parseEcho, pausar } from "./handoff";
 
 interface MetaPayload {
   entry?: Array<{
@@ -72,12 +73,19 @@ export async function webhook(request: Request, env: Env): Promise<Response> {
   } catch {
     return new Response(null, { status: 400 });
   }
+  const echo = parseEcho(payload);
+  if (echo) {
+    await pausar(env, echo.to, new Date());
+    return new Response(null, { status: 200 });
+  }
   const extracted = extractMessage(payload);
   if (!extracted) return new Response(null, { status: 200 });
 
   const dedupeKey = `dedupe:whatsapp:${await sha256(extracted.message.id)}`;
   if (await env.APPTS_KV.get(dedupeKey)) return new Response(null, { status: 200 });
   await env.APPTS_KV.put(dedupeKey, "1", { expirationTtl: 48 * 60 * 60 });
+
+  if (await estaPausado(env, extracted.waId, new Date())) return new Response(null, { status: 200 });
 
   const outbound = await procesarMensaje(env, extracted.waId, extracted.message);
   for (const message of outbound) {
