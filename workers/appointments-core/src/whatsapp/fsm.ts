@@ -4,6 +4,7 @@ import { calcularHmacContacto, protegerContacto } from "../core/contact";
 import { cancelarReserva, crearReserva, reprogramarReserva } from "../core/reservas";
 import { disponibilidad } from "../core/appointments-core";
 import { TIMEZONE } from "../core/schedule-config";
+import { looksClinical } from "./parse";
 
 export interface IncomingWhatsAppMessage {
   id: string;
@@ -115,10 +116,6 @@ function cleanName(value: string): string | undefined {
   return name;
 }
 
-function resemblesClinicalText(value: string): boolean {
-  return /\b(fiebre|tos|dolor|vomit|diarrea|síntoma|sintoma|urgencia|medic|diagnóst|diagnost|tratamiento|respirar)\b/i.test(value);
-}
-
 async function listServices(env: Env): Promise<string> {
   const { results } = await env.APPTS_DB
     .prepare("SELECT id, nombre FROM servicios WHERE activo = 1 ORDER BY id")
@@ -203,7 +200,7 @@ async function linkReservation(env: Env, waId: string, token: string): Promise<O
 async function processSession(env: Env, waId: string, text: string, session: Session): Promise<OutboundMessage[]> {
   if (
     (session.state === "awaiting_caregiver" || session.state === "awaiting_minor") &&
-    resemblesClinicalText(text)
+    looksClinical(text)
   ) {
     await clearSession(env, waId);
     return reply(waId, "Este canal no recibe información clínica. Una persona te ayudará.");
