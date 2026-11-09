@@ -11,13 +11,12 @@ export interface BloqueHorario {
   horaFin: string; // "HH:MM"
 }
 
-// L-V 08:00-18:00, Sabado 08:00-12:00 (design doc Seccion 3). Bogota no tiene horario de
-// verano, por lo que el offset UTC-5 es constante todo el ano.
+// Horario publicado en la pagina de la doctora, confirmado por el usuario el 2026-11-09:
+// lunes y miercoles 14:00-18:00, martes y viernes 08:30-12:30. Jueves, sabado y domingo no hay
+// consulta. Bogota no tiene horario de verano, por lo que el offset UTC-5 es constante todo el ano.
 export const PLANTILLA_SEMANAL: BloqueHorario[] = [
-  { diaSemana: 1, horaInicio: "08:00", horaFin: "18:00" },
-  { diaSemana: 2, horaInicio: "08:00", horaFin: "18:00" },
-  { diaSemana: 3, horaInicio: "08:00", horaFin: "18:00" },
-  { diaSemana: 4, horaInicio: "08:00", horaFin: "18:00" },
-  { diaSemana: 5, horaInicio: "08:00", horaFin: "18:00" },
-  { diaSemana: 6, horaInicio: "08:00", horaFin: "12:00" },
+  { diaSemana: 1, horaInicio: "14:00", horaFin: "18:00" },
+  { diaSemana: 2, horaInicio: "08:30", horaFin: "12:30" },
+  { diaSemana: 3, horaInicio: "14:00", horaFin: "18:00" },
+  { diaSemana: 5, horaInicio: "08:30", horaFin: "12:30" },
 ];

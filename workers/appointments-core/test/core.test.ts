@@ -117,7 +117,7 @@ describe("disponibilidad", () => {
     vi.spyOn(calendar, "freebusy").mockResolvedValue([]);
     vi.spyOn(calendar, "createEvent").mockRejectedValue(new Error("Calendar caido"));
 
-    const inicio = "2026-09-14T13:00:00.000Z";
+    const inicio = "2026-09-14T19:00:00.000Z";
     const cita = await crearCita(env as any, slot(inicio), paciente, "web");
     expect(cita.estado).toBe("PENDIENTE");
 
@@ -133,14 +133,14 @@ describe("disponibilidad", () => {
     vi.spyOn(calendar, "freebusy").mockResolvedValue([]);
     vi.spyOn(calendar, "createEvent").mockResolvedValue({ id: "gcal-reserva-availability" });
 
-    const inicio = "2026-09-15T13:00:00.000Z";
+    const inicio = "2026-09-15T13:30:00.000Z";
     const reserva = await crearReserva(
       env as any,
       {
         profesionalId: 1,
         servicioId: 1,
         inicio,
-        fin: "2026-09-15T13:45:00.000Z",
+        fin: "2026-09-15T14:15:00.000Z",
         acudienteNombre: "Reserva acudiente",
         menorNombre: "Reserva menor",
       },

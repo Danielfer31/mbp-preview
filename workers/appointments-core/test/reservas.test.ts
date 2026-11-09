@@ -8,8 +8,8 @@ function input(overrides: Partial<CrearReservaInput> = {}): CrearReservaInput {
   return {
     profesionalId: 1,
     servicioId: 1,
-    inicio: "2026-10-13T13:00:00.000Z",
-    fin: "2026-10-13T13:45:00.000Z",
+    inicio: "2026-10-13T13:30:00.000Z",
+    fin: "2026-10-13T14:15:00.000Z",
     acudienteNombre: "Ana Perez",
     menorNombre: "Sofia Perez",
     contacto: "+573001234567",
@@ -41,8 +41,8 @@ describe("crearReserva", () => {
       crearReserva(
         testEnv,
         input({
-          inicio: "2026-10-14T13:00:00.000Z",
-          fin: "2026-10-14T13:45:00.000Z",
+          inicio: "2026-10-14T19:00:00.000Z",
+          fin: "2026-10-14T19:45:00.000Z",
         }),
         "web"
       )
@@ -50,7 +50,7 @@ describe("crearReserva", () => {
 
     const row = await testEnv.APPTS_DB
       .prepare("SELECT estado FROM reservas WHERE inicio = ?")
-      .bind("2026-10-14T13:00:00.000Z")
+      .bind("2026-10-14T19:00:00.000Z")
       .first<{ estado: string }>();
     expect(row?.estado).toBe("PENDIENTE");
   });
