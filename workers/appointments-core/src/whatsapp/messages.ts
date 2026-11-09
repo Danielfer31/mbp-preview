@@ -24,7 +24,9 @@ export type MsgKey =
   | "derivado_a_secretaria"
   | "no_se"
   | "retomar"
-  | "sesion_vencida";
+  | "sesion_vencida"
+  | "hora_ocupada"
+  | "sin_consentimiento";
 
 type Valores = Record<string, string>;
 
@@ -95,6 +97,14 @@ export const MSG: Record<MsgKey, (valores?: Valores) => string> = {
   retomar: plantilla("Tenemos una solicitud en curso. Continuemos donde quedamos. {pregunta}"),
   sesion_vencida: plantilla(
     "Ha pasado mucho tiempo desde tu último mensaje, así que empezamos de nuevo para cuidar tus datos."
+  ),
+  hora_ocupada: plantilla(
+    "Esa hora acaba de ocuparse. Estas son otras horas disponibles:\n{lista}\n" +
+      "Responde con el número de la hora que prefieres."
+  ),
+  sin_consentimiento: plantilla(
+    "Entendido, no guardo ningún dato. Si cambias de opinión, escríbeme cuando quieras. " +
+      "Una persona del consultorio también puede ayudarte."
   ),
 };
 

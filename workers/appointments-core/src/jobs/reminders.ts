@@ -104,7 +104,9 @@ export async function purgarReservas(env: Env, now: Date): Promise<number> {
           menor_nombre = NULL,
           contacto_hmac = NULL,
           contacto_cifrado = NULL,
-          contacto_expira_en = NULL
+          contacto_expira_en = NULL,
+          tipo_cifrado = NULL,
+          edad_cifrada = NULL
          WHERE id = ? AND estado IN ('CONFIRMADA', 'CANCELADA') AND purgar_en <= ?`
       )
       .bind(reservation.id, now.toISOString())

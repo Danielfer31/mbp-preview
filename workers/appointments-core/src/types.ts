@@ -14,6 +14,7 @@ export interface Env {
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUDIENCE: string;
   ADMIN_EMAIL_ALLOWLIST: string;
+  CONVERSATION_ENABLED?: string;
 }
 
 export type EstadoReserva = "CONFIRMADA" | "CANCELADA" | "PENDIENTE";

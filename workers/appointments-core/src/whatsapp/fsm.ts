@@ -4,6 +4,8 @@ import { calcularHmacContacto, protegerContacto } from "../core/contact";
 import { cancelarReserva, crearReserva, reprogramarReserva } from "../core/reservas";
 import { disponibilidad } from "../core/appointments-core";
 import { TIMEZONE } from "../core/schedule-config";
+import { conversar } from "./conversation";
+import { MSG } from "./messages";
 import { looksClinical } from "./parse";
 
 export interface IncomingWhatsAppMessage {
@@ -336,6 +338,7 @@ async function processSession(env: Env, waId: string, text: string, session: Ses
 
 export async function procesarMensaje(env: Env, waId: string, message: IncomingWhatsAppMessage): Promise<OutboundMessage[]> {
   if (message.type !== "text" || !message.text) {
+    if (env.CONVERSATION_ENABLED === "true") return reply(waId, MSG.solo_texto());
     return reply(waId, "Este canal solo gestiona agenda. Una persona te ayudará con cualquier consulta clínica.");
   }
 
@@ -389,6 +392,7 @@ export async function procesarMensaje(env: Env, waId: string, message: IncomingW
 
   const session = await readSession(env, waId);
   if (session) return processSession(env, waId, text, session);
+  if (env.CONVERSATION_ENABLED === "true") return conversar(env, waId, text, new Date());
   if (upper === "CONFIRMAR") return reply(waId, "No hay ninguna operación pendiente de confirmar.");
   return reply(waId, "No puedo procesar información clínica por este canal. Una persona te ayudará.");
 }
