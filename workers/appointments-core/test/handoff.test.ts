@@ -91,6 +91,9 @@ describe("pausa del bot cuando escribe la secretaria", () => {
     const out = await conversar(on, "573009990005", "quiero hablar con la secretaria", T0);
     expect(out[0].text).toContain("una persona del consultorio continuará");
     expect(await estaPausado(on, "573009990005", T0)).toBe(true);
+    const falso = await conversar(on, "573009990007", "quiero agendar para una persona de 5 años", T0);
+    expect(falso[0].text).not.toContain("continuará la conversación");
+    expect(await estaPausado(on, "573009990007", T0)).toBe(false);
     const normal = await conversar(on, "573009990006", "Ana Pérez", T0);
     expect(normal[0].text).not.toContain("continuará la conversación");
     expect(await estaPausado(on, "573009990006", T0)).toBe(false);

@@ -20,6 +20,32 @@ es una decisión separada y requiere aprobación de contenido.
       calendario correcto con permisos mínimos.
 - [ ] Ninguna clave, token, archivo `.dev.vars` o credencial queda en el repositorio.
 
+### Puertas humanas de la conversación (`CONVERSATION_ENABLED`)
+
+La capa conversacional queda apagada por defecto (`CONVERSATION_ENABLED` ausente o distinta de
+`"true"`). Ningún agente de IA enciende la bandera ni aprueba estos puntos.
+
+- [ ] Responsable de privacidad aprueba por escrito los datos nuevos: edad en meses, tipo de
+      paciente (particular, prepagada o póliza) y franja preferida. Se guardan cifrados y se
+      purgan con el plazo de 7 días (migración `0004_datos_conversacion.sql`).
+- [ ] La doctora lee y aprueba por escrito todas las plantillas de `src/whatsapp/messages.ts` y
+      las preguntas frecuentes, incluida la regla de no dar precios por este canal.
+- [ ] La doctora confirma duraciones (primera consulta de 1 hora frente a 45 minutos uniformes en
+      la base) y la correspondencia entre los 6 servicios de la base y los 8 de la página.
+      Mientras tanto la conversación usa el servicio 1 (primera vez) y el 6 (control).
+- [ ] Persona autorizada intenta la coexistencia del número +57 324 336 3349 con Meta (app
+      Business versión 2.24.17 o superior, sin dispositivos vinculados) y registra el resultado.
+      La disponibilidad en Colombia no está confirmada en la documentación oficial. Sin
+      coexistencia, la pausa por eco de la secretaria no funciona; queda solo la pausa cuando el
+      paciente pide hablar con una persona.
+- [ ] Persona autorizada revisa el nombre visible del perfil del número ("Dr Edilberto Imitola")
+      y el sitio web asociado antes de abrirlo a pacientes.
+- [ ] Operación acuerda que la secretaria revisa `GET /admin/reservas` y cancela con
+      `POST /admin/reservas/:id/cancelar` dentro de las 2 horas siguientes a cada cita
+      agendada (acuerdo operativo; el código no bloquea la cancelación pasado ese plazo).
+- [ ] Una persona designada, no un agente, enciende `CONVERSATION_ENABLED=true` tras recorrer la
+      prueba no productiva con el número de prueba.
+
 ## Configuración controlada
 
 1. Configurar los secretos del Worker con `wrangler secret put`; no copiar valores reales

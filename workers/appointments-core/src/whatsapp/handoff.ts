@@ -54,8 +54,8 @@ export function pideHumano(text: string): boolean {
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
   return (
-    /\b(hablar|comunicar|comunicarme|pasame|pasarme|necesito|prefiero|quiero)\b.*\b(secretaria|persona|humano|asesor|asesora|alguien)\b/.test(
+    /\b(hablar|comunicar|comunicarme|pasame|pasarme|comunicame)\b.*\bcon (la |una |un |el )?(secretaria|persona|humano|asesor|asesora|alguien)\b/.test(
       normal
-    ) || /\b(agente humano|atencion humana)\b/.test(normal)
+    ) || /\b(agente humano|atencion humana|quiero (a )?la secretaria)\b/.test(normal)
   );
 }
