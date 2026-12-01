@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as calendar from "../src/calendar/client";
 import { listEventsSince } from "../src/calendar/client";
+import * as calendarSyncJob from "../src/jobs/calendar-sync";
 import { reconciliarCalendar } from "../src/jobs/calendar-sync";
+import * as remindersJobs from "../src/jobs/reminders";
+import { scheduled } from "../src/index";
 import { SyncTokenInvalidoError } from "../src/types";
 import { testEnv } from "./test-env";
 
@@ -245,5 +248,21 @@ describe("reconciliarCalendar", () => {
     await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
 
     expect(await testEnv.APPTS_KV.get(SYNC_TOKEN_KV_KEY)).toBe("tok-recien-guardado");
+  });
+});
+
+describe("scheduled()", () => {
+  it("con controller.cron de sincronizacion llama reconciliarCalendar y no llama enviarRecordatorios/purgarReservas", async () => {
+    const reconciliar = vi
+      .spyOn(calendarSyncJob, "reconciliarCalendar")
+      .mockResolvedValue({ canceladas: 0, tokenReseteado: false });
+    const recordatorios = vi.spyOn(remindersJobs, "enviarRecordatorios").mockResolvedValue(0);
+    const purga = vi.spyOn(remindersJobs, "purgarReservas").mockResolvedValue(0);
+
+    await scheduled({ cron: "*/30 * * * *" } as ScheduledController, testEnv);
+
+    expect(reconciliar).toHaveBeenCalledTimes(1);
+    expect(recordatorios).not.toHaveBeenCalled();
+    expect(purga).not.toHaveBeenCalled();
   });
 });

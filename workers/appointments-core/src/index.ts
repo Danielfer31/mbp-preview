@@ -5,14 +5,25 @@
 import type { Env } from "./types";
 import { handleRequest } from "./http/routes";
 import { enviarRecordatorios, purgarReservas } from "./jobs/reminders";
+import { reconciliarCalendar } from "./jobs/calendar-sync";
 
 export { disponibilidad, crearCita, cancelar, reprogramar } from "./core/appointments-core";
 export type { Env, Slot, DatosPaciente, Cita, Canal, EstadoCita } from "./types";
 export { ConflictoError } from "./types";
 export { enviarRecordatorios, purgarReservas } from "./jobs/reminders";
+export { reconciliarCalendar } from "./jobs/calendar-sync";
 
-export async function scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+// Dos crons (wrangler.toml): el diario de recordatorios/purga y el de sincronizacion de
+// Calendar cada 30 min, separados porque tienen frecuencias distintas (design doc 2026-12-01,
+// seccion 5.2) — controller.cron distingue cual disparo.
+const CRON_SINCRONIZACION_CALENDAR = "*/30 * * * *";
+
+export async function scheduled(controller: ScheduledController, env: Env): Promise<void> {
   const now = new Date();
+  if (controller.cron === CRON_SINCRONIZACION_CALENDAR) {
+    await reconciliarCalendar(env, now);
+    return;
+  }
   await Promise.all([enviarRecordatorios(env, now), purgarReservas(env, now)]);
 }
 
