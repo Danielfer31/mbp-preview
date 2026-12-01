@@ -1,13 +1,70 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as calendar from "../src/calendar/client";
 import { listEventsSince } from "../src/calendar/client";
+import { reconciliarCalendar } from "../src/jobs/calendar-sync";
 import { SyncTokenInvalidoError } from "../src/types";
 import { testEnv } from "./test-env";
 
 // Clave literal: es privada en calendar/client.ts (TOKEN_KV_KEY), no se exporta.
 const ACCESS_TOKEN_KV_KEY = "google-calendar-access-token";
+// Clave literal: espejo de SYNC_TOKEN_KV_KEY en jobs/calendar-sync.ts, no se exporta.
+const SYNC_TOKEN_KV_KEY = "google-calendar-sync-token";
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
+}
+
+async function insertReserva(opts: {
+  id: string;
+  referencia: string;
+  estado: "CONFIRMADA" | "CANCELADA" | "PENDIENTE";
+  gcalEventId: string | null;
+  inicio: string;
+  canceladaPorSync?: boolean;
+}): Promise<void> {
+  // El indice parcial reservas_slot_activo exige inicio distinto por fila activa (mismo
+  // profesional_id) — cada test pasa su propio `inicio` para no chocar con otras filas que la
+  // suite ya insertó (el storage de D1 persiste entre los `it` de este archivo).
+  const finMs = Date.parse(opts.inicio) + 45 * 60_000;
+  await testEnv.APPTS_DB.prepare(
+    `INSERT INTO reservas (
+      id, referencia, profesional_id, servicio_id, inicio, fin, estado,
+      acudiente_nombre, menor_nombre, contacto_hmac, contacto_cifrado,
+      contacto_expira_en, purgar_en, gcal_event_id, canal, creada_en, cancelada_por_sync
+    ) VALUES (?, ?, 1, 1, ?, ?, ?, 'Ana Perez', 'Sofia Perez', NULL, NULL, NULL, ?, ?, 'web', ?, ?)`
+  )
+    .bind(
+      opts.id,
+      opts.referencia,
+      opts.inicio,
+      new Date(finMs).toISOString(),
+      opts.estado,
+      "2026-12-15T13:45:00.000Z",
+      opts.gcalEventId,
+      opts.inicio,
+      opts.canceladaPorSync ? 1 : 0
+    )
+    .run();
+}
+
+async function getReservaEstado(
+  id: string
+): Promise<{ estado: string; cancelada_por_sync: number } | null> {
+  const row = await testEnv.APPTS_DB.prepare(
+    "SELECT estado, cancelada_por_sync FROM reservas WHERE id = ?"
+  )
+    .bind(id)
+    .first<{ estado: string; cancelada_por_sync: number }>();
+  return row ?? null;
+}
+
+async function countAuditoria(accion: string, entidadId: string): Promise<number> {
+  const row = await testEnv.APPTS_DB.prepare(
+    "SELECT COUNT(*) AS n FROM auditoria WHERE accion = ? AND entidad_id = ?"
+  )
+    .bind(accion, entidadId)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
 }
 
 beforeEach(async () => {
@@ -80,5 +137,113 @@ describe("listEventsSince", () => {
     await expect(
       listEventsSince(testEnv, "clinic@example.com", "tok-vencido")
     ).rejects.toBeInstanceOf(SyncTokenInvalidoError);
+  });
+});
+
+describe("reconciliarCalendar", () => {
+  it("primer arranque (sin syncToken en KV) no cancela ninguna reserva existente", async () => {
+    await insertReserva({
+      id: "sync-baseline",
+      referencia: "REF-BASELINE",
+      estado: "CONFIRMADA",
+      gcalEventId: "evt-baseline",
+      inicio: "2026-11-01T13:00:00.000Z",
+    });
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [{ id: "evt-baseline", status: "cancelled" }],
+      nextSyncToken: "tok-primera-corrida",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(resultado).toEqual({ canceladas: 0, tokenReseteado: false });
+    expect(await getReservaEstado("sync-baseline")).toEqual({
+      estado: "CONFIRMADA",
+      cancelada_por_sync: 0,
+    });
+    expect(await testEnv.APPTS_KV.get(SYNC_TOKEN_KV_KEY)).toBe("tok-primera-corrida");
+  });
+
+  it("un evento cancelado con reserva CONFIRMADA correspondiente la marca CANCELADA y cancelada_por_sync=1", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    await insertReserva({
+      id: "sync-cancela",
+      referencia: "REF-CANCELA",
+      estado: "CONFIRMADA",
+      gcalEventId: "evt-cancela",
+      inicio: "2026-11-02T13:00:00.000Z",
+    });
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [{ id: "evt-cancela", status: "cancelled" }],
+      nextSyncToken: "tok-nuevo",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(resultado).toEqual({ canceladas: 1, tokenReseteado: false });
+    expect(await getReservaEstado("sync-cancela")).toEqual({
+      estado: "CANCELADA",
+      cancelada_por_sync: 1,
+    });
+    expect(await countAuditoria("CANCELAR_POR_SYNC", "sync-cancela")).toBe(1);
+  });
+
+  it("un evento cancelado sin reserva CONFIRMADA correspondiente no escribe nada y no rompe", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [{ id: "evt-desconocido", status: "cancelled" }],
+      nextSyncToken: "tok-nuevo",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(resultado).toEqual({ canceladas: 0, tokenReseteado: false });
+  });
+
+  it("un evento cancelado de una reserva que ya estaba CANCELADA no vuelve a auditar", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    await insertReserva({
+      id: "sync-ya-cancelada",
+      referencia: "REF-YA-CANCELADA",
+      estado: "CANCELADA",
+      gcalEventId: "evt-ya-cancelada",
+      inicio: "2026-11-03T13:00:00.000Z",
+    });
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [{ id: "evt-ya-cancelada", status: "cancelled" }],
+      nextSyncToken: "tok-nuevo",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(resultado).toEqual({ canceladas: 0, tokenReseteado: false });
+    expect(await getReservaEstado("sync-ya-cancelada")).toEqual({
+      estado: "CANCELADA",
+      cancelada_por_sync: 0,
+    });
+    expect(await countAuditoria("CANCELAR_POR_SYNC", "sync-ya-cancelada")).toBe(0);
+  });
+
+  it("ante SyncTokenInvalidoError borra el KV, audita RESET_SYNC_TOKEN y no cancela nada", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-vencido");
+    vi.spyOn(calendar, "listEventsSince").mockRejectedValue(new SyncTokenInvalidoError());
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(resultado).toEqual({ canceladas: 0, tokenReseteado: true });
+    expect(await testEnv.APPTS_KV.get(SYNC_TOKEN_KV_KEY)).toBeNull();
+    expect(await countAuditoria("RESET_SYNC_TOKEN", testEnv.GOOGLE_CALENDAR_ID)).toBe(1);
+  });
+
+  it("guarda el nextSyncToken en KV al terminar una corrida exitosa", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [],
+      nextSyncToken: "tok-recien-guardado",
+    });
+
+    await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(await testEnv.APPTS_KV.get(SYNC_TOKEN_KV_KEY)).toBe("tok-recien-guardado");
   });
 });
