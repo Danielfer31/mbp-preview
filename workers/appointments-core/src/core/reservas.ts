@@ -31,6 +31,7 @@ interface ReservaRow {
   gcal_event_id: string | null;
   canal: CanalReserva;
   creada_en: string;
+  cancelada_por_sync: number;
 }
 
 function rowToReserva(row: ReservaRow): Reserva {
@@ -52,6 +53,7 @@ function rowToReserva(row: ReservaRow): Reserva {
     gcalEventId: row.gcal_event_id,
     canal: row.canal,
     creadaEn: row.creada_en,
+    canceladaPorSync: row.cancelada_por_sync === 1,
   };
 }
 

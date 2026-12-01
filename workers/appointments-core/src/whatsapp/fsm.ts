@@ -169,6 +169,7 @@ async function findOwnedReservation(env: Env, waId: string, reference: string): 
     gcalEventId: row.gcal_event_id,
     canal: row.canal,
     creadaEn: row.creada_en,
+    canceladaPorSync: false,
   };
 }
 

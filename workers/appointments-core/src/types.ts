@@ -45,6 +45,7 @@ export interface Reserva {
   gcalEventId: string | null;
   canal: CanalReserva;
   creadaEn: string;
+  canceladaPorSync: boolean;
 }
 
 export interface CrearReservaInput {
