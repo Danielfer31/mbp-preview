@@ -1,4 +1,5 @@
 import type { Env } from "../types";
+import { SyncTokenInvalidoError } from "../types";
 
 // Cliente de Google Calendar via service account, sobre fetch nativo del runtime Workers.
 // `googleapis` (SDK oficial de Node) no es compatible con el runtime Workers — de ahi la
@@ -161,6 +162,50 @@ export async function createEvent(
   }
   const data = (await res.json()) as { id: string };
   return { id: data.id };
+}
+
+export async function listEventsSince(
+  env: Env,
+  calendarId: string,
+  syncToken?: string
+): Promise<{ events: { id: string; status: string }[]; nextSyncToken: string }> {
+  const events: { id: string; status: string }[] = [];
+  let pageToken: string | undefined;
+  let nextSyncToken: string | undefined;
+
+  do {
+    const params = new URLSearchParams();
+    if (syncToken) {
+      params.set("syncToken", syncToken);
+    } else {
+      params.set("timeMin", new Date().toISOString());
+    }
+    if (pageToken) params.set("pageToken", pageToken);
+
+    const res = await calendarFetch(
+      env,
+      `/calendars/${encodeURIComponent(calendarId)}/events?${params.toString()}`
+    );
+    if (res.status === 410) {
+      throw new SyncTokenInvalidoError();
+    }
+    if (!res.ok) {
+      throw new Error(`listEventsSince fallo: ${res.status} ${await res.text()}`);
+    }
+    const data = (await res.json()) as {
+      items?: { id: string; status: string }[];
+      nextPageToken?: string;
+      nextSyncToken?: string;
+    };
+    events.push(...(data.items ?? []));
+    pageToken = data.nextPageToken;
+    if (data.nextSyncToken) nextSyncToken = data.nextSyncToken;
+  } while (pageToken);
+
+  if (!nextSyncToken) {
+    throw new Error("listEventsSince: la respuesta final de Calendar no trajo nextSyncToken");
+  }
+  return { events, nextSyncToken };
 }
 
 export async function updateEvent(

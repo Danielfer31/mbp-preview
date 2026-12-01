@@ -117,3 +117,10 @@ export class ConflictoError extends Error {
     this.name = "ConflictoError";
   }
 }
+
+export class SyncTokenInvalidoError extends Error {
+  constructor(message = "El syncToken de Calendar venció o es invalido") {
+    super(message);
+    this.name = "SyncTokenInvalidoError";
+  }
+}
