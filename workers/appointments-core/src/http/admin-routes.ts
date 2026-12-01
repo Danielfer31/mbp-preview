@@ -156,6 +156,23 @@ export async function handleAdminRequest(request: Request, env: Env): Promise<Re
   if (!assertion || !(await verifyAccessJwt(assertion, env))) return json({ error: "UNAUTHORIZED" }, 401);
 
   const url = new URL(request.url);
+  if (request.method === "GET" && url.pathname === "/admin/reservas/canceladas-por-sync") {
+    const { results } = await env.APPTS_DB
+      .prepare(
+        `SELECT r.id, r.referencia, r.inicio, r.fin, r.estado,
+                r.acudiente_nombre AS acudienteNombre,
+                r.menor_nombre AS menorNombre,
+                s.nombre AS servicio
+         FROM reservas r
+         JOIN servicios s ON s.id = r.servicio_id
+         WHERE r.cancelada_por_sync = 1 AND r.purgar_en > ?
+         ORDER BY r.inicio DESC`
+      )
+      .bind(new Date().toISOString())
+      .all();
+    return json({ reservas: results }, 200);
+  }
+
   if (request.method === "GET" && url.pathname === "/admin/reservas") {
     const { results } = await env.APPTS_DB
       .prepare(
