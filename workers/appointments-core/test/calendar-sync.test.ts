@@ -181,7 +181,8 @@ describe("reconciliarCalendar", () => {
       nextSyncToken: "tok-nuevo",
     });
 
-    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+    // `now` anterior al `inicio` de la reserva: todavia no paso la cita.
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-10-15T00:00:00.000Z"));
 
     expect(resultado).toEqual({ canceladas: 1, tokenReseteado: false });
     expect(await getReservaEstado("sync-cancela")).toEqual({
@@ -249,6 +250,99 @@ describe("reconciliarCalendar", () => {
 
     expect(await testEnv.APPTS_KV.get(SYNC_TOKEN_KV_KEY)).toBe("tok-recien-guardado");
   });
+
+  // Hallazgos de la revision final (Important #1 y #2): sin filtro de fecha, una cita ya
+  // atendida que la doctora borra de Calendar al ordenar su agenda terminaba en la cola de la
+  // secretaria como si fuera una cancelacion reciente.
+  it("un evento cancelado de una cita que ya paso no la marca cancelada", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    await insertReserva({
+      id: "sync-pasada",
+      referencia: "REF-PASADA",
+      estado: "CONFIRMADA",
+      gcalEventId: "evt-pasada",
+      inicio: "2026-01-01T13:00:00.000Z",
+    });
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [{ id: "evt-pasada", status: "cancelled" }],
+      nextSyncToken: "tok-nuevo",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-11-10T00:00:00.000Z"));
+
+    expect(resultado.canceladas).toBe(0);
+    expect(await getReservaEstado("sync-pasada")).toEqual({
+      estado: "CONFIRMADA",
+      cancelada_por_sync: 0,
+    });
+  });
+
+  // Hallazgo de la revision final (Important #2): el SELECT-luego-UPDATE sin comprobar cuantas
+  // filas cambiaron podia auditar dos veces el mismo evento (dos corridas superpuestas, o el
+  // mismo evento repetido en una respuesta paginada).
+  it("el mismo evento cancelado repetido en la respuesta no se audita dos veces", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    await insertReserva({
+      id: "sync-duplicado",
+      referencia: "REF-DUPLICADO",
+      estado: "CONFIRMADA",
+      gcalEventId: "evt-duplicado",
+      inicio: "2026-11-08T13:00:00.000Z",
+    });
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [
+        { id: "evt-duplicado", status: "cancelled" },
+        { id: "evt-duplicado", status: "cancelled" },
+      ],
+      nextSyncToken: "tok-nuevo",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-10-15T00:00:00.000Z"));
+
+    expect(resultado.canceladas).toBe(1);
+    expect(await countAuditoria("CANCELAR_POR_SYNC", "sync-duplicado")).toBe(1);
+  });
+
+  // Hallazgo de la revision final (Important #3): antes se hacia un SELECT por evento recibido;
+  // con muchos eventos cancelados en una sola corrida (p. ej. la doctora vacia un dia completo de
+  // la agenda en Calendar) esto podia agotar el limite de consultas D1 del plan gratuito. Ahora
+  // es una sola consulta de escritura para todo el lote.
+  it("varios eventos cancelados en la misma corrida se procesan todos", async () => {
+    await testEnv.APPTS_KV.put(SYNC_TOKEN_KV_KEY, "tok-anterior");
+    await insertReserva({
+      id: "sync-multi-1",
+      referencia: "REF-MULTI-1",
+      estado: "CONFIRMADA",
+      gcalEventId: "evt-multi-1",
+      inicio: "2026-11-09T13:00:00.000Z",
+    });
+    await insertReserva({
+      id: "sync-multi-2",
+      referencia: "REF-MULTI-2",
+      estado: "CONFIRMADA",
+      gcalEventId: "evt-multi-2",
+      inicio: "2026-11-09T15:00:00.000Z",
+    });
+    vi.spyOn(calendar, "listEventsSince").mockResolvedValue({
+      events: [
+        { id: "evt-multi-1", status: "cancelled" },
+        { id: "evt-multi-2", status: "cancelled" },
+      ],
+      nextSyncToken: "tok-nuevo",
+    });
+
+    const resultado = await reconciliarCalendar(testEnv, new Date("2026-10-15T00:00:00.000Z"));
+
+    expect(resultado.canceladas).toBe(2);
+    expect(await getReservaEstado("sync-multi-1")).toEqual({
+      estado: "CANCELADA",
+      cancelada_por_sync: 1,
+    });
+    expect(await getReservaEstado("sync-multi-2")).toEqual({
+      estado: "CANCELADA",
+      cancelada_por_sync: 1,
+    });
+  });
 });
 
 describe("scheduled()", () => {
@@ -264,5 +358,37 @@ describe("scheduled()", () => {
     expect(reconciliar).toHaveBeenCalledTimes(1);
     expect(recordatorios).not.toHaveBeenCalled();
     expect(purga).not.toHaveBeenCalled();
+  });
+
+  // Hallazgo de la revision final (Important #4): cualquier cron no reconocido caia en el "else"
+  // y corria igual el job diario — si alguien cambia el intervalo en wrangler.toml sin tocar la
+  // constante, la sincronizacion se apaga en silencio y el diario corre de mas.
+  it("con controller.cron diario llama enviarRecordatorios y purgarReservas, no reconciliarCalendar", async () => {
+    const reconciliar = vi
+      .spyOn(calendarSyncJob, "reconciliarCalendar")
+      .mockResolvedValue({ canceladas: 0, tokenReseteado: false });
+    const recordatorios = vi.spyOn(remindersJobs, "enviarRecordatorios").mockResolvedValue(0);
+    const purga = vi.spyOn(remindersJobs, "purgarReservas").mockResolvedValue(0);
+
+    await scheduled({ cron: "0 5 * * *" } as ScheduledController, testEnv);
+
+    expect(recordatorios).toHaveBeenCalledTimes(1);
+    expect(purga).toHaveBeenCalledTimes(1);
+    expect(reconciliar).not.toHaveBeenCalled();
+  });
+
+  it("con controller.cron desconocido no llama ningun job y lo audita", async () => {
+    const reconciliar = vi
+      .spyOn(calendarSyncJob, "reconciliarCalendar")
+      .mockResolvedValue({ canceladas: 0, tokenReseteado: false });
+    const recordatorios = vi.spyOn(remindersJobs, "enviarRecordatorios").mockResolvedValue(0);
+    const purga = vi.spyOn(remindersJobs, "purgarReservas").mockResolvedValue(0);
+
+    await scheduled({ cron: "*/99 * * * *" } as ScheduledController, testEnv);
+
+    expect(reconciliar).not.toHaveBeenCalled();
+    expect(recordatorios).not.toHaveBeenCalled();
+    expect(purga).not.toHaveBeenCalled();
+    expect(await countAuditoria("CRON_DESCONOCIDO", "*/99 * * * *")).toBe(1);
   });
 });

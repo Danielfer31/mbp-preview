@@ -10,7 +10,7 @@ const SYNC_TOKEN_KV_KEY = "google-calendar-sync-token";
 
 export async function reconciliarCalendar(
   env: Env,
-  _now: Date
+  now: Date
 ): Promise<{ canceladas: number; tokenReseteado: boolean }> {
   const syncTokenPrevio = await env.APPTS_KV.get(SYNC_TOKEN_KV_KEY);
   const esPrimerArranque = syncTokenPrevio === null;
@@ -37,22 +37,30 @@ export async function reconciliarCalendar(
   // El primer arranque solo establece la linea base: jamas interpreta "sin historial" como
   // "todo lo anterior fue borrado" (anti-goal de la spec).
   if (!esPrimerArranque) {
-    for (const evento of resultado.events) {
-      if (evento.status !== "cancelled") continue;
-      const fila = await env.APPTS_DB.prepare(
-        "SELECT id FROM reservas WHERE gcal_event_id = ? AND estado = 'CONFIRMADA'"
-      )
-        .bind(evento.id)
-        .first<{ id: string }>();
-      if (!fila) continue;
+    const idsCancelados = resultado.events
+      .filter((evento) => evento.status === "cancelled")
+      .map((evento) => evento.id);
 
-      await env.APPTS_DB.prepare(
-        "UPDATE reservas SET estado = 'CANCELADA', cancelada_por_sync = 1 WHERE id = ? AND estado = 'CONFIRMADA'"
-      )
-        .bind(fila.id)
-        .run();
-      await auditar(env, "sync-calendar", "CANCELAR_POR_SYNC", fila.id);
-      canceladas += 1;
+    if (idsCancelados.length > 0) {
+      // Una sola UPDATE...RETURNING para todo el lote, no un SELECT por evento: evita agotar el
+      // limite de consultas D1 cuando se cancelan muchas citas en una corrida (revision final),
+      // y al comprobar el cambio atomicamente evita auditar dos veces el mismo evento repetido
+      // en la respuesta o una carrera con una cancelacion hecha por /admin.
+      // `inicio > ?` evita marcar como cancelacion reciente una cita que ya paso (revision final).
+      const { results } = await env.APPTS_DB
+        .prepare(
+          `UPDATE reservas SET estado = 'CANCELADA', cancelada_por_sync = 1
+           WHERE estado = 'CONFIRMADA' AND inicio > ?
+             AND gcal_event_id IN (SELECT value FROM json_each(?))
+           RETURNING id`
+        )
+        .bind(now.toISOString(), JSON.stringify(idsCancelados))
+        .all<{ id: string }>();
+
+      for (const fila of results) {
+        await auditar(env, "sync-calendar", "CANCELAR_POR_SYNC", fila.id);
+        canceladas += 1;
+      }
     }
   }
 

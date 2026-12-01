@@ -6,6 +6,7 @@ import type { Env } from "./types";
 import { handleRequest } from "./http/routes";
 import { enviarRecordatorios, purgarReservas } from "./jobs/reminders";
 import { reconciliarCalendar } from "./jobs/calendar-sync";
+import { auditar } from "./core/appointments-core";
 
 export { disponibilidad, crearCita, cancelar, reprogramar } from "./core/appointments-core";
 export type { Env, Slot, DatosPaciente, Cita, Canal, EstadoCita } from "./types";
@@ -15,7 +16,10 @@ export { reconciliarCalendar } from "./jobs/calendar-sync";
 
 // Dos crons (wrangler.toml): el diario de recordatorios/purga y el de sincronizacion de
 // Calendar cada 30 min, separados porque tienen frecuencias distintas (design doc 2026-12-01,
-// seccion 5.2) — controller.cron distingue cual disparo.
+// seccion 5.2) — controller.cron distingue cual disparo. Un valor no reconocido (p. ej. si se
+// cambia el intervalo en wrangler.toml sin actualizar esta constante) nunca corre el job diario
+// por omision: eso apagaria la sincronizacion en silencio (hallazgo de la revision final).
+const CRON_DIARIO = "0 5 * * *";
 const CRON_SINCRONIZACION_CALENDAR = "*/30 * * * *";
 
 export async function scheduled(controller: ScheduledController, env: Env): Promise<void> {
@@ -24,7 +28,11 @@ export async function scheduled(controller: ScheduledController, env: Env): Prom
     await reconciliarCalendar(env, now);
     return;
   }
-  await Promise.all([enviarRecordatorios(env, now), purgarReservas(env, now)]);
+  if (controller.cron === CRON_DIARIO) {
+    await Promise.all([enviarRecordatorios(env, now), purgarReservas(env, now)]);
+    return;
+  }
+  await auditar(env, "scheduled", "CRON_DESCONOCIDO", controller.cron || "sin-cron");
 }
 
 export default {
