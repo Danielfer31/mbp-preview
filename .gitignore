@@ -1,7 +1,11 @@
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 node_modules/
+.wrangler/
 dist/
 .astro/
 .next/
@@ -13,4 +17,6 @@ test-results/
 *.sqlite
 backups/
 tmp/
+.superpowers/brainstorm/
+docs/referencias/insumos-diseno/capturas/tmp-*.png
 
