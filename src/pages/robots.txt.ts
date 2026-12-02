@@ -1,31 +1,28 @@
 /**
  * robots.txt.ts — Endpoint estático para robots.txt
  *
- * Durante pre-producción (mientras el contenido médico está pendiente de
- * aprobación), el sitio se bloquea completamente al rastreo de crawlers.
+ * Las vistas previas bloquean el rastreo. La compilación pública permite
+ * que los buscadores lean las directivas de indexación de cada página.
  *
  * RESTRICCIONES de este archivo:
  * - NO contiene datos de contacto (teléfono, email, dirección)
  * - NO contiene afirmaciones médicas ni credenciales
  * - NO referencia dominio ficticio
  *
- * El dominio real se configura en astro.config.mjs (site: '...').
- * Este archivo simplemente bloquea crawlers — el Sitemap-URL usa la URL de Astro.
- *
- * Se habilitará indexación en producción tras aprobación de contenido médico.
+ * El dominio público se configura en astro.config.ts.
  */
 
 import type { APIRoute } from 'astro';
+import { isPublicSiteBuild } from '../lib/site-indexing';
 
-export const GET: APIRoute = ({ url }) => {
-  const sitemapUrl = new URL('/sitemap.xml', url.origin).href;
+export const GET: APIRoute = ({ site, url }) => {
+  const sitemapUrl = new URL('/sitemap.xml', site ?? url).href;
 
   const content = [
     '# robots.txt — Sitio de Dra. María Bernarda Pacheco',
-    '# Contenido pendiente de verificación médica — rastreo bloqueado temporalmente.',
     '',
     'User-agent: *',
-    'Disallow: /',
+    isPublicSiteBuild ? 'Allow: /' : 'Disallow: /',
     '',
     `Sitemap: ${sitemapUrl}`,
     '',

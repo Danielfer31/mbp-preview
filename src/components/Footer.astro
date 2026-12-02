@@ -83,9 +83,10 @@ const officeAddress = landingData.office.address;
 
     </div>
 
-    <p class="footer-legal">
-      <a href="/privacidad">Privacidad y condiciones de contacto</a>
-    </p>
+    <nav class="footer-legal" aria-label="Información legal">
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/terminos-y-condiciones">Términos y condiciones</a>
+    </nav>
 
     <!-- Copyright -->
     <p class="footer-copy">
@@ -241,6 +242,10 @@ const officeAddress = landingData.office.address;
   .footer-legal {
     margin: 0;
     text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md) var(--space-xl);
   }
 
   .footer-legal a {

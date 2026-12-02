@@ -1,0 +1,49 @@
+{
+  "path": "/terminos-y-condiciones",
+  "title": "Términos y condiciones",
+  "description": "Borrador de las condiciones de uso del sitio de la Dra. María Bernarda Pacheco.",
+  "notice": "Borrador para revisión; no vigente.",
+  "intro": "Estos términos describen el uso previsto del sitio. Deben revisarse y aprobarse antes de entrar en vigor.",
+  "sections": [
+    {
+      "title": "Propósito del sitio",
+      "paragraphs": [
+        "El sitio es de carácter informativo y ofrece información general sobre el consultorio y sus servicios, además de herramientas para consultar disponibilidad y enviar una solicitud administrativa de cita.",
+        "El contenido puede actualizarse y no reemplaza la confirmación directa de la información del consultorio o de una reserva."
+      ]
+    },
+    {
+      "title": "Información médica y relación profesional",
+      "paragraphs": [
+        "El contenido del sitio es informativo y no constituye diagnóstico, consejo, tratamiento ni prescripción médica. Consultar el sitio o enviar una solicitud de cita no crea por sí solo una relación médico-paciente.",
+        "No uses el formulario ni los canales de contacto para enviar síntomas, resultados de exámenes, fórmulas, fotografías o documentos médicos. Este sitio no es un canal de consulta clínica."
+      ]
+    },
+    {
+      "title": "Solicitudes de cita",
+      "paragraphs": [
+        "El formulario permite solicitar un horario disponible. La solicitud no confirma una cita hasta que el sitio muestre expresamente que quedó confirmada y entregue la referencia correspondiente.",
+        "La disponibilidad puede cambiar. Si el sitio indica que la solicitud quedó pendiente o que ocurrió un error, comunícate por un canal de atención confirmado antes de desplazarte al consultorio."
+      ]
+    },
+    {
+      "title": "Urgencias",
+      "paragraphs": [
+        "No uses este sitio, el formulario o los canales de mensajería para atender una urgencia médica. Ante una emergencia, acude al servicio de urgencias más cercano o comunícate con los servicios de emergencia de tu localidad."
+      ]
+    },
+    {
+      "title": "Uso adecuado",
+      "paragraphs": [
+        "Al navegar o usar el formulario, la persona usuaria debe proporcionar información administrativa exacta, no enviar datos clínicos y abstenerse de interferir con el funcionamiento o la seguridad del sitio.",
+        "Los enlaces o servicios de terceros, cuando se utilicen, se rigen además por las condiciones y políticas de sus respectivos proveedores."
+      ]
+    },
+    {
+      "title": "Estado de estos términos",
+      "paragraphs": [
+        "Este documento es un borrador para revisión. La identificación de la persona responsable, los canales de contacto, la jurisdicción aplicable y la fecha de vigencia deben confirmarse antes de aprobarlo."
+      ]
+    }
+  ]
+}

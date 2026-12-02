@@ -5,17 +5,20 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await page.goto('/');
 
     await expect(page.locator('#hero')).toContainText('Desde antes de nacer');
-    await expect(page.locator('#enfoque')).toContainText('Cómo puedo acompañar a tu familia');
-    await expect(page.locator('#servicios')).toContainText('Crianza respetuosa');
+    await expect(page.locator('#enfoque')).toContainText('Estoy contigo en cada etapa');
+    await expect(page.locator('#enfoque')).toContainText('Antes de que nazca');
+    await expect(page.locator('#servicios')).toContainText('CRIANZA Y DESARROLLO');
     await expect(page.locator('#servicios')).not.toContainText('Nutrición pediátrica');
-    await expect(page.locator('#dra')).toContainText('Dra. María Bernarda Pacheco');
-    await expect(page.locator('#dra')).toContainText('+30 años de experiencia');
+    await expect(page.locator('#integral')).toContainText('UNA MIRADA INTEGRAL');
+    await expect(page.locator('#dra')).toContainText('Soy la Dra. María Bernarda Pacheco.');
+    await expect(page.locator('#dra')).toContainText('Más de 30 años acompañando a niños y familias.');
     await expect(page.locator('#familias')).toContainText('Lo que dicen las familias');
-    await expect(page.locator('#faq')).toContainText('Antes de la primera consulta');
-    await expect(page.locator('#consultorio')).toContainText('Calle 77B número 57-141');
+    await expect(page.locator('#faq')).toContainText('Preguntas frecuentes');
+    await expect(page.locator('#consultorio')).toContainText('Calle 77B #57-141');
     await expect(page.locator('#consultorio')).toContainText('Centro Empresarial Las Américas 1');
-    await expect(page.locator('#consultorio .office-band__copy > p:not(.eyebrow)')).toHaveCount(0);
-    await expect(page.getByText('Calle 77B número 57-141', { exact: true })).toHaveCount(1);
+    await expect(page.locator('#consultorio')).toContainText('Vigilancia · Ascensor · Parqueaderos');
+    await expect(page.locator('#consultorio')).toContainText('¿Nos conocemos?');
+    await expect(page.getByText('Calle 77B #57-141', { exact: true })).toHaveCount(1);
     await expect(page.locator('#agendar')).toContainText('Agenda tu cita');
   });
 
@@ -104,12 +107,12 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
   test('usa el vocabulario aprobado para documentos y urgencias', async ({ page }) => {
     await page.goto('/');
 
-    const firstVisitAnswer = page.locator('#faq details').filter({ hasText: '¿Qué llevo a la primera consulta?' }).locator('p');
-    const emergencyAnswer = page.locator('#faq details').filter({ hasText: '¿Y si surge algo urgente entre consultas?' }).locator('p');
+    const firstVisitAnswer = page.locator('#faq details').filter({ hasText: '¿Qué debo llevar a la primera consulta?' }).locator('p');
+    const emergencyAnswer = page.locator('#faq details').filter({ hasText: '¿Qué hago si mi hijo tiene una urgencia?' }).locator('p');
 
-    await expect(firstVisitAnswer).toContainText('carnet de vacuna');
+    await expect(firstVisitAnswer).toContainText('carnet de vacunas');
     await expect(firstVisitAnswer).not.toContainText('libreta');
-    await expect(emergencyAnswer).toContainText('urgencia más cercana');
+    await expect(emergencyAnswer).toContainText('servicio de urgencias más cercano');
     await expect(emergencyAnswer).not.toContainText('guardia');
     await expect(page.locator('#agendar')).not.toContainText('guardia');
   });
@@ -118,7 +121,7 @@ test.describe('Landing final — diseño del PDF con contenido vigente', () => {
     await page.goto('/');
 
     const bands = page.locator('[data-band]');
-    await expect(bands).toHaveCount(7);
+    await expect(bands).toHaveCount(8);
 
     const backgrounds = await bands.evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).backgroundColor),

@@ -1,20 +1,16 @@
 ---
 import data from '../content/landing/home.json';
+import searchIdentity from '../content/search-identity.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SplashScreen from '../components/SplashScreen.astro';
+import { isPublicSiteBuild } from '../lib/site-indexing';
 
-const iconPaths: Record<string, string> = {
-  heart: '<path d="M12 20s-7-4.35-7-9.1A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.9C19 15.65 12 20 12 20Z" />',
-  brain: '<path d="M9.5 5.2a3 3 0 0 0-5.2 2.1 3.2 3.2 0 0 0 .5 1.7A3.6 3.6 0 0 0 6.5 16a3.1 3.1 0 0 0 5.5 1.9V6.8a3 3 0 0 0-2.5-1.6Z" /><path d="M14.5 5.2a3 3 0 0 1 5.2 2.1 3.2 3.2 0 0 1-.5 1.7 3.6 3.6 0 0 1-1.7 7 3.1 3.1 0 0 1-5.5 1.9V6.8a3 3 0 0 1 2.5-1.6Z" />',
-  family: '<circle cx="8" cy="8" r="2.5" /><circle cx="16" cy="8" r="2.5" /><path d="M3.5 18c.3-2.7 1.8-4.2 4.5-4.2s4.2 1.5 4.5 4.2M11.5 18c.3-2.7 1.8-4.2 4.5-4.2s4.2 1.5 4.5 4.2" />',
-  apple: '<path d="M12 7.5c-2-2.2-5.5-.8-5.5 2.6 0 3.5 2.3 7.4 5.5 7.4s5.5-3.9 5.5-7.4c0-3.4-3.5-4.8-5.5-2.6Z" /><path d="M12 7c-.3-2.3 1.1-3.8 3-4.5M12 5.5c-1.4-1.3-3-1.5-4.3-.9" />',
-} as const;
 ---
 
 <BaseLayout
-  title="Dra. María Bernarda Pacheco · Pediatría integral"
+  title={searchIdentity.homeTitle}
   description={data.hero.body}
-  robots="noindex, nofollow"
+  robots={isPublicSiteBuild ? 'index, follow' : 'noindex, nofollow'}
   currentPath="/"
 >
   <section id="hero" class="landing-band hero-band" data-band aria-labelledby="hero-heading">
@@ -22,7 +18,9 @@ const iconPaths: Record<string, string> = {
       <div class="hero-band__copy">
         <p class="eyebrow">{data.hero.eyebrow}</p>
         <h1 id="hero-heading">{data.hero.title}</h1>
-        <p class="hero-band__body">{data.hero.body}</p>
+        <div class="hero-band__body">
+          {data.hero.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
         <div class="hero-band__actions">
           <a class="button button--primary" href={data.hero.primaryCta.href}>{data.hero.primaryCta.label}</a>
           <a class="button button--outline" href={data.hero.secondaryCta.href}>{data.hero.secondaryCta.label}</a>
@@ -36,36 +34,18 @@ const iconPaths: Record<string, string> = {
 
   <section id="enfoque" class="landing-band pillars-band" data-band aria-labelledby="pillars-heading">
     <div class="page-shell pillars-band__inner">
-      <p class="eyebrow">{data.pillars.eyebrow}</p>
-      <h2 id="pillars-heading">{data.pillars.title}</h2>
-      <p class="section-intro">{data.pillars.intro}</p>
-      <ul class="pillar-grid" role="list">
-        {data.pillars.items.map((item) => (
-          <li class="pillar-card">
-            <span class="icon-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={iconPaths[item.icon]} />
-            </span>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
+      <h2 id="pillars-heading">{data.accompaniment.title}</h2>
+      <h3 class="pillars-band__subtitle">{data.accompaniment.subtitle}</h3>
+      <div class="section-intro">
+        {data.accompaniment.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <ol class="stage-list">
+        {data.accompaniment.items.map((item) => (
+          <li class="stage-list__item">
+            <p><strong>{item.number} {item.title}</strong> {item.body}</p>
           </li>
         ))}
-      </ul>
-    </div>
-  </section>
-
-  <section id="dra" class="landing-band profile-band" data-band aria-labelledby="profile-heading">
-    <div class="page-shell profile-band__inner">
-      <div class="profile-band__visual" aria-label="Identidad de la pediatra">
-        <span class="profile-band__visual-mark" aria-hidden="true">MBP</span>
-        <span class="profile-band__visual-caption">{data.profile.eyebrow}</span>
-      </div>
-      <div class="profile-band__copy">
-        <p class="eyebrow">{data.profile.eyebrow}</p>
-        <h2 id="profile-heading">{data.profile.name}</h2>
-        {data.profile.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        <blockquote>«{data.profile.quote}»</blockquote>
-        <p class="profile-band__stats">{data.profile.stats}</p>
-      </div>
+      </ol>
     </div>
   </section>
 
@@ -82,6 +62,32 @@ const iconPaths: Record<string, string> = {
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section id="integral" class="landing-band integral-band" data-band aria-labelledby="integral-heading">
+    <div class="page-shell integral-band__inner">
+      <h2 id="integral-heading">{data.integral.title}</h2>
+      <div class="integral-band__copy">
+        {data.integral.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="integral-band__emphasis">{data.integral.emphasis}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dra" class="landing-band profile-band" data-band aria-labelledby="profile-heading">
+    <div class="page-shell profile-band__inner">
+      <div class="profile-band__visual" aria-label="Identidad de la pediatra">
+        <span class="profile-band__visual-mark" aria-hidden="true">MBP</span>
+        <span class="profile-band__visual-caption">{data.hero.eyebrow}</span>
+      </div>
+      <div class="profile-band__copy">
+        <h2 id="profile-heading">{data.profile.name}</h2>
+        <p class="profile-band__lead">{data.profile.lead}</p>
+        {data.profile.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="profile-band__cta-text">{data.profile.ctaText}</p>
+        <a class="text-link" href={data.profile.cta.href}>{data.profile.cta.label}</a>
+      </div>
     </div>
   </section>
 
@@ -117,6 +123,9 @@ const iconPaths: Record<string, string> = {
           </details>
         ))}
       </div>
+      <div class="faq-band__outro">
+        {data.faq.outro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
     </div>
   </section>
 
@@ -131,12 +140,14 @@ const iconPaths: Record<string, string> = {
         <h2 id="office-heading">{data.office.title}</h2>
         <div class="office-band__details">
           <div>
-            <span class="detail-label">Dirección</span>
             {data.office.address.map((line) => <span>{line}</span>)}
           </div>
           <div>
-            <span class="detail-label">Horarios de consulta</span>
-            {data.office.hours.map((slot) => <span><strong>{slot.day}</strong> {slot.time}</span>)}
+            <span class="detail-label">{data.office.facilities}</span>
+          </div>
+          <div>
+            <h3>{data.office.introTitle}</h3>
+            <p>{data.office.intro}</p>
           </div>
         </div>
         <a class="text-link" href={data.office.whatsapp.href} target="_blank" rel="noreferrer">{data.office.whatsapp.label}</a>
@@ -230,7 +241,7 @@ const iconPaths: Record<string, string> = {
   .hero-band { background: var(--color-lavender); }
   .hero-band__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr); min-height: 670px; }
   .hero-band__copy { display: flex; flex-direction: column; justify-content: center; padding: 7rem 4rem 7rem 0; }
-  .hero-band__body { max-width: 560px; margin-top: 2rem; color: #3f4034; font-size: 1rem; line-height: 1.7; }
+  .hero-band__body { display: flex; max-width: 560px; flex-direction: column; gap: 1.15rem; margin-top: 2rem; color: #3f4034; font-size: 1rem; line-height: 1.7; }
   .hero-band__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 999px; padding: 0.8rem 1.4rem; font-family: var(--font-sans); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
   .button--primary { background: var(--color-primary); color: var(--color-cream); }
@@ -243,14 +254,20 @@ const iconPaths: Record<string, string> = {
   .hero-band__media { height: 100%; min-height: 670px; margin: 0; overflow: hidden; }
   .hero-band__media img, .office-band__map img, .appointment-panel > img { width: 100%; height: 100%; object-fit: cover; }
   .hero-band__media img { object-position: center; }
-  .pillars-band { background: var(--color-white); padding-block: 7rem 8rem; text-align: center; }
+  .pillars-band { background: var(--color-white); padding-block: 7rem 8rem; }
   .pillars-band__inner { display: flex; flex-direction: column; align-items: center; }
+  .pillars-band h2, .pillars-band__subtitle { text-align: center; }
+  .pillars-band__subtitle { margin-top: 0.8rem; }
   .pillars-band .section-intro { margin-top: 1.5rem; }
-  .pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; width: 100%; margin-top: 4rem; }
-  .pillar-card { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
-  .icon-circle { display: grid; width: 72px; height: 72px; place-items: center; border: 1px solid var(--color-primary); border-radius: 50%; color: var(--color-primary); }
-  .icon-circle svg { width: 31px; height: 31px; }
-  .pillar-card p { max-width: 210px; color: #5c5d4d; font-size: 0.8rem; line-height: 1.55; }
+  .section-intro p + p { margin-top: 1.15rem; }
+  .stage-list { display: grid; gap: 1.4rem; width: 100%; max-width: 980px; margin: 3.5rem 0 0; padding: 0; list-style: none; }
+  .stage-list__item { border-top: 1px solid rgb(45 50 15 / 0.25); padding-top: 1.1rem; color: #555643; font-size: 0.9rem; line-height: 1.65; }
+  .stage-list__item strong { color: var(--color-primary); }
+  .integral-band { background: var(--color-cream); padding-block: 6rem; }
+  .integral-band__inner { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); gap: clamp(3rem, 9vw, 9rem); }
+  .integral-band__copy { color: #555643; font-size: 0.95rem; line-height: 1.7; }
+  .integral-band__copy p + p { margin-top: 1.15rem; }
+  .integral-band__emphasis { color: var(--color-primary); font-weight: 600; }
   .profile-band { background: #dfe9e9; padding-block: 5.5rem; }
   .profile-band__inner { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(3rem, 9vw, 8rem); }
   .profile-band__visual { display: flex; min-height: 360px; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #d5d9da, #c5ccce); color: var(--color-primary); }
@@ -258,9 +275,9 @@ const iconPaths: Record<string, string> = {
   .profile-band__visual-caption { margin-top: 2.2rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
   .profile-band__copy { max-width: 540px; }
   .profile-band__copy h2 { max-width: 450px; margin-bottom: 1.5rem; }
-  .profile-band__copy > p:not(.eyebrow):not(.profile-band__stats) { margin-top: 0.9rem; color: #41483f; font-size: 0.91rem; line-height: 1.65; }
-  .profile-band blockquote { margin: 2rem 0 1.1rem; color: var(--color-primary); font-family: var(--font-display); font-size: 1.45rem; line-height: 1.15; }
-  .profile-band__stats { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+  .profile-band__copy > p { margin-top: 0.9rem; color: #41483f; font-size: 0.91rem; line-height: 1.65; }
+  .profile-band__lead { color: var(--color-primary) !important; font-weight: 600; }
+  .profile-band__cta-text { margin-top: 2rem !important; }
   .services-band { background: var(--color-cream); padding-block: 5.8rem 6.5rem; }
   .services-band > .page-shell { text-align: center; }
   .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem 2rem; margin-top: 4.2rem; text-align: left; }
@@ -284,6 +301,8 @@ const iconPaths: Record<string, string> = {
   .faq-list summary span { font-size: 1.25rem; font-weight: 300; }
   .faq-list details[open] summary span { transform: rotate(45deg); }
   .faq-list details p { max-width: 650px; padding: 0 2rem 1.3rem 0; color: #555643; font-size: 0.84rem; line-height: 1.65; }
+  .faq-band__outro { grid-column: 1 / -1; max-width: 650px; color: #555643; font-size: 0.84rem; line-height: 1.65; }
+  .faq-band__outro p + p { margin-top: 1.15rem; }
   .office-band { background: var(--color-white); padding-top: 1rem; }
   .office-band__inner { display: grid; grid-template-columns: minmax(300px, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(3rem, 8vw, 8rem); padding-block: 5rem 6rem; }
   .office-band__map { overflow: hidden; }
@@ -293,6 +312,8 @@ const iconPaths: Record<string, string> = {
   .office-band__copy > p:not(.eyebrow) { color: #555643; font-size: 0.9rem; line-height: 1.65; }
   .office-band__details { display: grid; gap: 1.4rem; margin-top: 2rem; }
   .office-band__details > div { display: flex; flex-direction: column; gap: 0.22rem; color: #555643; font-size: 0.76rem; line-height: 1.4; }
+  .office-band__details h3 { margin: 0; }
+  .office-band__details p { margin: 0.3rem 0 0; color: #555643; font-size: 0.9rem; line-height: 1.65; }
   .detail-label { margin-bottom: 0.25rem; color: var(--color-primary); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
   .office-band__details strong { color: var(--color-primary); font-weight: 600; }
   .text-link { display: inline-block; margin-top: 1.7rem; color: var(--color-primary); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-decoration: underline; text-transform: uppercase; }
@@ -326,7 +347,7 @@ const iconPaths: Record<string, string> = {
   .appointment-form__status { color: var(--color-primary); font-weight: 600; }
 
   @media (max-width: 900px) {
-    .hero-band__inner, .profile-band__inner, .faq-band__inner, .office-band__inner { grid-template-columns: 1fr; }
+    .hero-band__inner, .profile-band__inner, .integral-band__inner, .faq-band__inner, .office-band__inner { grid-template-columns: 1fr; }
     .hero-band__copy { padding: 5rem 0 3rem; }
     .hero-band__media { min-height: 480px; }
     .profile-band__visual { min-height: 300px; }
