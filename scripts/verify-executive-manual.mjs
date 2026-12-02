@@ -1,18 +1,24 @@
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { manual } from '../docs/manual-ejecutivo/content/manual-data.mjs';
+import { manuals } from './manual-registry.mjs';
+
+const manualId = process.argv[2] || 'sitio';
+const config = manuals[manualId];
+if (!config) {
+  throw new Error(`unknown manual: ${manualId}`);
+}
+const { manual } = await import(config.content);
 
 const repoRoot = process.cwd();
-const screenshotDir = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'assets', 'screenshots');
-const htmlFile = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'build', 'manual.html');
-const pdfFile = path.join(repoRoot, 'output', 'pdf', 'manual-ejecutivo-sitio.pdf');
-const sensitivePageIds = ['inicio', 'servicios', 'detalle-servicio', 'perfil', 'contacto', 'avisos'];
-const allowedSensitiveStatuses = new Set(['Preview en revision', 'Pendiente de aprobacion']);
+const screenshotDir = path.join(repoRoot, config.screenshotDir);
+const htmlFile = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'build', `${manualId}.html`);
+const pdfFile = path.join(repoRoot, 'output', 'pdf', config.output);
+const allowedSensitiveStatuses = new Set(config.allowedStatuses);
 
 async function requireFile(file, minSize) {
   const info = await stat(file);
   if (info.size < minSize) {
-    throw new Error(`${file} is too small: ${info.size}`);
+    throw new Error(`${file} too small: ${info.size}`);
   }
 }
 
@@ -50,12 +56,12 @@ for (const filename of requiredScreenshots) {
   await requireFile(path.join(screenshotDir, filename), 10_000);
 }
 
-if (manual.meta.version !== 'Preview en revision') {
-  throw new Error(`manual meta version must be exactly "Preview en revision", got: ${manual.meta.version}`);
+if (manual.meta.version !== config.metaVersion) {
+  throw new Error(`manual meta version must be exactly "${config.metaVersion}", got: ${manual.meta.version}`);
 }
 
 const pagesById = new Map(manual.pages.map((page) => [page.id, page]));
-for (const pageId of sensitivePageIds) {
+for (const pageId of config.sensitiveIds) {
   const page = pagesById.get(pageId);
   if (!page) {
     throw new Error(`manual missing sensitive page: ${pageId}`);
@@ -84,7 +90,7 @@ for (const expected of [
   }
 }
 
-const sensitivePages = manual.pages.filter((page) => sensitivePageIds.includes(page.id));
+const sensitivePages = manual.pages.filter((page) => config.sensitiveIds.includes(page.id));
 for (let index = 0; index < sensitivePages.length; index += 1) {
   const page = sensitivePages[index];
   const section = sectionSlice(html, page, sensitivePages.slice(index + 1));
@@ -100,8 +106,8 @@ for (let index = 0; index < sensitivePages.length; index += 1) {
   }
 }
 
-if (!html.includes('Pendiente de aprobacion')) {
-  throw new Error('manual html missing global pending approval marker');
+if (!html.includes(config.globalMarker)) {
+  throw new Error('manual html missing global pending marker');
 }
 
 await requireFile(pdfFile, 100_000);

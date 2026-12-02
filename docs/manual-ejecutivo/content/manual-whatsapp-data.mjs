@@ -1,0 +1,163 @@
+const PENDING = 'Pendiente de activacion en Meta';
+
+export const manual = {
+  meta: {
+    title: 'Manual: integracion WhatsApp hibrida',
+    subtitle: 'Doctora Maria Bernarda Pacheco - trabajo hibrido secretaria + bot',
+    version: PENDING,
+    date: '2026-09-15',
+    audience: 'Equipo administrativo y de desarrollo',
+    outputName: 'manual-whatsapp-hibrido.pdf',
+  },
+  principles: [
+    {
+      label: 'Bot sin improvisar',
+      copy: 'La conversacion la lleva una maquina de estados con botones fijos, no interpretacion libre de texto. Nada de diagnostico ni triage.',
+    },
+    {
+      label: 'La secretaria decide lo humano',
+      copy: 'Cancelar, reprogramar o resolver dudas clinicas lo hace siempre una persona, nunca el bot.',
+    },
+    {
+      label: 'Nada se pierde si algo falla',
+      copy: 'Si el aviso de WhatsApp falla, la cita ya quedo guardada. El sitio web sigue disponible como camino alterno.',
+    },
+  ],
+  journey: [
+    { label: 'Canal', copy: 'El paciente agenda desde el sitio web o escribiendole al WhatsApp del consultorio.' },
+    { label: 'Bot', copy: 'Si es por WhatsApp, un bot de botones fijos pide servicio, horario y nombre del menor.' },
+    { label: 'Motor de citas', copy: 'Valida el cupo real, crea el evento en Google Calendar y guarda el estado.' },
+    { label: 'Secretaria', copy: 'Recibe el aviso y resuelve todo lo humano: confirmar, cancelar, reprogramar, dudas.' },
+    { label: 'Aviso', copy: 'Una plantilla de WhatsApp aprobada por Meta le notifica al consultorio.' },
+  ],
+  pages: [
+    {
+      id: 'sitio-web',
+      title: 'Camino A: el paciente agenda desde el sitio',
+      screenshot: '01-sitio-landing.jpg',
+      summary: 'El paciente entra al sitio publico y ve el camino directo hacia agendar una cita.',
+      shows: 'Landing del sitio con accesos a servicios y agendamiento.',
+      communicates: 'Un canal siempre disponible, sin depender de WhatsApp ni de la aprobacion de Meta.',
+      rationale: 'El sitio web es el camino que ya funciona hoy, independiente del estado de WhatsApp.',
+      care: 'No cambiar el flujo del formulario sin avisar al equipo tecnico: valida contra la grilla real de horarios.',
+      status: PENDING,
+      pendingNote: 'El bot de WhatsApp (camino B) esta pendiente de activacion en Meta; este camino A ya funciona hoy.',
+      notes: [
+        { n: '01', tag: 'Disponibilidad', text: 'Este camino no depende de que WhatsApp este activo.' },
+      ],
+    },
+    {
+      id: 'formulario',
+      title: 'Formulario de cita completo',
+      screenshot: '02-sitio-formulario-lleno.jpg',
+      summary: 'El formulario captura servicio, horario y datos del menor antes de confirmar.',
+      shows: 'Campos llenos: servicio, fecha, hora, nombre del menor, contacto.',
+      communicates: 'Que agendar es simple y solo pide lo necesario para la cita.',
+      rationale: 'Mismos datos minimos que pide el bot de WhatsApp: un solo motor de citas detras de los dos caminos.',
+      care: 'No agregar campos clinicos: solo lo necesario para agendar.',
+      status: PENDING,
+      pendingNote: 'El equivalente por WhatsApp (bot) esta pendiente de activacion en Meta.',
+      notes: [
+        { n: '01', tag: 'Consistencia', text: 'Los mismos datos que pide el bot de WhatsApp.' },
+      ],
+    },
+    {
+      id: 'puente-whatsapp',
+      title: 'Camino B: el paciente escribe al WhatsApp del consultorio',
+      screenshot: '03-puente-whatsapp.jpg',
+      summary: 'El paciente le escribe directamente al numero de WhatsApp del consultorio.',
+      shows: 'Chat de WhatsApp iniciado por el paciente.',
+      communicates: 'Un canal alternativo para quien prefiere WhatsApp sobre el sitio web.',
+      rationale: 'Muchos pacientes ya usan WhatsApp a diario; reduce friccion frente al formulario.',
+      care: 'El numero de Cloud API sera nuevo: no migra el numero actual (+57 324 3363349).',
+      status: PENDING,
+      pendingNote: 'Requiere numero de WhatsApp nuevo para Cloud API y verificacion de negocio en Meta Business Manager.',
+      notes: [
+        { n: '01', tag: 'Coexistencia', text: 'La app de WhatsApp Business normal sigue funcionando igual.' },
+      ],
+    },
+    {
+      id: 'bot-servicio',
+      title: 'El bot pregunta: que servicio necesita',
+      screenshot: '04-bot-paciente-parte1.jpg',
+      summary: 'Primer paso del bot: elegir servicio con botones fijos.',
+      shows: 'Botones con las opciones de servicio disponibles.',
+      communicates: 'El bot no interpreta texto libre para decisiones criticas.',
+      rationale: 'Maquina de estados deterministica: nada de IA libre en un canal medico.',
+      care: 'No cambiar a texto libre sin volver a evaluar riesgos clinicos.',
+      status: PENDING,
+      pendingNote: 'Flujo probado con mocks; falta activacion real en Meta.',
+      notes: [
+        { n: '01', tag: 'Seguridad clinica', text: 'Sin diagnostico, sin triage, sin interpretacion libre.' },
+      ],
+    },
+    {
+      id: 'bot-horario',
+      title: 'El bot pregunta: que dia y hora',
+      screenshot: '05-bot-paciente-parte2.jpg',
+      summary: 'Segundo paso: elegir horario contra la grilla real de la doctora.',
+      shows: 'Botones de dia y hora disponibles.',
+      communicates: 'Los horarios que ofrece el bot son los mismos que valida el motor de citas.',
+      rationale: 'Mismo motor de citas que el camino web: un solo lugar de verdad para la agenda.',
+      care: 'Los horarios deben coincidir siempre con la agenda real en Google Calendar.',
+      status: PENDING,
+      pendingNote: 'Flujo probado con mocks; falta activacion real en Meta.',
+      notes: [
+        { n: '01', tag: 'Una sola verdad', text: 'Camino web y camino WhatsApp comparten el mismo motor.' },
+      ],
+    },
+    {
+      id: 'bot-confirma',
+      title: 'El bot pide el nombre del menor y confirma',
+      screenshot: '06-bot-paciente-parte3.jpg',
+      summary: 'Ultimo paso: el unico texto libre que pide el bot es el nombre del menor.',
+      shows: 'Confirmacion final de la cita al paciente.',
+      communicates: 'La cita quedo agendada y el paciente recibe confirmacion clara.',
+      rationale: 'Limitar el texto libre a un solo dato reduce el riesgo de mal uso del canal.',
+      care: 'No agregar mas campos de texto libre sin evaluar riesgo.',
+      status: PENDING,
+      pendingNote: 'El bot no cancela ni reprograma: eso lo resuelve siempre un humano.',
+      notes: [
+        { n: '01', tag: 'Limite deliberado', text: 'Cancelar y reprogramar derivan siempre a un humano.' },
+      ],
+    },
+    {
+      id: 'aviso-secretaria',
+      title: 'La secretaria recibe el aviso',
+      screenshot: '07-notificacion-consultorio.jpg',
+      summary: 'El consultorio recibe una plantilla de WhatsApp aprobada por Meta con los datos de la cita nueva.',
+      shows: 'Mensaje de plantilla: nombre del menor, fecha, hora, estado.',
+      communicates: 'La secretaria se entera de cada cita nueva sin revisar el dashboard constantemente.',
+      rationale: 'El aviso es el negocio "hablando primero", por eso debe ser plantilla aprobada, no texto libre.',
+      care: 'La plantilla cita_nueva_consultorio debe existir y estar aprobada en Meta antes de que salga un solo mensaje.',
+      status: PENDING,
+      pendingNote: 'La plantilla cita_nueva_consultorio esta pendiente de crear y de aprobacion de Meta.',
+      notes: [
+        { n: '01', tag: 'Sin reintento', text: 'Si el aviso falla no se reintenta: evita duplicar avisos si Meta tambien reintenta el webhook.' },
+        { n: '02', tag: 'Trabajo hibrido', text: 'De aqui en adelante empieza el trabajo humano: confirmar, resolver dudas, cancelar o reprogramar.' },
+      ],
+    },
+  ],
+  teamGuide: [
+    {
+      label: 'Puede ajustar diseno/marketing',
+      items: ['Copys de los botones del bot', 'Orden de las capturas del manual', 'Etiquetas de anotacion no clinicas'],
+    },
+    {
+      label: 'Requiere aprobacion medica',
+      items: ['Alcance de los servicios que ofrece el bot', 'Cualquier mensaje que roce contenido clinico'],
+    },
+    {
+      label: 'Requiere aprobacion legal o privacidad',
+      items: ['Politica de privacidad de datos del menor', 'Que datos guarda el bot y por cuanto tiempo'],
+    },
+    {
+      label: 'Requiere revision tecnica',
+      items: [
+        'Cambios en la maquina de estados del bot',
+        'Credenciales de Meta (TOKEN, PHONE_NUMBER_ID, VERIFY_TOKEN, APP_SECRET, ADMIN_NUMBER)',
+        'Plantilla cita_nueva_consultorio y su aprobacion',
+      ],
+    },
+  ],
+};

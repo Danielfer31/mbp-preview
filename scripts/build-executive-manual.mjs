@@ -1,15 +1,22 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { manual } from '../docs/manual-ejecutivo/content/manual-data.mjs';
+import { manuals } from './manual-registry.mjs';
+
+const manualId = process.argv[2] || 'sitio';
+const config = manuals[manualId];
+if (!config) {
+  throw new Error(`unknown manual: ${manualId}`);
+}
+const { manual } = await import(config.content);
 
 const repoRoot = process.cwd();
 const buildDir = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'build');
-const outputFile = path.join(buildDir, 'manual.html');
+const outputFile = path.join(buildDir, `${manualId}.html`);
 const cssPath = path
   .relative(buildDir, path.join(repoRoot, 'docs', 'manual-ejecutivo', 'styles', 'manual.css'))
   .replaceAll(path.sep, '/');
 const screenshotBase = path
-  .relative(buildDir, path.join(repoRoot, 'docs', 'manual-ejecutivo', 'assets', 'screenshots'))
+  .relative(buildDir, path.join(repoRoot, config.screenshotDir))
   .replaceAll(path.sep, '/');
 
 function esc(value) {
@@ -112,7 +119,7 @@ function detailPages(page, index) {
 
 function render() {
   let pageNumber = 1;
-  const coverShot = `${screenshotBase}/inicio-desktop.png`;
+  const coverShot = `${screenshotBase}/${config.cover}`;
   const pages = [];
 
   pages.push(`

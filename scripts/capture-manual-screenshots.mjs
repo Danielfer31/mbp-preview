@@ -8,7 +8,7 @@ const repoRoot = process.cwd();
 const defaultPreviewPaths = [
   process.env.MANUAL_PREVIEW_HTML,
   path.join(process.env.USERPROFILE || '', 'Downloads', 'preview-fullscreen.html'),
-  path.join(repoRoot, 'preview-fullscreen.html'),
+  path.join(repoRoot, 'docs', 'referencias', 'legado-estatico', 'preview-fullscreen.html'),
 ].filter(Boolean);
 
 const outputDir = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'assets', 'screenshots');

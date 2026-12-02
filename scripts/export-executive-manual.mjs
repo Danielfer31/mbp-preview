@@ -2,11 +2,18 @@ import { chromium } from '@playwright/test';
 import { mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { manuals } from './manual-registry.mjs';
+
+const manualId = process.argv[2] || 'sitio';
+const config = manuals[manualId];
+if (!config) {
+  throw new Error(`unknown manual: ${manualId}`);
+}
 
 const repoRoot = process.cwd();
-const htmlFile = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'build', 'manual.html');
+const htmlFile = path.join(repoRoot, 'docs', 'manual-ejecutivo', 'build', `${manualId}.html`);
 const pdfDir = path.join(repoRoot, 'output', 'pdf');
-const pdfFile = path.join(pdfDir, 'manual-ejecutivo-sitio.pdf');
+const pdfFile = path.join(pdfDir, config.output);
 
 await stat(htmlFile);
 await mkdir(pdfDir, { recursive: true });
