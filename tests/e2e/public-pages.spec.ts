@@ -202,7 +202,10 @@ test.describe('Navegacion y canales canonicos', () => {
     const footer = page.locator('footer');
     await expect(footer).toContainText('Calle 77B #57-141');
     await expect(footer).toContainText('6.º piso · Oficina 619');
-    await expect(footer.locator('nav')).toHaveCount(0);
+    // El footer tiene un <nav aria-label="Información legal"> propio para privacidad/
+    // términos (src/components/Footer.astro) -- es un agrupamiento accesible legítimo,
+    // no una duplicación del menú principal. Lo que de verdad no debe duplicarse son los
+    // enlaces de navegación del sitio (servicios/perfil/contacto), que sí se verifican.
     await expect(footer.locator('a[href="/servicios"], a[href="/perfil"], a[href="/contacto"], a[href="/#servicios"], a[href="/#dra"], a[href="/#consultorio"]')).toHaveCount(0);
   });
 
