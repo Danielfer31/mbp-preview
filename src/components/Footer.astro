@@ -10,7 +10,15 @@
  * estática, no una alerta de error dinámica — confirmado en 01-UI-SPEC.md)
  */
 
+import landingData from '../content/landing/home.json';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
 const currentYear = new Date().getFullYear();
+const officeAddress = landingData.office.address;
 ---
 
 <footer class="site-footer" role="contentinfo">
@@ -56,27 +64,33 @@ const currentYear = new Date().getFullYear();
 
       <!-- Columna: Logo e identidad -->
       <div class="footer-brand">
-        <a href="/" class="footer-logo-link" aria-label="María Bernarda Pacheco — Inicio">
+        <a href="/" class="footer-logo-link" aria-label="Dra. María Bernarda Pacheco — Inicio">
           <span class="footer-logo-name">MARIA BERNARDA PACHECO</span>
           <span class="footer-logo-role">Pediatra</span>
         </a>
       </div>
 
-      <!-- Columna: Navegación rápida -->
-      <nav class="footer-nav" aria-label="Navegación del pie de página">
-        <ul class="footer-nav-list" role="list">
-          <li><a href="/" class="footer-link">Inicio</a></li>
-          <li><a href="/#servicios" class="footer-link">Servicios</a></li>
-          <li><a href="/#perfil" class="footer-link">Perfil</a></li>
-          <li><a href="/#contacto" class="footer-link">Contacto</a></li>
-        </ul>
-      </nav>
+      <!-- La dirección ya se muestra en la sección Consultorio de la página de inicio. -->
+      {currentPath !== '/' && (
+        <div class="footer-location">
+          <p class="footer-location-label">Consultorio</p>
+          <address class="footer-location-address">
+            {officeAddress.map((line) => <>{line}<br /></>)}
+            Barranquilla
+          </address>
+        </div>
+      )}
 
     </div>
 
+    <nav class="footer-legal" aria-label="Información legal">
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/terminos-y-condiciones">Términos y condiciones</a>
+    </nav>
+
     <!-- Copyright -->
     <p class="footer-copy">
-      &copy; {currentYear} María Bernarda Pacheco Martelo. Todos los derechos reservados.
+      &copy; {currentYear} Dra. María Bernarda Pacheco. Todos los derechos reservados.
     </p>
 
   </div>
@@ -185,44 +199,31 @@ const currentYear = new Date().getFullYear();
   }
 
   /* ======================================================================
-     NAV DEL FOOTER
+     DIRECCIÓN DEL CONSULTORIO
      ====================================================================== */
 
-  .footer-nav-list {
+  .footer-location {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm) var(--space-lg);
+    flex-direction: column;
+    gap: var(--space-xs);
   }
 
-  @media (min-width: 768px) {
-    .footer-nav-list {
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
+  .footer-location-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-footer);
+    font-weight: var(--font-regular);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-teal);
   }
 
-  .footer-link {
+  .footer-location-address {
     font-family: var(--font-sans);
     font-weight: var(--font-light);
     font-size: var(--text-footer);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    line-height: var(--leading-card);
     color: rgb(240 240 230 / 0.75);
-    text-decoration: none;
-    /* Área de toque mínima */
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .footer-link {
-      transition: color var(--transition-btn);
-    }
-
-    .footer-link:hover {
-      color: var(--color-footer-text);
-    }
+    font-style: normal;
   }
 
   /* ======================================================================
@@ -238,13 +239,28 @@ const currentYear = new Date().getFullYear();
     text-align: center;
   }
 
+  .footer-legal {
+    margin: 0;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md) var(--space-xl);
+  }
+
+  .footer-legal a {
+    color: var(--color-footer-text);
+    font-size: var(--text-label);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   /* ======================================================================
      RESPONSIVE — tracking reducido en móvil muy pequeño
      ====================================================================== */
 
   @media (max-width: 379px) {
-    .footer-logo-name,
-    .footer-link {
+    .footer-logo-name {
       letter-spacing: 0.15em;
     }
   }

@@ -2,7 +2,7 @@
  * privacy.spec.ts — Tests E2E de privacidad y ausencia de tracking
  *
  * Verifica que el sitio cumpla con el contrato de privacidad del UI-SPEC:
- *   - Sin formularios (<form>)
+ *   - Formulario administrativo sin datos clínicos
  *   - Sin cookies ni localStorage/sessionStorage
  *   - Sin scripts de analítica o terceros
  *   - robots.txt accesible y con Disallow: /
@@ -16,10 +16,18 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Privacy & No-Tracking Contract', () => {
-  test('la página de inicio no contiene elementos <form>', async ({ page }) => {
+  test('la página de inicio solo ofrece un formulario administrativo', async ({ page }) => {
     await page.goto('/');
-    const forms = await page.locator('form').count();
-    expect(forms).toBe(0);
+    await expect(page.locator('#appointment-form')).toHaveCount(1);
+    await expect(page.locator('#appointment-form textarea, #appointment-form input[name="motivo"]')).toHaveCount(0);
+  });
+
+  test('la política explica la retención temporal y no promete una historia clínica', async ({ page }) => {
+    await page.goto('/privacidad');
+
+    await expect(page.locator('body')).toContainText('7 días');
+    await expect(page.locator('body')).toContainText('no se crea una historia clínica');
+    await expect(page.locator('body')).not.toContainText('historia clínica completa');
   });
 
   test('la página de inicio no usa localStorage', async ({ page }) => {

@@ -10,7 +10,7 @@
  * - NO contiene afirmaciones médicas ni credenciales
  * - NO referencia dominio ficticio — el origen viene de Astro.url
  *
- * El dominio real se configura en astro.config.mjs (site: '...').
+ * El dominio real se configura en astro.config.ts.
  */
 
 import type { APIRoute } from 'astro';
@@ -20,8 +20,8 @@ const PUBLIC_ROUTES = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
 ];
 
-export const GET: APIRoute = ({ url }) => {
-  const origin = url.origin;
+export const GET: APIRoute = ({ site, url }) => {
+  const origin = (site ?? url).origin;
   const lastmod = new Date().toISOString().split('T')[0];
 
   const urlEntries = PUBLIC_ROUTES.map(

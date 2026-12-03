@@ -1,32 +1,68 @@
 [
   {
     "id": "PH-PUBLIC-NAME",
-    "value": "Dra. Maria Bernarlda Pacheco Martelo",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-I02 declaracion humana 2026-06-13"
+    "value": "Dra. María Bernarda Pacheco",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-PROFESSIONAL-TITLE",
-    "value": "Especialidad en Medicina Pediatrica",
-    "status": "verificar",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-C03 declaracion humana 2026-06-13"
+    "value": "Pediatra integral",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-PROFESSIONAL-REGISTRY",
-    "value": "Credencial pendiente de verificacion",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md"
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
   },
   {
     "id": "PH-AGE-RANGE",
-    "value": "Informacion disponible proximamente",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md"
+    "value": "Desde antes de nacer hasta los 18 años de edad.",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-CARE-MODALITY",
-    "value": "Informacion disponible proximamente",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md"
+    "value": "Consultas presenciales en Barranquilla.",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
+  },
+  {
+    "id": "PH-PRIVACY-OWNER",
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
+  },
+  {
+    "id": "PH-OPERATIONS-OWNER",
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
+  },
+  {
+    "id": "PH-PRODUCTION-APPROVER",
+    "value": "Aprobación humana confirmada por el solicitante",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
+  },
+  {
+    "id": "PH-LEGAL-REVIEW",
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
+  },
+  {
+    "id": "PH-DOMAIN",
+    "value": "mariabernardapaecheco.com",
+    "status": "aprobado",
+    "source": "Solicitud de publicación / confirmación humana 2026-09-09"
+  },
+  {
+    "id": "PH-ANNUAL-BUDGET",
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
   }
 ]

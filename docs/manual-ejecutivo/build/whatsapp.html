@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual: integracion WhatsApp hibrida</title>
+  <link rel="stylesheet" href="../styles/manual.css">
+</head>
+<body>
+
+    <section class="manual-page cover">
+      <div>
+        <p class="kicker">Equipo administrativo y de desarrollo</p>
+        <h1>Manual: integracion WhatsApp hibrida</h1>
+        <p class="lead">Doctora Maria Bernarda Pacheco - trabajo hibrido secretaria + bot</p>
+        <div class="seal-row">
+          <span class="seal">Bot sin improvisar</span><span class="seal">La secretaria decide lo humano</span><span class="seal">Nada se pierde si algo falla</span>
+        </div>
+        <p class="status-note">Pendiente de activacion en Meta - 2026-09-15. Contenido y datos sujetos a aprobacion humana antes de produccion.</p>
+      </div>
+      <div class="cover-shot"><img src="../assets/whatsapp/01-sitio-landing.jpg" alt="Vista previa del sitio"></div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>portada - 1</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">resumen ejecutivo</p>
+      <h2>Que debe entender el equipo</h2>
+      <p class="lead">El sitio debe transmitir confianza profesional, calidez y contacto administrativo responsable. Su funcion no es diagnosticar ni resolver casos clinicos en linea.</p>
+      <div class="info-grid">
+        <article class="info-card"><h3>Bot sin improvisar</h3><p>La conversacion la lleva una maquina de estados con botones fijos, no interpretacion libre de texto. Nada de diagnostico ni triage.</p></article><article class="info-card"><h3>La secretaria decide lo humano</h3><p>Cancelar, reprogramar o resolver dudas clinicas lo hace siempre una persona, nunca el bot.</p></article><article class="info-card"><h3>Nada se pierde si algo falla</h3><p>Si el aviso de WhatsApp falla, la cita ya quedo guardada. El sitio web sigue disponible como camino alterno.</p></article>
+      </div>
+      <div class="journey">
+        <article class="journey-step"><h3>Canal</h3><p>El paciente agenda desde el sitio web o escribiendole al WhatsApp del consultorio.</p></article><article class="journey-step"><h3>Bot</h3><p>Si es por WhatsApp, un bot de botones fijos pide servicio, horario y nombre del menor.</p></article><article class="journey-step"><h3>Motor de citas</h3><p>Valida el cupo real, crea el evento en Google Calendar y guarda el estado.</p></article><article class="journey-step"><h3>Secretaria</h3><p>Recibe el aviso y resuelve todo lo humano: confirmar, cancelar, reprogramar, dudas.</p></article><article class="journey-step"><h3>Aviso</h3><p>Una plantilla de WhatsApp aprobada por Meta le notifica al consultorio.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>resumen - 2</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">sitio-web</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>Camino A: el paciente agenda desde el sitio</h2>
+          <p class="lead">El paciente entra al sitio publico y ve el camino directo hacia agendar una cita.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>El bot de WhatsApp (camino B) esta pendiente de activacion en Meta; este camino A ya funciona hoy.</p></div>
+    </div>
+          <div class="summary-box"><p>Un canal siempre disponible, sin depender de WhatsApp ni de la aprobacion de Meta.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Disponibilidad</strong>
+      <p>Este camino no depende de que WhatsApp este activo.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/01-sitio-landing.jpg" alt="Captura de Camino A: el paciente agenda desde el sitio"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>sitio-web - 3</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>Camino A: el paciente agenda desde el sitio</h2>
+      <p class="lead">El paciente entra al sitio publico y ve el camino directo hacia agendar una cita.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>El bot de WhatsApp (camino B) esta pendiente de activacion en Meta; este camino A ya funciona hoy.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Landing del sitio con accesos a servicios y agendamiento.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>Un canal siempre disponible, sin depender de WhatsApp ni de la aprobacion de Meta.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>El sitio web es el camino que ya funciona hoy, independiente del estado de WhatsApp.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>No cambiar el flujo del formulario sin avisar al equipo tecnico: valida contra la grilla real de horarios.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>sitio-web detalle - 4</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">formulario</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>Formulario de cita completo</h2>
+          <p class="lead">El formulario captura servicio, horario y datos del menor antes de confirmar.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>El equivalente por WhatsApp (bot) esta pendiente de activacion en Meta.</p></div>
+    </div>
+          <div class="summary-box"><p>Que agendar es simple y solo pide lo necesario para la cita.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Consistencia</strong>
+      <p>Los mismos datos que pide el bot de WhatsApp.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/02-sitio-formulario-lleno.jpg" alt="Captura de Formulario de cita completo"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>formulario - 5</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>Formulario de cita completo</h2>
+      <p class="lead">El formulario captura servicio, horario y datos del menor antes de confirmar.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>El equivalente por WhatsApp (bot) esta pendiente de activacion en Meta.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Campos llenos: servicio, fecha, hora, nombre del menor, contacto.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>Que agendar es simple y solo pide lo necesario para la cita.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>Mismos datos minimos que pide el bot de WhatsApp: un solo motor de citas detras de los dos caminos.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>No agregar campos clinicos: solo lo necesario para agendar.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>formulario detalle - 6</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">puente-whatsapp</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>Camino B: el paciente escribe al WhatsApp del consultorio</h2>
+          <p class="lead">El paciente le escribe directamente al numero de WhatsApp del consultorio.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>Requiere numero de WhatsApp nuevo para Cloud API y verificacion de negocio en Meta Business Manager.</p></div>
+    </div>
+          <div class="summary-box"><p>Un canal alternativo para quien prefiere WhatsApp sobre el sitio web.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Coexistencia</strong>
+      <p>La app de WhatsApp Business normal sigue funcionando igual.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/03-puente-whatsapp.jpg" alt="Captura de Camino B: el paciente escribe al WhatsApp del consultorio"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>puente-whatsapp - 7</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>Camino B: el paciente escribe al WhatsApp del consultorio</h2>
+      <p class="lead">El paciente le escribe directamente al numero de WhatsApp del consultorio.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>Requiere numero de WhatsApp nuevo para Cloud API y verificacion de negocio en Meta Business Manager.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Chat de WhatsApp iniciado por el paciente.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>Un canal alternativo para quien prefiere WhatsApp sobre el sitio web.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>Muchos pacientes ya usan WhatsApp a diario; reduce friccion frente al formulario.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>El numero de Cloud API sera nuevo: no migra el numero actual (+57 324 3363349).</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>puente-whatsapp detalle - 8</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">bot-servicio</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>El bot pregunta: que servicio necesita</h2>
+          <p class="lead">Primer paso del bot: elegir servicio con botones fijos.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>Flujo probado con mocks; falta activacion real en Meta.</p></div>
+    </div>
+          <div class="summary-box"><p>El bot no interpreta texto libre para decisiones criticas.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Seguridad clinica</strong>
+      <p>Sin diagnostico, sin triage, sin interpretacion libre.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/04-bot-paciente-parte1.jpg" alt="Captura de El bot pregunta: que servicio necesita"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>bot-servicio - 9</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>El bot pregunta: que servicio necesita</h2>
+      <p class="lead">Primer paso del bot: elegir servicio con botones fijos.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>Flujo probado con mocks; falta activacion real en Meta.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Botones con las opciones de servicio disponibles.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>El bot no interpreta texto libre para decisiones criticas.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>Maquina de estados deterministica: nada de IA libre en un canal medico.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>No cambiar a texto libre sin volver a evaluar riesgos clinicos.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>bot-servicio detalle - 10</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">bot-horario</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>El bot pregunta: que dia y hora</h2>
+          <p class="lead">Segundo paso: elegir horario contra la grilla real de la doctora.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>Flujo probado con mocks; falta activacion real en Meta.</p></div>
+    </div>
+          <div class="summary-box"><p>Los horarios que ofrece el bot son los mismos que valida el motor de citas.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Una sola verdad</strong>
+      <p>Camino web y camino WhatsApp comparten el mismo motor.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/05-bot-paciente-parte2.jpg" alt="Captura de El bot pregunta: que dia y hora"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>bot-horario - 11</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>El bot pregunta: que dia y hora</h2>
+      <p class="lead">Segundo paso: elegir horario contra la grilla real de la doctora.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>Flujo probado con mocks; falta activacion real en Meta.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Botones de dia y hora disponibles.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>Los horarios que ofrece el bot son los mismos que valida el motor de citas.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>Mismo motor de citas que el camino web: un solo lugar de verdad para la agenda.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>Los horarios deben coincidir siempre con la agenda real en Google Calendar.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>bot-horario detalle - 12</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">bot-confirma</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>El bot pide el nombre del menor y confirma</h2>
+          <p class="lead">Ultimo paso: el unico texto libre que pide el bot es el nombre del menor.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>El bot no cancela ni reprograma: eso lo resuelve siempre un humano.</p></div>
+    </div>
+          <div class="summary-box"><p>La cita quedo agendada y el paciente recibe confirmacion clara.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Limite deliberado</strong>
+      <p>Cancelar y reprogramar derivan siempre a un humano.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/06-bot-paciente-parte3.jpg" alt="Captura de El bot pide el nombre del menor y confirma"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>bot-confirma - 13</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>El bot pide el nombre del menor y confirma</h2>
+      <p class="lead">Ultimo paso: el unico texto libre que pide el bot es el nombre del menor.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>El bot no cancela ni reprograma: eso lo resuelve siempre un humano.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Confirmacion final de la cita al paciente.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>La cita quedo agendada y el paciente recibe confirmacion clara.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>Limitar el texto libre a un solo dato reduce el riesgo de mal uso del canal.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>No agregar mas campos de texto libre sin evaluar riesgo.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>bot-confirma detalle - 14</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">aviso-secretaria</p>
+      <div class="section-grid">
+        <div class="text-col">
+          <h2>La secretaria recibe el aviso</h2>
+          <p class="lead">El consultorio recibe una plantilla de WhatsApp aprobada por Meta con los datos de la cita nueva.</p>
+          
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>La plantilla cita_nueva_consultorio esta pendiente de crear y de aprobacion de Meta.</p></div>
+    </div>
+          <div class="summary-box"><p>La secretaria se entera de cada cita nueva sin revisar el dashboard constantemente.</p></div>
+          <div class="note-list">
+    <article class="note-card">
+      <strong><span>01</span> - Sin reintento</strong>
+      <p>Si el aviso falla no se reintenta: evita duplicar avisos si Meta tambien reintenta el webhook.</p>
+    </article>
+    <article class="note-card">
+      <strong><span>02</span> - Trabajo hibrido</strong>
+      <p>De aqui en adelante empieza el trabajo humano: confirmar, resolver dudas, cancelar o reprogramar.</p>
+    </article></div>
+        </div>
+        <div class="visual-col"><div class="screenshot-frame"><img src="../assets/whatsapp/07-notificacion-consultorio.jpg" alt="Captura de La secretaria recibe el aviso"></div></div>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>aviso-secretaria - 15</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">lectura de segmento</p>
+      <h2>La secretaria recibe el aviso</h2>
+      <p class="lead">El consultorio recibe una plantilla de WhatsApp aprobada por Meta con los datos de la cita nueva.</p>
+      
+    <div class="status-group">
+      <div class="status-chip">Estado: Pendiente de activacion en Meta</div>
+      <div class="pending-callout"><strong>Nota pendiente</strong><p>La plantilla cita_nueva_consultorio esta pendiente de crear y de aprobacion de Meta.</p></div>
+    </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>Que muestra</h3><p>Mensaje de plantilla: nombre del menor, fecha, hora, estado.</p></article><article class="info-card"><h3>Que debe comunicar</h3><p>La secretaria se entera de cada cita nueva sin revisar el dashboard constantemente.</p></article><article class="info-card"><h3>Por que se diseno asi</h3><p>El aviso es el negocio &quot;hablando primero&quot;, por eso debe ser plantilla aprobada, no texto libre.</p></article><article class="info-card"><h3>Que cuidar al modificarlo</h3><p>La plantilla cita_nueva_consultorio debe existir y estar aprobada en Meta antes de que salga un solo mensaje.</p></article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>aviso-secretaria detalle - 16</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">guia para el equipo</p>
+      <h2>Que puede cambiarse y que requiere aprobacion</h2>
+      <p class="lead">Esta guia evita que ajustes de diseno o marketing rompan decisiones medicas, legales, de privacidad o tecnicas.</p>
+      <div class="team-grid">
+        
+          <article class="team-card">
+            <h3>Puede ajustar diseno/marketing</h3>
+            <ul><li>Copys de los botones del bot</li><li>Orden de las capturas del manual</li><li>Etiquetas de anotacion no clinicas</li></ul>
+          </article>
+          <article class="team-card">
+            <h3>Requiere aprobacion medica</h3>
+            <ul><li>Alcance de los servicios que ofrece el bot</li><li>Cualquier mensaje que roce contenido clinico</li></ul>
+          </article>
+          <article class="team-card">
+            <h3>Requiere aprobacion legal o privacidad</h3>
+            <ul><li>Politica de privacidad de datos del menor</li><li>Que datos guarda el bot y por cuanto tiempo</li></ul>
+          </article>
+          <article class="team-card">
+            <h3>Requiere revision tecnica</h3>
+            <ul><li>Cambios en la maquina de estados del bot</li><li>Credenciales de Meta (TOKEN, PHONE_NUMBER_ID, VERIFY_TOKEN, APP_SECRET, ADMIN_NUMBER)</li><li>Plantilla cita_nueva_consultorio y su aprobacion</li></ul>
+          </article>
+      </div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>guia - 17</span></footer>
+    </section>
+
+    <section class="manual-page">
+      <p class="kicker">cierre</p>
+      <h2>Criterio final de consistencia</h2>
+      <p class="lead">Cada cambio futuro debe preservar tres ideas: autoridad profesional verificable, lenguaje claro para familias y contacto humano protegido por limites de privacidad.</p>
+      <div class="summary-box"><p>El manual es una herramienta de alineacion para diseno y marketing. No reemplaza la aprobacion medica, legal, de privacidad ni tecnica necesaria antes de produccion.</p></div>
+      <footer class="page-footer"><span>Pendiente de activacion en Meta</span><span>cierre - 18</span></footer>
+    </section>
+</body>
+</html>

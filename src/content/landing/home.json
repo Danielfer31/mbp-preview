@@ -1,0 +1,250 @@
+{
+  "source": "Web MaMI.pdf",
+  "hero": {
+    "eyebrow": "Pediatra Integral",
+    "title": "Desde antes de nacer, estoy contigo en cada etapa.",
+    "body": "Desde el embarazo, los primeros días de vida y durante todo el crecimiento de tu hijo, estoy aquí para acompañarte.",
+    "paragraphs": [
+      "Desde el embarazo, los primeros días de vida y durante todo el crecimiento de tu hijo, estoy aquí para acompañarte.",
+      "Cada etapa trae nuevas preguntas: la alimentación, el sueño, el desarrollo, el comportamiento, las emociones… y muchas veces, simplemente, la tranquilidad de saber que todo está bien.",
+      "Mi consulta es un espacio para escucharte con calma, conocer a tu hijo y ayudarte a entender qué necesita en cada momento."
+    ],
+    "image": {
+      "src": "/assets/growth-02-exploring.webp",
+      "alt": "Bebé sentado jugando con juguetes de madera"
+    },
+    "primaryCta": {
+      "label": "Agendar cita",
+      "href": "#agendar"
+    },
+    "secondaryCta": {
+      "label": "Conocé a la Dra. Maria B.",
+      "href": "#dra"
+    }
+  },
+  "accompaniment": {
+    "title": "Cada niño tiene su propio ritmo.",
+    "subtitle": "Estoy contigo en cada etapa",
+    "paragraphs": [
+      "Cada etapa trae algo nuevo: una pregunta, un cambio, una preocupación o simplemente las ganas de saber que todo va bien.",
+      "Desde el embarazo hasta la adolescencia, estoy aquí para acompañarte, escuchar tus dudas, responder tus preguntas y ayudarte a disfrutar con más tranquilidad el proceso de ver crecer a tu hijo."
+    ],
+    "items": [
+      {
+        "number": "1.",
+        "title": "Antes de que nazca:",
+        "body": "Podemos empezar a conocernos desde el último trimestre del embarazo. Hablamos sobre lo que viene, resolvemos tus dudas y nos preparamos para recibir a tu bebé."
+      },
+      {
+        "number": "2.",
+        "title": "Los primeros años:",
+        "body": "Acompañamos el crecimiento y desarrollo de tu hijo, su alimentación, sueño, lactancia, comportamiento y todas esas preguntas que aparecen mientras va creciendo."
+      },
+      {
+        "number": "3.",
+        "title": "MIENTRAS CRECE :",
+        "body": "Seguimiento del crecimiento y desarrollo, alimentación, sueño, comportamiento, emociones y hábitos, siempre teniendo en cuenta las necesidades de cada niño y su familia."
+      },
+      {
+        "number": "4.",
+        "title": "Cuando algo te preocupa:",
+        "body": "No importa si tu pregunta parece pequeña. Si algo de tu hijo te preocupa, quiero escucharte. Juntos podemos entender qué está pasando y decidir qué es lo mejor para él."
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "",
+    "title": "Acompañamiento para cada etapa",
+    "items": [
+      {
+        "title": "01 — PREVENCIÓN Y CUIDADO",
+        "description": "Desde el último trimestre del embarazo y durante los primeros días de vida, para empezar este camino con tranquilidad.",
+        "detail": "ATENCIÓN AL RECIÉN NACIDO"
+      },
+      {
+        "title": "02 — LOS PRIMEROS DÍAS",
+        "description": "Acompañamiento para resolver dudas, cuidar la alimentación y adaptarse juntos a la llegada del bebé.",
+        "detail": "CUIDADOS · TAMIZAJES · LACTANCIA"
+      },
+      {
+        "title": "03 — MIENTRAS CRECE",
+        "description": "Seguimiento del crecimiento y desarrollo de tu hijo en cada etapa, desde los primeros meses hasta los 18 años.",
+        "detail": "CONTROL DE CRECIMIENTO"
+      },
+      {
+        "title": "04 — ALIMENTACIÓN Y NUTRICIÓN",
+        "description": "Desde la lactancia hasta la alimentación complementaria, acompañando una relación saludable y tranquila con la comida.",
+        "detail": "LACTANCIA · ALIMENTACIÓN"
+      },
+      {
+        "title": "05 — SUEÑO Y DESCANSO",
+        "description": "Orientación para entender las necesidades de sueño de tu hijo y construir rutinas que funcionen para él y para tu familia.",
+        "detail": "HÁBITOS · DESCANSO"
+      },
+      {
+        "title": "06 — INTESTINO Y MICROBIOTA",
+        "description": "La alimentación y la salud intestinal también hacen parte del bienestar de tu hijo.",
+        "detail": "SALUD DIGESTIVA"
+      },
+      {
+        "title": "07- CRIANZA Y DESARROLLO",
+        "description": "Cada niño tiene su propio ritmo. Hablamos de comportamiento, emociones y desarrollo desde una mirada respetuosa.",
+        "detail": "CONDUCTA · DESARROLLO"
+      },
+      {
+        "title": "08 — ACOMPAÑAMIENTO FAMILIAR",
+        "description": "Porque cuidar a un niño también significa acompañar a quienes lo cuidan. Un espacio para preguntar, entender y tomar decisiones juntos.",
+        "detail": "CONSULTA PEDIÁTRICA GENERAL"
+      }
+    ]
+  },
+  "integral": {
+    "title": "UNA MIRADA INTEGRAL",
+    "paragraphs": [
+      "Cuando un niño no se siente bien, no siempre basta con mirar un síntoma.",
+      "Por eso, durante la consulta me gusta escuchar la historia completa: cómo está creciendo, cómo se alimenta, cómo duerme, cómo se desarrolla, cómo se comporta y qué está pasando a su alrededor.",
+      "Todo esto me ayuda a entender mejor qué necesita y a decidir contigo la mejor manera de acompañarlo.",
+      "Cuando es necesario, solicito los estudios pertinentes y coordino la valoración con otros especialistas."
+    ],
+    "emphasis": "Mi objetivo no es solamente atender lo que está pasando hoy, sino entender qué hay detrás y acompañarte en lo que viene."
+  },
+  "profile": {
+    "eyebrow": "",
+    "name": "Soy la Dra. María Bernarda Pacheco.",
+    "lead": "Más de 30 años acompañando a niños y familias.",
+    "paragraphs": [
+      "Desde hace más de 30 años acompaño a niños y familias en una de las etapas más bonitas —y también más retadoras— de la vida.",
+      "Ser pediatra para mí no es solamente cuidar la salud de un niño. Es conocerlo, observarlo, escucharlo y entender qué necesita en cada etapa.",
+      "Y también es escuchar a mamá y a papá. Muchas veces ustedes son quienes primero notan que algo cambió, que algo no les parece normal o simplemente necesitan que alguien les diga: “vamos a revisarlo juntos”.",
+      "Me gusta que mis consultas sean así: sin afán, con tiempo para hablar, preguntar y entender.",
+      "Porque detrás de cada niño hay una familia, y cuidar de un niño también significa acompañar a quienes lo cuidan."
+    ],
+    "quote": "vamos a revisarlo juntos",
+    "stats": "Más de 30 años acompañando a niños y familias.",
+    "ctaText": "¿Tienes una pregunta sobre tu hijo? Si algo te preocupa, quieres entender mejor una etapa de su crecimiento o simplemente necesitas orientación, puedes solicitar una consulta.",
+    "cta": {
+      "label": "Agendar cita",
+      "href": "#agendar"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Experiencias compartidas",
+    "title": "Lo que dicen las familias",
+    "items": [
+      {
+        "quote": "De verdad le agradezco todo su apoyo y estar pendiente de mi hijo."
+      },
+      {
+        "quote": "No me había sentido tan bien atendida y escuchada."
+      },
+      {
+        "quote": "Gracias por haberme dado el diagnóstico oportunamente."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "",
+    "title": "Preguntas frecuentes",
+    "intro": "Si tienes una pregunta que no está aquí, escríbenos. Con gusto te ayudamos antes de agendar.",
+    "items": [
+      {
+        "question": "¿A qué edad puedo llevar a mi hijo por primera vez?",
+        "answer": "Puedes consultar desde el embarazo y desde los primeros días de vida de tu bebé, y continuar el acompañamiento durante todas las etapas de su crecimiento hasta los 18 años."
+      },
+      {
+        "question": "¿Acompañan a la familia desde el embarazo?",
+        "answer": "Sí. Podemos conocernos desde el último trimestre del embarazo para hablar sobre la llegada del bebé, resolver dudas y prepararnos para esta nueva etapa. También contamos con acompañamiento especializado en lactancia materna desde el nacimiento."
+      },
+      {
+        "question": "¿Qué pasa durante una consulta pediátrica?",
+        "answer": "Primero nos tomamos el tiempo para escucharte y conocer la historia de tu hijo. Revisamos su crecimiento y desarrollo, hablamos de alimentación, sueño, hábitos, comportamiento o cualquier otra inquietud que tengas y realizamos una valoración clínica completa."
+      },
+      {
+        "question": "¿Cuánto dura una consulta?",
+        "answer": "Las consultas duran aproximadamente 40 a 45 minutos. Las primeras consultas suelen tomar cerca de una hora, porque nos gusta tener tiempo para conocernos, escuchar la historia de tu hijo y entender qué necesita."
+      },
+      {
+        "question": "¿Qué debo llevar a la primera consulta?",
+        "answer": "Si los tienes, trae el carnet de vacunas, estudios o exámenes previos y cualquier información que consideres importante sobre la salud de tu hijo. Y trae tus preguntas. No importa si parecen pequeñas; muchas veces son las que más necesitamos conversar."
+      },
+      {
+        "question": "¿Atienden por medicina prepagada o póliza de salud?",
+        "answer": "Sí. Atendemos pacientes particulares, pólizas de salud y medicina prepagada. Póliza Suramericana, Colsanitas, Coomeva, Colmédica, Medplus, Salud para todos familiar clásico, preferencial y colectivo."
+      },
+      {
+        "question": "¿Hay consultas virtual?",
+        "answer": "Sí, en los casos en que sea apropiado, especialmente para seguimientos y revisión de resultados. La primera consulta y las situaciones que requieran una valoración física deben realizarse de manera presencial."
+      },
+      {
+        "question": "¿Qué hago si mi hijo tiene una urgencia?",
+        "answer": "Si tu hijo presenta una situación de urgencia, acude al servicio de urgencias más cercano. Las urgencias no deben esperar una respuesta por WhatsApp."
+      },
+      {
+        "question": "¿Cómo puedo agendar una cita?",
+        "answer": "Las citas se agendan directamente por WhatsApp, donde te ayudaremos a encontrar el día y horario que mejor se ajuste a la disponibilidad de la doctora."
+      }
+    ],
+    "outro": [
+      "El pago de la póliza se realiza directamente en el consultorio, ya sea por transferencia o en efectivo.",
+      "Al final, conversamos sobre lo que encontramos y sobre los pasos a seguir. La idea es que salgas de la consulta entendiendo qué está pasando y qué podemos hacer juntos."
+    ]
+  },
+  "office": {
+    "eyebrow": "",
+    "title": "Nos vemos en consulta.",
+    "address": [
+      "Centro Empresarial Las Américas 1",
+      "Calle 77B #57-141",
+      "6.º piso · Oficina 619",
+      "Barranquilla"
+    ],
+    "facilities": "Vigilancia · Ascensor · Parqueaderos",
+    "introTitle": "¿Nos conocemos?",
+    "intro": "Escríbenos por WhatsApp para consultar disponibilidad y agendar tu cita.",
+    "hours": [
+      { "day": "Lunes", "time": "Tarde · 2:00 – 6:00 p.m." },
+      { "day": "Martes", "time": "Mañana · 8:30 a.m. – 12:30 p.m." },
+      { "day": "Miércoles", "time": "Tarde · 2:00 – 6:00 p.m." },
+      { "day": "Viernes", "time": "Mañana · 8:30 a.m. – 12:30 p.m." }
+    ],
+    "map": {
+      "src": "/assets/consultorio-map.webp",
+      "alt": "Mapa de ubicación del consultorio en Barranquilla"
+    },
+    "mapLink": {
+      "label": "Cómo llegar al consultorio en Google Maps",
+      "href": "https://www.google.com/maps/dir/?api=1&destination=Calle+77B+57-141%2C+Centro+Empresarial+Las+Am%C3%A9ricas+1%2C+Barranquilla%2C+Colombia"
+    },
+    "whatsapp": {
+      "label": "Agendar cita por WhatsApp",
+      "href": "https://wa.me/573243363349"
+    }
+  },
+  "appointment": {
+    "eyebrow": "Reservar un espacio",
+    "title": "Agenda tu cita",
+    "body": "Elige un servicio y un horario disponible. La confirmación se realiza de forma segura y solo con datos administrativos.",
+    "notice": "No envíe información clínica por este canal. Ante una emergencia, diríjase al servicio de urgencias más cercano.",
+    "image": {
+      "src": "/assets/contact-us.webp",
+      "alt": "Mano de un bebé sobre una manta suave"
+    },
+    "cta": {
+      "label": "Escribir por WhatsApp",
+      "href": "https://wa.me/573243363349"
+    },
+    "form": {
+      "title": "Elige tu horario",
+      "intro": "Completa estos datos administrativos para solicitar una cita.",
+      "nameLabel": "Nombre de quien agenda",
+      "namePlaceholder": "Tu nombre",
+      "childNameLabel": "Nombre del niño o la niña",
+      "childNamePlaceholder": "Nombre",
+      "serviceLabel": "Servicio",
+      "dateLabel": "Fecha",
+      "startLabel": "Horario disponible",
+      "submitLabel": "Solicitar cita",
+      "notice": "Este formulario solo solicita una cita. No incluyas síntomas, diagnósticos ni documentos médicos."
+    }
+  }
+}

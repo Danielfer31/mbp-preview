@@ -1,0 +1,19 @@
+---
+import identity from '../content/search-identity.json';
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: identity.name,
+  alternateName: identity.alternateName,
+  url: new URL('/', Astro.site ?? Astro.url).href,
+};
+
+// Prevent content containing a closing script tag from leaving the JSON data block.
+const websiteJson = JSON.stringify(website).replace(/</g, '\\u003c');
+---
+
+<meta property="og:site_name" content={identity.name} />
+{Astro.url.pathname === '/' && (
+  <script type="application/ld+json" set:html={websiteJson} />
+)}

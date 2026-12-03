@@ -32,7 +32,6 @@ const CONFIRMED_SERVICE_NAMES = [
   'Consulta Pediátrica General',
   'Patología Respiratoria',
   'Conducta y Desarrollo',
-  'Nutrición Pediátrica',
   'Atención al Recién Nacido',
   'Control de Crecimiento',
 ];
@@ -51,7 +50,7 @@ const servicesToShow = CONFIRMED_SERVICE_NAMES;
 ---
 
 <BaseLayout
-  title="Servicios — Dra. María Bernarda Pacheco Martelo"
+  title="Servicios — Dra. María Bernarda Pacheco"
   description="Servicios de medicina pediátrica. Información en proceso de verificación."
   robots="noindex, nofollow"
   currentPath="/servicios"
@@ -88,7 +87,6 @@ const servicesToShow = CONFIRMED_SERVICE_NAMES;
           ))}
         </ul>
       ) : (
-        <!-- Empty state -->
         <div class="empty-state" role="status">
           <p class="empty-state__text">
             Los servicios disponibles se publicarán cuando estén confirmados.

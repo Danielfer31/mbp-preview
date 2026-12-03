@@ -42,6 +42,7 @@
     inset: 0;
     z-index: 500;
     overflow: hidden;
+    pointer-events: none;
   }
 
   #splash-left,
@@ -64,7 +65,7 @@
     transform: translate(-50%, -50%);
     z-index: 501;
     text-align: center;
-    pointer-events: none;
+    pointer-events: auto;
     white-space: nowrap;
   }
 
@@ -211,46 +212,4 @@
   }
 </style>
 
-<script>
-  function initSplash() {
-    const splash = document.getElementById('splash');
-    if (!splash) return;
-
-    if (sessionStorage.getItem('splash-seen')) {
-      splash.style.display = 'none';
-      return;
-    }
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let dismissed = false;
-    let mouseDismissRegistered = false;
-
-    function dismiss() {
-      if (dismissed) return;
-      dismissed = true;
-      if (mouseDismissRegistered) {
-        document.removeEventListener('mousemove', dismiss);
-      }
-      splash.classList.add('is-exiting');
-
-      setTimeout(function () {
-        splash.style.display = 'none';
-        sessionStorage.setItem('splash-seen', '1');
-      }, 650);
-    }
-
-    splash.classList.add('splash--animate');
-    splash.addEventListener('click', dismiss, { once: true });
-
-    const mousemoveDelay = reducedMotion ? 500 : 1800;
-    setTimeout(function () {
-      if (dismissed) return;
-      mouseDismissRegistered = true;
-      document.addEventListener('mousemove', dismiss, { once: true });
-    }, mousemoveDelay);
-
-    setTimeout(dismiss, 6000);
-  }
-
-  document.addEventListener('astro:page-load', initSplash);
-</script>
+<script src="/scripts/splash.js" is:inline defer></script>

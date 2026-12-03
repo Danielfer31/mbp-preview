@@ -101,7 +101,6 @@ const channelLabels: Record<ChannelType, string> = {
   </span>
 
   {isChannelAvailable && href ? (
-    <!-- Canal disponible: enlace real con esquema validado -->
     <a
       href={href}
       class="safe-contact-card__cta safe-contact-card__cta--enabled"
@@ -111,7 +110,6 @@ const channelLabels: Record<ChannelType, string> = {
       {label}
     </a>
   ) : (
-    <!-- Canal bloqueado: botón deshabilitado, sin href, con aria-disabled -->
     <span
       role="link"
       aria-disabled="true"

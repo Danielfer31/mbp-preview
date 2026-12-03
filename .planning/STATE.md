@@ -1,41 +1,46 @@
-# Estado Del Proyecto
+---
+state_version: 1.0
+proyecto: doctora-maria-bernarda
+objetivo: Reemplazar el sitio HTML estatico actual por un sitio publico en Astro para la consulta pediatrica, por fases y sin costo, sin publicar ningun dato ni contenido no aprobado por la doctora
+estado: activo
+hito: Fase 2 -- Agenda Digital (implementada, pendiente de revision y merge)
+fase: 2 de 2 planificadas -- Fase 1 (MVP publico) desplegada; Fase 2 (Agenda Digital) implementada en PR #1, sin mergear
+last_updated: 2026-12-02T00:00:00-05:00
+progreso: { fases_completas: 1, fases_totales: 2 }
+---
 
-## Estado Actual
+# Estado del proyecto
 
-- Fecha: 2026-06-13.
-- Fase activa: revision final del plan de Fase 1.
-- Auditoria de preparacion: aprobada exclusivamente para iniciar Fase 0.
-- Implementacion del producto: no iniciada.
-- Produccion: no autorizada.
-- Fuente unica de verdad: este repositorio.
-- Material legado `C:\Users\USUARIO\Desktop\Pagina WEB`: analizado como antecedente.
-- Contenido candidato legado: inventariado, sin aprobacion para publicar.
-- Nombre completo, especialidad en Medicina Pediatrica y mas de 15 anos de experiencia
-  regional fueron confirmados por declaracion humana.
-- Se confirmaron como activos patologia respiratoria, conducta y desarrollo, nutricion
-  pediatrica, atencion al recien nacido, control de crecimiento y programas pediatricos
-  especiales, todos prestados directamente por la doctora; sus alcances y nombres
-  publicables siguen pendientes.
-- Astro estatico fue seleccionado tecnicamente mediante spike comparativo.
-- La implementacion Astro queda bloqueada hasta resolver vulnerabilidades altas reportadas
-  por la auditoria de dependencias del spike.
-- Privacidad, hosting, analitica y paquete ejecutable de Fase 1 fueron documentados.
-- Auditoria de salida de Fase 0: bloqueada por insumos y responsables humanos pendientes.
-- Los datos faltantes fueron organizados como placeholders seguros que bloquean produccion,
-  no la construccion local.
-- El plan de Fase 1 esta listo para revision final humana.
+## Hecho
 
-## Decisiones Vigentes
+- Fase 1 (MVP publico): sitio Astro desplegado en Cloudflare Pages; proyecto `consultorio-mbp` en produccion.
+- Fase 2 (Agenda Digital): motor de citas propio implementado en `workers/appointments-core` (Cloudflare Workers + D1 + KV). ADR-010 aprobado -- reemplaza a ADR-007 (Easy!Appointments descartado por costo recurrente y privacidad).
+- Bot de WhatsApp conversacional (maquina de estados) implementado, detras del flag `CONVERSATION_ENABLED` (apagado por defecto).
+- Deteccion de borrado directo de citas en Google Calendar implementada: reconciliacion automatica en D1 via sync incremental (cron cada 30 min), sin notificar al paciente (decision explicita), con panel de solo lectura para secretaria en `/admin/reservas/canceladas-por-sync`.
+- Suite completa de `workers/appointments-core` en verde: 145/145 tests.
+- PR #1 (`feat/whatsapp-conversacional` -> `main`) abierto en GitHub, cubriendo toda la Fase 2.
 
-- Estrategia MVP gratuito y progresivo aprobada.
-- Capacidades de agenda, automatizacion e IA permanecen diferidas.
-- Antiguos planes externos reemplazados como fuentes operativas.
+## En curso
+
+- Revision y merge de PR #1.
+
+## Pendiente
+
+- Checklist de aprobacion humana antes de activar `CONVERSATION_ENABLED` en produccion.
+- Revisar el bug preexistente de ventana de recordatorios en `enviarRecordatorios` (desfase de +-15 min), senalado en la revision final del PR #1 y dejado fuera de su alcance.
+- Resolver `npm audit`: 10 vulnerabilidades reportadas en `workers/appointments-core`.
+- 7 fallas preexistentes de Playwright e2e en el sitio publico (confirmadas anteriores a la rama de Agenda Digital, no causadas por ella).
+- Asociar la zona DNS de `mariabernardapaecheco.com` y actualizar los nameservers (sin cambios confirmados desde 2026-09; el token entonces no tenia permiso `com.cloudflare.api.account.zone.create`).
+
+## Bloqueado
+
+- CI del PR #1 -- la cuenta de GitHub (`Danielfer31`) esta bloqueada por un problema de facturacion ("Invalid payment method - authorization hold failed" sobre la tarjeta registrada); ni el workflow de CI ni el de deteccion de secretos corren hasta que se resuelva el metodo de pago.
+- Dominio personalizado de Fase 1 -- permanece bloqueado hasta completar zona DNS y nameservers (ultimo estado confirmado: 2026-09).
+
+## Decisiones
+
+- Estrategia MVP gratuita y progresiva, aprobada.
+- ADR-010: motor de citas propio (Workers + D1 + KV), reemplaza a ADR-007 (Easy!Appointments descartado).
+- Deteccion de borrado en Calendar: no notifica automaticamente al paciente; el endpoint de `/admin` no expone telefono del paciente (decisiones explicitas del 2026-12-01).
 - Ningun servicio pago puede adoptarse sin aprobacion humana.
-
-## Siguiente Accion
-
-Revisar y aprobar `.planning/phases/01-public-mvp/01-PLAN-REVIEW.md`. Despues de la
-aprobacion puede iniciar la construccion local siguiendo `01-PLAN.md`.
-
-Produccion permanece bloqueada hasta reemplazar placeholders bloqueantes y cerrar la
-auditoria correspondiente.
+- 2026-08-10, aclaracion humana: el sitio publicado en produccion en esa fecha **no era este proyecto Astro** -- era HTML estatico sin control de versiones en `C:\Users\USUARIO\Desktop\BOVEDA\Desarrollo Web\Consultorio Web\Sitio Maria Bernarda Pacheco.html`. Ver `ADR-010` para el impacto sobre el canal `intake-web` de la Fase 2. Sin verificacion mas reciente de si esto sigue siendo cierto.

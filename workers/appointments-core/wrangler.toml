@@ -1,0 +1,25 @@
+name = "appointments-core"
+main = "src/index.ts"
+compatibility_date = "2024-09-25"
+compatibility_flags = ["nodejs_compat"]
+
+# IDs de placeholder — reemplazar con `wrangler d1 create` / `wrangler kv namespace create`
+# reales antes de desplegar. Nunca commitear IDs de cuenta de produccion sin revisar con el
+# responsable operativo.
+[[d1_databases]]
+binding = "APPTS_DB"
+database_name = "appointments-core-db"
+database_id = "REEMPLAZAR-CON-ID-REAL"
+
+[[kv_namespaces]]
+binding = "APPTS_KV"
+id = "REEMPLAZAR-CON-ID-REAL"
+
+[triggers]
+# "0 5 * * *": recordatorios + purga (diario). "*/30 * * * *": sincronizacion de borrados de
+# Calendar (design doc 2026-12-01) — separado porque necesita correr mas seguido.
+crons = ["0 5 * * *", "*/30 * * * *"]
+
+# Secrets reales (GOOGLE_SERVICE_ACCOUNT_JSON, GOOGLE_CALENDAR_ID, MOTIVO_ENCRYPTION_KEY) se
+# cargan con `wrangler secret put` en produccion. Nunca en este archivo. Ver .dev.vars.example
+# para desarrollo local.

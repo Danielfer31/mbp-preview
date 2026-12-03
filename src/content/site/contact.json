@@ -1,38 +1,38 @@
 [
   {
     "id": "PH-PHONE",
-    "value": "CTA deshabilitado",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md"
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
   },
   {
     "id": "PH-EMAIL",
-    "value": "CTA deshabilitado",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md"
+    "value": "No aplica",
+    "status": "aprobado",
+    "source": "Confirmación humana 2026-09-09"
   },
   {
     "id": "PH-WHATSAPP",
-    "value": "CTA deshabilitado",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md"
+    "value": "573243363349",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-ALTERNATE-CHANNEL",
-    "value": "Informacion disponible proximamente",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-O06"
+    "value": "Atención administrativa por WhatsApp.",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-CLINICAL-MESSAGE-PROCEDURE",
-    "value": "Texto preventivo sin gestion clinica",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-O08"
+    "value": "Los canales de contacto se utilizan únicamente para agenda y preguntas administrativas; no se gestionan síntomas, diagnósticos ni información clínica.",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   },
   {
     "id": "PH-EMERGENCY-PROCEDURE",
-    "value": "Dirigir a servicios de emergencia locales sin triage",
-    "status": "pendiente",
-    "source": "PLACEHOLDER-REGISTER.md / CNT-O07"
+    "value": "Ante una emergencia médica, acude al servicio de urgencias más cercano o llama a los servicios de emergencia locales. No esperes respuesta por mensajería.",
+    "status": "aprobado",
+    "source": "Version pública vigente / confirmación humana 2026-09-09"
   }
 ]

@@ -15,10 +15,11 @@ describe('Smoke tests - fundacion Astro', () => {
     expect(content).toContain('BaseLayout');
   });
 
-  it('src/pages/index.astro contiene seccion hero con nombre de la doctora', () => {
-    const indexPath = resolve(process.cwd(), 'src', 'pages', 'index.astro');
-    const content = readFileSync(indexPath, 'utf-8');
-    expect(content).toContain('Pacheco');
+  it('la identidad del sitio conserva el nombre de la doctora', () => {
+    const identityPath = resolve(process.cwd(), 'src', 'content', 'search-identity.json');
+    const identity = JSON.parse(readFileSync(identityPath, 'utf-8'));
+    expect(identity.name).toBe('Dra. María Bernarda Pacheco');
+    expect(identity.homeTitle).toContain(identity.name);
   });
 
   it('astro.config.ts existe', () => {

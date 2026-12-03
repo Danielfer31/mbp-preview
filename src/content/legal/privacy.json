@@ -1,0 +1,58 @@
+{
+  "path": "/privacidad",
+  "title": "Política de privacidad",
+  "description": "Borrador de la política de privacidad y tratamiento de datos personales del sitio.",
+  "notice": "Borrador para revisión; no vigente.",
+  "intro": "Este texto no debe considerarse una política aprobada. Antes de hacerlo vigente deben confirmarse el responsable, los canales para ejercer derechos, los proveedores y las reglas de conservación del servicio de agenda.",
+  "sections": [
+    {
+      "title": "Responsable del tratamiento",
+      "paragraphs": [
+        "La identidad y los datos de contacto del responsable del tratamiento están pendientes de confirmación. Antes de aprobar esta política deben completarse el nombre o razón social, domicilio, dirección y un canal funcional para consultas y solicitudes sobre datos personales.",
+        "El área responsable y el procedimiento para recibir, tramitar y responder consultas o reclamos también están pendientes de definir."
+      ]
+    },
+    {
+      "title": "Datos que solicita el formulario y para qué se usan",
+      "paragraphs": [
+        "El formulario de agenda solicita el nombre de quien agenda, el nombre del menor, el servicio, la fecha y el horario solicitados, además de la aceptación de la política. Estos datos se envían al servicio de agenda configurado para consultar disponibilidad y gestionar la solicitud o reserva.",
+        "El formulario no pide teléfono ni correo electrónico. El sitio no incluye campos para síntomas, diagnósticos, resultados, fórmulas, fotografías o documentos médicos. No ingreses información clínica en el formulario.",
+        "El responsable debe confirmar qué proveedores reciben o alojan los datos, desde qué países prestan sus servicios, quién puede acceder a ellos y qué información técnica recopila el alojamiento del sitio."
+      ]
+    },
+    {
+      "title": "Datos de niñas, niños y adolescentes",
+      "paragraphs": [
+        "El formulario incluye el nombre del menor. El tratamiento de datos de niñas, niños y adolescentes requiere revisión específica de su interés superior, sus derechos y la autorización que corresponda. La forma de obtenerla y conservar evidencia consultable de esa autorización está pendiente de validación.",
+        "El formulario envía al servicio de agenda una señal de aceptación, pero esta página no afirma que el sistema conserve una copia completa de la autorización, la versión de la política aceptada ni su fecha."
+      ]
+    },
+    {
+      "title": "Datos sensibles y canales de atención",
+      "paragraphs": [
+        "No envíes síntomas, diagnósticos, resultados de exámenes, fotografías ni documentos médicos por este sitio o por sus canales de contacto. El formulario se limita a datos administrativos para coordinar una solicitud de cita.",
+        "La selección de un servicio pediátrico puede revelar información sobre el interés de una familia. La clasificación y las salvaguardas aplicables deben confirmarse antes de aprobar el tratamiento."
+      ]
+    },
+    {
+      "title": "Conservación y eliminación",
+      "paragraphs": [
+        "El plazo de conservación pendiente de confirmar para cada dato y proveedor se definirá antes de que esta política entre en vigor. No se garantiza actualmente una eliminación automática en un plazo determinado.",
+        "El código del servicio de agenda prevé una purga de datos personales después de la cita, pero su ejecución depende del estado de la reserva y de tareas programadas. El alcance real de la eliminación y su funcionamiento deben verificarse antes de establecer un plazo en una política vigente."
+      ]
+    },
+    {
+      "title": "Derechos y solicitudes",
+      "paragraphs": [
+        "La persona titular, o quien pueda actuar en su representación, puede solicitar información sobre el uso de sus datos y prueba de la autorización otorgada, pedir su consulta, actualización o corrección, solicitar la revocatoria de la autorización o la supresión cuando proceda conforme a la ley, y presentar los reclamos previstos en la normativa aplicable.",
+        "El canal, los datos necesarios para verificar la identidad o representación y los pasos para atender estas solicitudes están pendientes de confirmación. No se publicará un correo, teléfono o dirección hasta que se verifique que puede recibir y gestionar las solicitudes."
+      ]
+    },
+    {
+      "title": "Vigencia y cambios",
+      "paragraphs": [
+        "Esta página es un borrador sin vigencia. La fecha de entrada en vigor, la fecha de actualización y la aprobación del responsable están pendientes. Cualquier versión vigente deberá explicar los tratamientos reales y mantenerse accesible antes de solicitar datos."
+      ]
+    }
+  ]
+}
