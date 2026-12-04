@@ -22,25 +22,15 @@ test.describe('Privacy & No-Tracking Contract', () => {
     await expect(page.locator('#appointment-form textarea, #appointment-form input[name="motivo"]')).toHaveCount(0);
   });
 
-  test.fixme(
-    'la política explica la retención temporal y no promete una historia clínica',
-    async ({ page }) => {
-      // Bloqueado por una decisión de contenido pendiente, no por un bug: el borrador
-      // vigente de /privacidad (src/content/legal/privacy.json, seccion "Conservación y
-      // eliminación") dice explícitamente que el plazo de conservación "pendiente de
-      // confirmar... se definirá antes de que esta política entre en vigor" -- es decir,
-      // todavía no hay un plazo de "7 días" aprobado para publicar. Redactar esa cifra o
-      // la frase sobre la historia clínica aquí sería inventar un compromiso legal de
-      // tratamiento de datos que le corresponde aprobar a la Doctora (ver AGENTS.md,
-      // "Gobierno": aprobación de contenido médico y de privacidad). Reactivar este test
-      // en cuanto esa sección de privacy.json tenga el plazo y la frase ya aprobados.
-      await page.goto('/privacidad');
+  test('la política explica la retención temporal y no promete una historia clínica', async ({
+    page,
+  }) => {
+    await page.goto('/privacidad');
 
-      await expect(page.locator('body')).toContainText('7 días');
-      await expect(page.locator('body')).toContainText('no se crea una historia clínica');
-      await expect(page.locator('body')).not.toContainText('historia clínica completa');
-    },
-  );
+    await expect(page.locator('body')).toContainText('7 días');
+    await expect(page.locator('body')).toContainText('no se crea una historia clínica');
+    await expect(page.locator('body')).not.toContainText('historia clínica completa');
+  });
 
   test('la página de inicio no usa localStorage', async ({ page }) => {
     // Interceptar y registrar accesos a localStorage

@@ -13,7 +13,7 @@ test.describe('Páginas legales y errores públicos', () => {
     await expect(policy).toContainText('nombre del menor');
     await expect(policy).toContainText('servicio');
     await expect(policy).toContainText('fecha y el horario');
-    await expect(policy).toContainText(/plazo de conservación pendiente/i);
+    await expect(policy).toContainText(/conservan durante 7 días/i);
   });
 
   test('hay términos separados que delimitan el uso informativo y las urgencias', async ({ page }) => {
