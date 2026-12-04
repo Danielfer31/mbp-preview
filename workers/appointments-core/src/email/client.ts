@@ -9,7 +9,7 @@ const RESEND_API = "https://api.resend.com/emails";
 
 // Remitente de pruebas de Resend: no requiere verificar un dominio propio. Si en el futuro se
 // verifica mariabernardapaecheco.com en Resend, cambiar esto por un remitente de ese dominio.
-const FROM_ADDRESS = "Agenda La Perla Pediatrica <onboarding@resend.dev>";
+const FROM_ADDRESS = "Maria Bernarda Pacheco Martelo <onboarding@resend.dev>";
 
 export interface BookingConfirmationInput {
   to: string;
