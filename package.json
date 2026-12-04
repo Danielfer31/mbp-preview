@@ -33,7 +33,7 @@
     "_dep-update-policy": "OPS-04: revisar y actualizar dependencias cada trimestre (enero/abril/julio/octubre). Ejecutar: npm outdated, npm audit, y npm update con pruebas completas antes de merge."
   },
   "dependencies": {
-    "@astrojs/check": "0.9.10",
+    "@astrojs/check": "0.9.12",
     "astro": "7.3.2"
   },
   "devDependencies": {
