@@ -197,7 +197,25 @@ async function linkReservation(env: Env, waId: string, token: string): Promise<O
   if (!result.success || result.meta.changes !== 1) {
     return reply(waId, "No pudimos vincular esa reserva. Solicita ayuda administrativa.");
   }
-  return reply(waId, "Reserva vinculada. Puedes escribir MIS_CITAS, CANCELAR o REPROGRAMAR.");
+
+  // Este mensaje es una respuesta directa al "VINCULAR:<token>" que el paciente acaba de
+  // enviar, dentro de la ventana de atencion de 24h que WhatsApp abre con ese mensaje — por
+  // eso no necesita una plantilla aprobada por Meta, a diferencia de los recordatorios.
+  const confirmed = await env.APPTS_DB
+    .prepare(
+      `SELECT r.referencia, r.inicio, s.nombre AS servicio_nombre
+       FROM reservas r JOIN servicios s ON s.id = r.servicio_id
+       WHERE r.id = ?`
+    )
+    .bind(reservationId)
+    .first<{ referencia: string; inicio: string; servicio_nombre: string }>();
+  if (!confirmed) return reply(waId, "Reserva vinculada. Puedes escribir MIS_CITAS, CANCELAR o REPROGRAMAR.");
+
+  return reply(
+    waId,
+    `Cita confirmada: ${confirmed.servicio_nombre}, ${formatDateTime(confirmed.inicio)}. ` +
+      `Referencia ${confirmed.referencia}. Puedes escribir MIS_CITAS, CANCELAR o REPROGRAMAR.`
+  );
 }
 
 async function processSession(env: Env, waId: string, text: string, session: Session): Promise<OutboundMessage[]> {
