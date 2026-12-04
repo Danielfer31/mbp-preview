@@ -30,6 +30,7 @@ export default defineConfig(async () => {
             ADMIN_EMAIL_ALLOWLIST: "secretaria@example.com",
             GOOGLE_CALENDAR_ID: "test-calendar@example.com",
             GOOGLE_SERVICE_ACCOUNT_JSON: "{}",
+            RESEND_API_KEY: "test-resend-key",
           },
         },
       }),

@@ -3,6 +3,7 @@ export interface Env {
   APPTS_KV: KVNamespace;
   GOOGLE_SERVICE_ACCOUNT_JSON: string;
   GOOGLE_CALENDAR_ID: string;
+  RESEND_API_KEY: string;
   MOTIVO_ENCRYPTION_KEY: string;
   CONTACT_HMAC_KEY: string;
   CONTACT_ENCRYPTION_KEY: string;
