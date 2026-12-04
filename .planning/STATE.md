@@ -3,9 +3,9 @@ state_version: 1.0
 proyecto: doctora-maria-bernarda
 objetivo: Reemplazar el sitio HTML estatico actual por un sitio publico en Astro para la consulta pediatrica, por fases y sin costo, sin publicar ningun dato ni contenido no aprobado por la doctora
 estado: activo
-hito: Fase 2 -- Agenda Digital (mergeada; backend desplegado y probado en produccion; falta desplegar el frontend Astro al dominio publico)
-fase: 2 de 2 planificadas -- Fase 1 (MVP publico, sitio HTML/legacy) desplegada; Fase 2 (Agenda Digital) mergeada a main, backend en produccion verificado de punta a punta
-last_updated: 2026-12-04T09:55:00-05:00
+hito: Fase 2 -- Agenda Digital (mergeada; backend desplegado y probado en produccion con el Google Calendar real de la doctora; falta desplegar el frontend Astro al dominio publico)
+fase: 2 de 2 planificadas -- Fase 1 (MVP publico, sitio HTML/legacy) desplegada; Fase 2 (Agenda Digital) mergeada a main, backend en produccion verificado de punta a punta contra el calendario real
+last_updated: 2026-12-04T12:15:00-05:00
 progreso: { fases_completas: 1, fases_totales: 2 }
 ---
 
@@ -17,19 +17,23 @@ progreso: { fases_completas: 1, fases_totales: 2 }
 - Fase 2 (Agenda Digital): motor de citas propio en `workers/appointments-core` (Cloudflare Workers + D1 + KV). ADR-010 aprobado -- reemplaza a ADR-007.
 - PR #1 (`feat/whatsapp-conversacional` -> `main`) **mergeado** (commit `6fcccf2`), cubriendo toda la Fase 2.
 - 2026-12-04: migraciones `0003_reservas_efimeras.sql`, `0004_datos_conversacion.sql` y `0005_cancelacion_por_sync.sql` aplicadas en la base D1 remota (`appointments-core-db`); `wrangler deploy` del codigo actual publicado en `https://appointments-core.danielferdeleon.workers.dev`.
-- 2026-12-04: circuito web verificado de punta a punta en produccion con una reserva real: `GET /servicios` -> `GET /disponibilidad` -> `POST /reservas` devolvio `201 CONFIRMADA` con `gcalEventId` real, y el slot reservado dejo de aparecer en `/disponibilidad` (confirma que crea el evento en el Google Calendar real ya configurado via `GOOGLE_SERVICE_ACCOUNT_JSON`/`GOOGLE_CALENDAR_ID`, secrets preexistentes en el Worker). Reserva de prueba dejada activa a proposito -- ver nota abajo.
+- 2026-12-04: circuito web verificado de punta a punta en produccion con una reserva real: `GET /servicios` -> `GET /disponibilidad` -> `POST /reservas` devolvio `201 CONFIRMADA` con `gcalEventId` real, y el slot reservado dejo de aparecer en `/disponibilidad`. Reserva de prueba dejada activa a proposito -- ver nota abajo.
+- 2026-12-04 (correccion): los secrets `GOOGLE_SERVICE_ACCOUNT_JSON`/`GOOGLE_CALENDAR_ID` originales NO apuntaban al calendario real de la doctora -- la reserva de prueba anterior creaba un evento real pero en un calendario equivocado, por eso no aparecia nada ni llegaba correo. Se creo una cuenta de servicio nueva (`appointments-core-calendar@gen-lang-client-0283282471.iam.gserviceaccount.com`, proyecto `gen-lang-client-0283282471`), se habilito Calendar API, se compartio el calendario real de la doctora (`pachecomartelomaria@gmail.com`, confirmado desde su propia pantalla de Configuracion) con esa cuenta de servicio ("Hacer cambios y ver todos los detalles del evento"), y se actualizaron ambos secrets en el Worker con `wrangler secret put`. La clave anterior (ya sin uso) se elimino en GCP; el archivo JSON descargado se elimino del disco inmediatamente despues de usarlo -- no quedo ninguna copia en texto plano.
+- 2026-12-04: segunda reserva de prueba (`referencia: F9843D1FBAD14B3D`, `gcalEventId: fi7j6n5b7bhudn5mrvfqjs1c50`, slot 2026-12-11T13:30-14:15 UTC) creada contra el calendario correcto y **confirmada visualmente** en `calendar.google.com` de `pachecomartelomaria@gmail.com`: el evento "Consulta Pediatrica General F9843D1FBAD14B3D" aparece el viernes 11 de diciembre de 2026, 8:30am-9:15am hora Bogota. `/disponibilidad` tambien refleja correctamente los bloqueos reales de ese calendario (se verificaron dos eventos reales existentes que excluyen slots correspondientes). **Pendiente de confirmar por Daniel/la doctora: si llego la notificacion por correo** -- no se pudo verificar desde esta sesion (sin acceso a esa bandeja de entrada). El ajuste "Otras notificaciones > Nuevos eventos" del calendario esta en "Automatico" (el control para cambiarlo a "Correo" aparece deshabilitado en la UI de Google Calendar); "Eventos modificados/cancelados/Respuestas" ya estan en "Correo".
 - Bot de WhatsApp conversacional (maquina de estados) implementado, detras del flag `CONVERSATION_ENABLED` (apagado por defecto).
 - Deteccion de borrado directo de citas en Google Calendar implementada: reconciliacion automatica en D1 via sync incremental (cron cada 30 min), sin notificar al paciente (decision explicita), con panel de solo lectura para secretaria en `/admin/reservas/canceladas-por-sync`.
 - Suite completa de `workers/appointments-core` en verde: 145/145 tests (verificado 2026-12-04).
 
-## Reserva de prueba pendiente de cancelar
+## Reservas de prueba pendientes de cancelar
 
-- `referencia: 8B35D887ADD540C2`, `id: 0159ad47-e891-4025-b8f0-5caaafd7595d`, acudiente "PRUEBA CLAUDE CODE - BORRAR", menor "PRUEBA - BORRAR", slot `2026-12-07T19:00-19:45 UTC`, `gcalEventId: m1uhk7ilghk90olmku5c7r7skc`. Creada 2026-12-04 para verificar el circuito real; Daniel la cancela desde `/admin/reservas` (Cloudflare Access).
+- `referencia: 8B35D887ADD540C2`, slot `2026-12-07T19:00-19:45 UTC` -- creada contra el calendario INCORRECTO (antes de la correccion de credenciales); no tiene evento real visible en el calendario de la doctora. Se puede dejar expirar o cancelar desde `/admin/reservas`.
+- `referencia: F9843D1FBAD14B3D`, `id: 26dbd9ef-9136-488a-be4b-45605a52cadc`, acudiente "PRUEBA CLAUDE CODE - BORRAR 3", menor "PRUEBA - BORRAR 3", slot `2026-12-11T13:30-14:15 UTC`, `gcalEventId: fi7j6n5b7bhudn5mrvfqjs1c50` -- esta SI tiene un evento real y visible en el calendario de la doctora ("Consulta Pediatrica General F9843D1FBAD14B3D", vie 11 dic, 8:30am). Daniel la cancela desde `/admin/reservas` (Cloudflare Access) cuando confirme que ya no la necesita como evidencia.
+- Un tercer intento (servicio 1, 2026-12-08T19:00) no llego a crearse (`SLOT_UNAVAILABLE`, el slot ya estaba ocupado) -- no dejo rastro en D1 ni en Calendar.
 
 ## En curso
 
 - Pendiente de decision humana: desplegar el build de Astro de este repo a `doctora-maria-bernarda.pages.dev` (reemplazando el sitio estatico/legacy que sigue publicado hoy) y configurar `PUBLIC_APPOINTMENTS_API_URL=https://appointments-core.danielferdeleon.workers.dev` en ese deploy, para que el formulario publico use el motor de citas real. No se hizo en esta sesion: es un cambio visible del sitio publico y requiere confirmacion aparte.
-- No se pudo confirmar si `GOOGLE_CALENDAR_ID` (secret existente, valor no legible por diseno) corresponde al calendario de `pachecomartelomaria@gmail.com`. La reserva de prueba crea un evento real en el calendario configurado; si llega notificacion por correo depende de la configuracion de notificaciones de ese calendario en Google, no del codigo. Daniel debe confirmar en Google Calendar si el evento de prueba aparecio y si llego el correo.
+- Confirmado: `GOOGLE_CALENDAR_ID` ahora corresponde al calendario real de `pachecomartelomaria@gmail.com` (verificado visualmente). Pendiente solo confirmar si la notificacion por correo del evento de prueba `F9843D1FBAD14B3D` llego a esa bandeja -- Daniel/la doctora deben revisarlo, esta sesion no tiene acceso a ese correo.
 
 ## Pendiente
 
