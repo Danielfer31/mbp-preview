@@ -7,6 +7,7 @@ import type {
 } from "../types";
 import { ConflictoError, ReservaError } from "../types";
 import * as calendar from "../calendar/client";
+import * as email from "../email/client";
 import { disponibilidad } from "./appointments-core";
 import { protegerContacto } from "./contact";
 import { TIMEZONE } from "./schedule-config";
@@ -161,6 +162,12 @@ export async function crearReserva(
       startISO: inicioISO,
       endISO: finISO,
       timeZone: TIMEZONE,
+      // NO agregar attendeeEmail aqui: Google rechaza con 403
+      // "forbiddenForServiceAccounts" cualquier intento de una cuenta de servicio de
+      // invitar asistentes sin Domain-Wide Delegation (requiere Google Workspace; esta
+      // cuenta es Gmail personal). Verificado 2026-12-04 -- causo CALENDAR_UNAVAILABLE
+      // en produccion. La notificacion por correo depende del ajuste de Calendar
+      // "Otras notificaciones > Nuevos eventos" del calendario de la doctora, no del codigo.
     });
   } catch {
     await env.APPTS_DB
@@ -174,6 +181,30 @@ export async function crearReserva(
     .prepare("UPDATE reservas SET estado = 'CONFIRMADA', gcal_event_id = ? WHERE id = ?")
     .bind(event.id, reservaId)
     .run();
+
+  try {
+    // El correo es una notificacion de cortesia, no el registro de la reserva (que ya quedo
+    // CONFIRMADA en D1 y en Calendar): una falla aqui no debe hacer fallar la reserva. Se usa
+    // GOOGLE_CALENDAR_ID como destinatario porque en esta practica unipersonal es el mismo
+    // correo de la doctora, y es ademas el unico destino que el plan gratuito de Resend permite
+    // sin verificar un dominio propio.
+    await email.sendBookingConfirmation(env, {
+      to: env.GOOGLE_CALENDAR_ID,
+      servicioNombre: servicio.nombre,
+      referencia: reservaReferencia,
+      acudienteNombre: input.acudienteNombre,
+      menorNombre: input.menorNombre,
+      inicioISO,
+      finISO,
+      timeZone: TIMEZONE,
+    });
+  } catch (error) {
+    console.error(
+      `No se pudo enviar el correo de confirmacion para la reserva ${reservaReferencia}: ${JSON.stringify(
+        error instanceof Error ? error.message : String(error)
+      )}`
+    );
+  }
 
   const row = await env.APPTS_DB
     .prepare("SELECT * FROM reservas WHERE id = ?")

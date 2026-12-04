@@ -345,6 +345,30 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   .appointment-form__submit { width: 100%; margin-top: 1.5rem !important; }
   .appointment-form__notice, .appointment-form__status { margin-top: 1rem; color: #666656; font-size: 0.68rem; line-height: 1.5; }
   .appointment-form__status { color: var(--color-primary); font-weight: 600; }
+  /* :global() porque este enlace lo crea public/scripts/appointment.mjs en runtime: el scoping
+     de Astro solo etiqueta los elementos presentes en el markup renderizado por el servidor.
+     Estilo autocontenido (pill button--light) en vez de reusar .button para no depender de
+     clases que tampoco llevarian el atributo de scope. */
+  :global(.appointment-form__handoff) {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.9rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.4rem;
+    background: var(--color-lavender);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+  :global(.appointment-form__handoff:hover) { background: var(--color-cream); text-decoration: none; }
 
   @media (max-width: 900px) {
     .hero-band__inner, .profile-band__inner, .integral-band__inner, .faq-band__inner, .office-band__inner { grid-template-columns: 1fr; }
