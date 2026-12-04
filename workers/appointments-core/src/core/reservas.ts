@@ -161,6 +161,12 @@ export async function crearReserva(
       startISO: inicioISO,
       endISO: finISO,
       timeZone: TIMEZONE,
+      // NO agregar attendeeEmail aqui: Google rechaza con 403
+      // "forbiddenForServiceAccounts" cualquier intento de una cuenta de servicio de
+      // invitar asistentes sin Domain-Wide Delegation (requiere Google Workspace; esta
+      // cuenta es Gmail personal). Verificado 2026-12-04 -- causo CALENDAR_UNAVAILABLE
+      // en produccion. La notificacion por correo depende del ajuste de Calendar
+      // "Otras notificaciones > Nuevos eventos" del calendario de la doctora, no del codigo.
     });
   } catch {
     await env.APPTS_DB
