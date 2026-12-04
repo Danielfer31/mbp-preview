@@ -12,7 +12,7 @@ test.describe('Páginas legales y errores públicos', () => {
     await expect(policy).toContainText('nombre de quien agenda');
     await expect(policy).toContainText('nombre del menor');
     await expect(policy).toContainText('servicio');
-    await expect(policy).toContainText('fecha y horario');
+    await expect(policy).toContainText('fecha y el horario');
     await expect(policy).toContainText(/plazo de conservación pendiente/i);
   });
 
