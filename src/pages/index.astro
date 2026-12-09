@@ -26,8 +26,28 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
           <a class="button button--outline" href={data.hero.secondaryCta.href}>{data.hero.secondaryCta.label}</a>
         </div>
       </div>
-      <figure class="hero-band__media">
-        <img src={data.hero.image.src} alt={data.hero.image.alt} width="900" height="1100" fetchpriority="high" />
+      <figure class="hero-band__media hero-carousel" data-hero-carousel role="group" aria-roledescription="carrusel" aria-label="Fotografías de la Dra. María Bernarda Pacheco">
+        <div class="hero-carousel__track" aria-live="off">
+          {data.hero.slides.map((slide, index) => (
+            <img
+              class="hero-carousel__slide"
+              data-slide
+              data-active={index === 0 ? 'true' : 'false'}
+              src={slide.src}
+              alt={slide.alt}
+              width="683"
+              height="1024"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              aria-hidden={index === 0 ? 'false' : 'true'}
+            />
+          ))}
+        </div>
+        <div class="hero-carousel__dots" role="group" aria-label="Elegir fotografía">
+          {data.hero.slides.map((_, index) => (
+            <button type="button" class="hero-carousel__dot" data-dot={index} aria-label={`Ver fotografía ${index + 1} de ${data.hero.slides.length}`} aria-current={index === 0 ? 'true' : 'false'}></button>
+          ))}
+        </div>
       </figure>
     </div>
   </section>
@@ -226,6 +246,7 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   <SplashScreen />
 </BaseLayout>
 
+<script type="module" src="/scripts/hero-carousel.mjs" is:inline></script>
 <script type="module" src="/scripts/appointment.mjs" is:inline></script>
 
 <style>
@@ -254,6 +275,16 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   .hero-band__media { height: 100%; min-height: 670px; margin: 0; overflow: hidden; }
   .hero-band__media img, .office-band__map img, .appointment-panel > img { width: 100%; height: 100%; object-fit: cover; }
   .hero-band__media img { object-position: center; }
+  .hero-carousel { position: relative; background: var(--color-cream); }
+  .hero-carousel__track { position: absolute; inset: 0; }
+  .hero-band__media .hero-carousel__slide { position: absolute; inset: 0; opacity: 0; object-position: center 18%; transition: opacity 600ms ease-out; }
+  .hero-band__media .hero-carousel__slide[data-active='true'] { opacity: 1; }
+  .hero-carousel__dots { position: absolute; left: 50%; bottom: 1.25rem; z-index: 2; display: flex; gap: 0.35rem; padding: 0.15rem 0.5rem; border-radius: 9999px; background: var(--color-cream); transform: translateX(-50%); }
+  .hero-carousel__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .hero-carousel__dot::before { content: ''; position: absolute; inset: 8px; border-radius: 9999px; border: 1px solid var(--color-primary); transition: background-color 200ms ease; }
+  .hero-carousel__dot[aria-current='true']::before { background: var(--color-primary); }
+  .hero-carousel__dot:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; border-radius: 9999px; }
+  @media (prefers-reduced-motion: reduce) { .hero-band__media .hero-carousel__slide { transition: none; } }
   .pillars-band { background: var(--color-white); padding-block: 7rem 8rem; }
   .pillars-band__inner { display: flex; flex-direction: column; align-items: center; }
   .pillars-band h2, .pillars-band__subtitle { text-align: center; }

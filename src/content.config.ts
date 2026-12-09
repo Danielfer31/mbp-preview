@@ -37,6 +37,7 @@ const landingSchema = z.object({
     body: z.string().min(1),
     paragraphs: z.array(z.string().min(1)).min(1),
     image: imageSchema,
+    slides: z.array(imageSchema).min(1),
     primaryCta: linkSchema,
     secondaryCta: linkSchema,
   }),
