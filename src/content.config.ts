@@ -58,6 +58,7 @@ const landingSchema = z.object({
   }),
   profile: z.object({
     eyebrow: z.string(),
+    image: imageSchema,
     name: z.string().min(1),
     lead: z.string().min(1),
     paragraphs: z.array(z.string().min(1)).min(1),

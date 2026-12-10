@@ -121,6 +121,10 @@
   },
   "profile": {
     "eyebrow": "",
+    "image": {
+      "src": "/assets/doctora/doctora-09.webp",
+      "alt": "Retrato de la Dra. María Bernarda Pacheco de pie con los brazos cruzados"
+    },
     "name": "Soy la Dra. María Bernarda Pacheco.",
     "lead": "Más de 30 años acompañando a niños y familias.",
     "paragraphs": [
