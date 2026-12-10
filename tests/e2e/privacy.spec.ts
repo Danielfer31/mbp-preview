@@ -16,8 +16,8 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Privacy & No-Tracking Contract', () => {
-  test('la página de inicio solo ofrece un formulario administrativo', async ({ page }) => {
-    await page.goto('/');
+  test('la página de consultorio solo ofrece un formulario administrativo', async ({ page }) => {
+    await page.goto('/consultorio');
     await expect(page.locator('#appointment-form')).toHaveCount(1);
     await expect(page.locator('#appointment-form textarea, #appointment-form input[name="motivo"]')).toHaveCount(0);
   });

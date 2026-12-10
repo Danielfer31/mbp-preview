@@ -109,8 +109,8 @@ test.describe('Empty states y placeholders', () => {
 
 test.describe('CTAs bloqueados — sin href real (T-01-11)', () => {
 
-  test('/ — CTA "AGENDAR CITA" usa el canal vigente de WhatsApp', async ({ page }) => {
-    await page.goto('/');
+  test('/consultorio — CTA \"AGENDAR CITA\" usa el canal vigente de WhatsApp', async ({ page }) => {
+    await page.goto('/consultorio');
     const appointmentCta = page.locator('#agendar a[href*="wa.me"]').first();
     await expect(appointmentCta).toBeVisible();
     await expect(appointmentCta).toHaveAttribute('href', /wa\.me\/573243363349/);
@@ -186,7 +186,7 @@ test.describe('Navegacion y canales canonicos', () => {
   });
 
   test('header conserva rutas y footer muestra la direccion del consultorio', async ({ page }) => {
-    await page.goto('/contacto');
+    await page.goto('/preguntas');
 
     const headerNav = page.locator('header nav');
     const navToggle = page.locator('#nav-toggle');
@@ -194,16 +194,16 @@ test.describe('Navegacion y canales canonicos', () => {
       await navToggle.click();
     }
 
-    await expect(headerNav.locator('a[href="/servicios"]')).toBeVisible();
-    await expect(headerNav.locator('a[href="/perfil"]')).toBeVisible();
-    await expect(headerNav.locator('a[href="/contacto"]')).toBeVisible();
-    await expect(headerNav.locator('a[href="/#servicios"], a[href="/#perfil"], a[href="/#contacto"]')).toHaveCount(0);
+    for (const href of ['/', '/la-doctora', '/acompanamiento', '/preguntas', '/consultorio']) {
+      await expect(headerNav.locator(`a.nav-link[href="${href}"]`)).toBeVisible();
+    }
+    await expect(headerNav.locator('a[href^="/#"]')).toHaveCount(0);
 
     const footer = page.locator('footer');
     await expect(footer).toContainText('Calle 77B #57-141');
     await expect(footer).toContainText('6.º piso · Oficina 619');
-    await expect(footer.locator('nav')).toHaveCount(0);
-    await expect(footer.locator('a[href="/servicios"], a[href="/perfil"], a[href="/contacto"], a[href="/#servicios"], a[href="/#dra"], a[href="/#consultorio"]')).toHaveCount(0);
+    await expect(footer.locator('nav')).toHaveCount(1);
+    await expect(footer.locator('nav a')).toHaveCount(2);
   });
 
 });
@@ -285,8 +285,8 @@ test.describe('Página 404 personalizada', () => {
 
 test.describe('Disclaimer clínico (WEB-07)', () => {
 
-  test('/ — disclaimer "No envíe información clínica" está visible junto al CTA', async ({ page }) => {
-    await page.goto('/');
+  test('/consultorio — disclaimer \"No envíe información clínica\" está visible junto al CTA', async ({ page }) => {
+    await page.goto('/consultorio');
     const body = await page.textContent('body');
     const hasDisclaimer =
       body?.includes('No envíe información clínica') ||

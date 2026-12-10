@@ -45,7 +45,7 @@ describe('contrato de hardening de seguridad', () => {
   });
 
   it('mantiene la serialización del formulario fuera del HTML inline de Astro', () => {
-    const page = readProjectFile('src/pages/index.astro');
+    const page = readProjectFile('src/pages/consultorio.astro');
 
     expect(page).not.toContain('searchParams.set(');
     expect(page).not.toContain("formData.get('name')");

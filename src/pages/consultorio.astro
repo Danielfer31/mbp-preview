@@ -1,0 +1,113 @@
+---
+import data from '../content/landing/home.json';
+import searchIdentity from '../content/search-identity.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublicSiteBuild } from '../lib/site-indexing';
+import '../styles/landing.css';
+---
+
+<BaseLayout
+  title={searchIdentity.pageTitles.consultorio}
+  description={data.office.intro}
+  robots={isPublicSiteBuild ? 'index, follow' : 'noindex, nofollow'}
+  currentPath="/consultorio"
+>
+  <div class="landing">
+  <section id="consultorio" class="landing-band office-band" data-band aria-labelledby="office-heading">
+    <div class="page-shell office-band__inner">
+      <div class="office-band__map">
+        <img src={data.office.map.src} alt={data.office.map.alt} width="900" height="650" loading="lazy" />
+        <a href={data.office.mapLink.href} target="_blank" rel="noreferrer">{data.office.mapLink.label}</a>
+      </div>
+      <div class="office-band__copy">
+        <p class="eyebrow">{data.office.eyebrow}</p>
+        <h1 id="office-heading" class="page-title">{data.office.title}</h1>
+        <div class="office-band__details">
+          <div>
+            {data.office.address.map((line) => <span>{line}</span>)}
+          </div>
+          <div>
+            <span class="detail-label">{data.office.facilities}</span>
+          </div>
+          <div>
+            <h3>{data.office.introTitle}</h3>
+            <p>{data.office.intro}</p>
+          </div>
+        </div>
+        <a class="text-link" href={data.office.whatsapp.href} target="_blank" rel="noreferrer">{data.office.whatsapp.label}</a>
+      </div>
+    </div>
+
+    <div id="agendar" class="appointment-panel" aria-labelledby="appointment-heading">
+      <figure class="appointment-panel__image">
+        <img
+          src={data.appointment.image.src}
+          alt={data.appointment.image.alt}
+          width="1400"
+          height="1400"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="appointment-panel__form-shell">
+        <form id="appointment-form" class="appointment-form" data-api-url={import.meta.env.PUBLIC_APPOINTMENTS_API_URL ?? '/api'}>
+          <div class="appointment-form__heading">
+            <p class="eyebrow">{data.appointment.form.title}</p>
+            <p>{data.appointment.form.intro}</p>
+          </div>
+
+          <div class="appointment-form__fields">
+            <label>
+              <span>{data.appointment.form.nameLabel}</span>
+              <input name="name" type="text" autocomplete="off" inputmode="text" minlength="2" maxlength="80" pattern="[A-Za-zÀ-ÿ .'-]{2,80}" placeholder={data.appointment.form.namePlaceholder} required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.childNameLabel}</span>
+              <input name="childName" type="text" autocomplete="off" inputmode="text" minlength="2" maxlength="80" pattern="[A-Za-zÀ-ÿ .'-]{2,80}" placeholder={data.appointment.form.childNamePlaceholder} required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.serviceLabel}</span>
+              <select name="serviceId" required disabled>
+                <option value="" disabled selected>Cargando servicios</option>
+              </select>
+            </label>
+
+            <label>
+              <span>{data.appointment.form.dateLabel}</span>
+              <input name="date" type="date" autocomplete="off" required />
+            </label>
+
+            <label>
+              <span>{data.appointment.form.startLabel}</span>
+              <select name="start" required disabled>
+                <option value="" disabled selected>Selecciona una fecha y un servicio</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="appointment-form__consent">
+            <input name="consent" type="checkbox" value="yes" required />
+            <span>He leído y acepto la <a href="/privacidad">política de privacidad</a>. Solo enviaré datos administrativos.</span>
+          </label>
+
+          <button class="button button--primary appointment-form__submit" type="submit">{data.appointment.form.submitLabel}</button>
+          <p class="appointment-form__notice">{data.appointment.form.notice}</p>
+          <p id="appointment-form-status" class="appointment-form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+      <div class="appointment-panel__copy">
+        <p class="eyebrow">{data.appointment.eyebrow}</p>
+        <h2 id="appointment-heading">{data.appointment.title}</h2>
+        <p>{data.appointment.body}</p>
+        <a class="button button--light" href={data.appointment.cta.href} target="_blank" rel="noreferrer">{data.appointment.cta.label}</a>
+        <p class="appointment-panel__notice">{data.appointment.notice}</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</BaseLayout>
+
+<script type="module" src="/scripts/appointment.mjs" is:inline></script>

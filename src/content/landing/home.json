@@ -9,25 +9,27 @@
       "Cada etapa trae nuevas preguntas: la alimentación, el sueño, el desarrollo, el comportamiento, las emociones… y muchas veces, simplemente, la tranquilidad de saber que todo está bien.",
       "Mi consulta es un espacio para escucharte con calma, conocer a tu hijo y ayudarte a entender qué necesita en cada momento."
     ],
-    "image": {
-      "src": "/assets/growth-02-exploring.webp",
-      "alt": "Bebé sentado jugando con juguetes de madera"
+    "photo": {
+      "src": "/assets/doctora/doctora-07.webp",
+      "alt": "La Dra. María Bernarda Pacheco con bata blanca, sosteniendo un osito de peluche"
     },
-    "slides": [
-      { "src": "/assets/doctora/doctora-07.webp", "alt": "La Dra. María Bernarda Pacheco con bata blanca, sosteniendo un osito de peluche" },
-      { "src": "/assets/doctora/doctora-01.webp", "alt": "La Dra. María Bernarda Pacheco sonriendo, sentada en el suelo con un osito de peluche" },
-      { "src": "/assets/doctora/doctora-02.webp", "alt": "La Dra. María Bernarda Pacheco sentada en una silla blanca, mirando hacia un lado con una sonrisa" },
-      { "src": "/assets/doctora/doctora-05.webp", "alt": "La Dra. María Bernarda Pacheco sentada en el suelo con un osito en el regazo" },
-      { "src": "/assets/doctora/doctora-04.webp", "alt": "La Dra. María Bernarda Pacheco recostada en el suelo junto a un osito de peluche" }
-    ],
     "primaryCta": {
       "label": "Agendar cita",
-      "href": "#agendar"
+      "href": "/consultorio#agendar"
     },
     "secondaryCta": {
       "label": "Conocé a la Dra. Maria B.",
-      "href": "#dra"
+      "href": "/la-doctora"
     }
+  },
+  "explore": {
+    "title": "Encuentra lo que buscas",
+    "items": [
+      { "title": "La Doctora", "description": "Más de 30 años acompañando a niños y familias.", "href": "/la-doctora" },
+      { "title": "Cómo acompañamos", "description": "Cada niño tiene su propio ritmo. Conoce las etapas y los servicios.", "href": "/acompanamiento" },
+      { "title": "Preguntas frecuentes", "description": "Respuestas sobre consultas, coberturas y cómo agendar.", "href": "/preguntas" },
+      { "title": "Consultorio y cita", "description": "Dirección, horarios y agenda tu cita.", "href": "/consultorio" }
+    ]
   },
   "accompaniment": {
     "title": "Cada niño tiene su propio ritmo.",
@@ -139,7 +141,7 @@
     "ctaText": "¿Tienes una pregunta sobre tu hijo? Si algo te preocupa, quieres entender mejor una etapa de su crecimiento o simplemente necesitas orientación, puedes solicitar una consulta.",
     "cta": {
       "label": "Agendar cita",
-      "href": "#agendar"
+      "href": "/consultorio#agendar"
     }
   },
   "testimonials": {

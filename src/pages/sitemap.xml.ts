@@ -18,6 +18,10 @@ import type { APIRoute } from 'astro';
 /** Rutas públicas del sitio (se expande en planes futuros) */
 const PUBLIC_ROUTES = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
+  { path: '/la-doctora', changefreq: 'monthly', priority: '0.8' },
+  { path: '/acompanamiento', changefreq: 'monthly', priority: '0.8' },
+  { path: '/preguntas', changefreq: 'monthly', priority: '0.7' },
+  { path: '/consultorio', changefreq: 'monthly', priority: '0.8' },
 ];
 
 export const GET: APIRoute = ({ site, url }) => {

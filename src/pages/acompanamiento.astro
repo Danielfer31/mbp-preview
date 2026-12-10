@@ -1,0 +1,50 @@
+---
+import data from '../content/landing/home.json';
+import searchIdentity from '../content/search-identity.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublicSiteBuild } from '../lib/site-indexing';
+import '../styles/landing.css';
+---
+
+<BaseLayout
+  title={searchIdentity.pageTitles.acompanamiento}
+  description={data.accompaniment.paragraphs[0]}
+  robots={isPublicSiteBuild ? 'index, follow' : 'noindex, nofollow'}
+  currentPath="/acompanamiento"
+>
+  <div class="landing">
+  <section id="enfoque" class="landing-band pillars-band" data-band aria-labelledby="pillars-heading">
+    <div class="page-shell pillars-band__inner">
+      <h1 id="pillars-heading" class="page-title">{data.accompaniment.title}</h1>
+      <h3 class="pillars-band__subtitle">{data.accompaniment.subtitle}</h3>
+      <div class="section-intro">
+        {data.accompaniment.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <ol class="stage-list">
+        {data.accompaniment.items.map((item) => (
+          <li class="stage-list__item">
+            <p><strong>{item.number} {item.title}</strong> {item.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="servicios" class="landing-band services-band" data-band aria-labelledby="services-heading">
+    <div class="page-shell">
+      <p class="eyebrow">{data.services.eyebrow}</p>
+      <h2 id="services-heading">{data.services.title}</h2>
+      <ul class="services-grid" role="list">
+        {data.services.items.map((service) => (
+          <li class="service-card">
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <span>{service.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  </div>
+</BaseLayout>

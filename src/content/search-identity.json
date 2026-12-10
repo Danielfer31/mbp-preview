@@ -1,5 +1,11 @@
 {
   "name": "Dra. María Bernarda Pacheco",
   "alternateName": "María Bernarda Pacheco",
-  "homeTitle": "Dra. María Bernarda Pacheco | Pediatra en Barranquilla"
+  "homeTitle": "Dra. María Bernarda Pacheco | Pediatra en Barranquilla",
+  "pageTitles": {
+    "doctora": "La Doctora | Dra. María Bernarda Pacheco",
+    "acompanamiento": "Cómo acompañamos | Dra. María Bernarda Pacheco",
+    "preguntas": "Preguntas frecuentes | Dra. María Bernarda Pacheco",
+    "consultorio": "Consultorio y cita | Dra. María Bernarda Pacheco"
+  }
 }
