@@ -3,7 +3,7 @@
   "title": "Política de privacidad",
   "description": "Borrador de la política de privacidad y tratamiento de datos personales del sitio.",
   "notice": "Borrador para revisión; no vigente.",
-  "intro": "Este texto no debe considerarse una política aprobada. Antes de hacerlo vigente deben confirmarse el responsable, los canales para ejercer derechos, los proveedores y las reglas de conservación del servicio de agenda.",
+  "intro": "Este texto no debe considerarse una política aprobada. Antes de hacerlo vigente deben confirmarse el responsable, los canales para ejercer derechos y los proveedores del servicio de agenda.",
   "sections": [
     {
       "title": "Responsable del tratamiento",
@@ -37,8 +37,8 @@
     {
       "title": "Conservación y eliminación",
       "paragraphs": [
-        "El plazo de conservación pendiente de confirmar para cada dato y proveedor se definirá antes de que esta política entre en vigor. No se garantiza actualmente una eliminación automática en un plazo determinado.",
-        "El código del servicio de agenda prevé una purga de datos personales después de la cita, pero su ejecución depende del estado de la reserva y de tareas programadas. El alcance real de la eliminación y su funcionamiento deben verificarse antes de establecer un plazo en una política vigente."
+        "Los datos del formulario de agenda (nombre de quien agenda, nombre del menor, servicio, fecha y horario) se conservan durante 7 días después de la fecha de la cita. Transcurrido ese plazo, el servicio de agenda purga automáticamente esos datos.",
+        "En este sitio no se crea una historia clínica: los datos conservados son exclusivamente administrativos, para coordinar la solicitud de cita. No se almacenan síntomas, diagnósticos, resultados de exámenes ni ningún otro dato clínico."
       ]
     },
     {

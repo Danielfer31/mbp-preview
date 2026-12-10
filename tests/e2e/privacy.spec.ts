@@ -22,7 +22,9 @@ test.describe('Privacy & No-Tracking Contract', () => {
     await expect(page.locator('#appointment-form textarea, #appointment-form input[name="motivo"]')).toHaveCount(0);
   });
 
-  test('la política explica la retención temporal y no promete una historia clínica', async ({ page }) => {
+  test('la política explica la retención temporal y no promete una historia clínica', async ({
+    page,
+  }) => {
     await page.goto('/privacidad');
 
     await expect(page.locator('body')).toContainText('7 días');
