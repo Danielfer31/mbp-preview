@@ -16,24 +16,15 @@ export interface Props {
 
 const { currentPath = '/' } = Astro.props;
 
-const navLinks = currentPath === '/'
-  ? [
-      { href: '#enfoque', label: 'Cómo acompañamos' },
-      { href: '#faq', label: 'Preguntas' },
-      { href: '#consultorio', label: 'Consultorio' },
-    ]
-  : [
-      { href: '/', label: 'Inicio' },
-      { href: '/servicios', label: 'Servicios' },
-      { href: '/perfil', label: 'Perfil' },
-      { href: '/contacto', label: 'Contacto' },
-    ];
+const navLinks = [
+  { href: '/', label: 'Inicio' },
+  { href: '/la-doctora', label: 'La Doctora' },
+  { href: '/acompanamiento', label: 'Acompañamiento' },
+  { href: '/preguntas', label: 'Preguntas' },
+  { href: '/consultorio', label: 'Consultorio' },
+];
 
-const ctaHref = currentPath === '/'
-  ? '#agendar'
-  : currentPath === '/contacto'
-    ? '#canales'
-    : '/contacto';
+const ctaHref = currentPath === '/consultorio' ? '#agendar' : '/consultorio#agendar';
 ---
 
 <header class="site-header" role="banner">

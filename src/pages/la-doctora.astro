@@ -1,0 +1,64 @@
+---
+import data from '../content/landing/home.json';
+import searchIdentity from '../content/search-identity.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublicSiteBuild } from '../lib/site-indexing';
+import '../styles/landing.css';
+---
+
+<BaseLayout
+  title={searchIdentity.pageTitles.doctora}
+  description={data.profile.lead}
+  robots={isPublicSiteBuild ? 'index, follow' : 'noindex, nofollow'}
+  currentPath="/la-doctora"
+>
+  <div class="landing">
+  <section id="dra" class="landing-band profile-band" data-band aria-labelledby="profile-heading">
+    <div class="page-shell profile-band__inner">
+      <figure class="profile-band__visual">
+        <img src={data.profile.image.src} alt={data.profile.image.alt} width="683" height="1024" loading="lazy" />
+      </figure>
+      <div class="profile-band__copy">
+        <h1 id="profile-heading" class="page-title">{data.profile.name}</h1>
+        <p class="profile-band__lead">{data.profile.lead}</p>
+        {data.profile.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="profile-band__cta-text">{data.profile.ctaText}</p>
+        <a class="text-link" href={data.profile.cta.href}>{data.profile.cta.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="integral" class="landing-band integral-band" data-band aria-labelledby="integral-heading">
+    <div class="page-shell integral-band__inner">
+      <div class="integral-band__aside">
+        <h2 id="integral-heading">{data.integral.title}</h2>
+        <figure class="integral-band__visual">
+          <img src={data.integral.image.src} alt={data.integral.image.alt} width="683" height="1024" loading="lazy" />
+        </figure>
+      </div>
+      <div class="integral-band__copy">
+        {data.integral.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="integral-band__emphasis">{data.integral.emphasis}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="familias" class="landing-band testimonials-band" data-band aria-labelledby="testimonials-heading">
+    <div class="page-shell">
+      <p class="eyebrow">{data.testimonials.eyebrow}</p>
+      <div class="testimonials-band__heading-row">
+        <h2 id="testimonials-heading">{data.testimonials.title}</h2>
+        <span class="testimonials-band__mark" aria-hidden="true">← →</span>
+      </div>
+      <ul class="testimonials-grid" role="list">
+        {data.testimonials.items.map((testimonial) => (
+          <li class="testimonial-card">
+            <p>«{testimonial.quote}»</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  </div>
+</BaseLayout>

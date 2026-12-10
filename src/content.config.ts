@@ -36,10 +36,18 @@ const landingSchema = z.object({
     title: z.string().min(1),
     body: z.string().min(1),
     paragraphs: z.array(z.string().min(1)).min(1),
-    image: imageSchema,
-    slides: z.array(imageSchema).min(1),
+    photo: imageSchema,
     primaryCta: linkSchema,
     secondaryCta: linkSchema,
+  }),
+  explore: z.object({
+    title: z.string().min(1),
+    items: z.array(z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      href: z.string().min(1),
+      image: z.string().min(1),
+    })).length(4),
   }),
   accompaniment: z.object({
     title: z.string().min(1),

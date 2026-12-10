@@ -1,0 +1,39 @@
+---
+import data from '../content/landing/home.json';
+import searchIdentity from '../content/search-identity.json';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { isPublicSiteBuild } from '../lib/site-indexing';
+import '../styles/landing.css';
+---
+
+<BaseLayout
+  title={searchIdentity.pageTitles.preguntas}
+  description={data.faq.intro}
+  robots={isPublicSiteBuild ? 'index, follow' : 'noindex, nofollow'}
+  currentPath="/preguntas"
+>
+  <div class="landing">
+  <section id="faq" class="landing-band faq-band" data-band aria-labelledby="faq-heading">
+    <div class="page-shell faq-band__inner">
+      <div class="faq-band__heading">
+        <p class="eyebrow">{data.faq.eyebrow}</p>
+        <h1 id="faq-heading" class="page-title">{data.faq.title}</h1>
+        <p>{data.faq.intro}</p>
+      </div>
+      <div class="faq-list">
+        {data.faq.items.map((item) => (
+          <details>
+            <summary>{item.question}<span aria-hidden="true">+</span></summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+      <div class="faq-band__outro">
+        {data.faq.outro.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="text-link" href={data.profile.cta.href}>{data.profile.cta.label}</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</BaseLayout>

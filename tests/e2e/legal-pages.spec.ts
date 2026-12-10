@@ -36,7 +36,7 @@ test.describe('Páginas legales y errores públicos', () => {
   });
 
   test('el formulario de agenda conserva los campos administrativos y el consentimiento', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/consultorio');
 
     const form = page.locator('#appointment-form');
     await expect(form).toBeVisible();
