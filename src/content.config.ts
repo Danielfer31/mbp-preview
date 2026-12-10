@@ -53,6 +53,7 @@ const landingSchema = z.object({
   }),
   integral: z.object({
     title: z.string().min(1),
+    image: imageSchema,
     paragraphs: z.array(z.string().min(1)).min(1),
     emphasis: z.string().min(1),
   }),

@@ -87,7 +87,12 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
 
   <section id="integral" class="landing-band integral-band" data-band aria-labelledby="integral-heading">
     <div class="page-shell integral-band__inner">
-      <h2 id="integral-heading">{data.integral.title}</h2>
+      <div class="integral-band__aside">
+        <h2 id="integral-heading">{data.integral.title}</h2>
+        <figure class="integral-band__visual">
+          <img src={data.integral.image.src} alt={data.integral.image.alt} width="683" height="1024" loading="lazy" />
+        </figure>
+      </div>
       <div class="integral-band__copy">
         {data.integral.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <p class="integral-band__emphasis">{data.integral.emphasis}</p>
@@ -176,10 +181,10 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
     <div id="agendar" class="appointment-panel" aria-labelledby="appointment-heading">
       <figure class="appointment-panel__image">
         <img
-          src="/assets/contact-us.webp"
-          alt="Mano de un bebé con manga lila sobre una manta tejida."
-          width="1400"
-          height="1400"
+          src={data.appointment.image.src}
+          alt={data.appointment.image.alt}
+          width="683"
+          height="1024"
           loading="lazy"
           decoding="async"
         />
@@ -295,6 +300,8 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   .stage-list__item strong { color: var(--color-primary); }
   .integral-band { background: var(--color-cream); padding-block: 6rem; }
   .integral-band__inner { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); gap: clamp(3rem, 9vw, 9rem); }
+  .integral-band__visual { width: min(100%, 340px); aspect-ratio: 4 / 5; margin: 2.5rem 0 0; overflow: hidden; background: var(--color-cream); }
+  .integral-band__visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .integral-band__copy { color: #555643; font-size: 0.95rem; line-height: 1.7; }
   .integral-band__copy p + p { margin-top: 1.15rem; }
   .integral-band__emphasis { color: var(--color-primary); font-weight: 600; }
@@ -355,7 +362,7 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   .appointment-panel .button { grid-area: cta; margin-top: 0; }
   .appointment-panel__notice { grid-area: notice; max-width: 520px; margin-top: 0.8rem; color: rgb(240 240 230 / 0.62); font-size: 0.68rem; line-height: 1.5; }
   .appointment-panel__image { grid-column: 1; grid-row: 1; min-height: 520px; height: 100%; margin: 0; overflow: hidden; }
-  .appointment-panel__image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .appointment-panel__image img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .appointment-panel__form-shell { grid-column: 2; grid-row: 1; display: flex; min-height: 520px; align-items: center; justify-content: center; padding: 4rem clamp(2rem, 5vw, 5rem); background: var(--color-cream); }
   .appointment-panel__copy, .appointment-panel__image, .appointment-panel__form-shell { min-width: 0; }
   .appointment-form { width: min(100%, 680px); padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-white); color: var(--color-primary); }
