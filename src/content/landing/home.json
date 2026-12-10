@@ -25,10 +25,10 @@
   "explore": {
     "title": "Encuentra lo que buscas",
     "items": [
-      { "title": "La Doctora", "description": "Más de 30 años acompañando a niños y familias.", "href": "/la-doctora" },
-      { "title": "Cómo acompañamos", "description": "Cada niño tiene su propio ritmo. Conoce las etapas y los servicios.", "href": "/acompanamiento" },
-      { "title": "Preguntas frecuentes", "description": "Respuestas sobre consultas, coberturas y cómo agendar.", "href": "/preguntas" },
-      { "title": "Consultorio y cita", "description": "Dirección, horarios y agenda tu cita.", "href": "/consultorio" }
+      { "title": "La Doctora", "description": "Más de 30 años acompañando a niños y familias.", "href": "/la-doctora", "image": "/assets/doctora/doctora-06.webp" },
+      { "title": "Cómo acompañamos", "description": "Cada niño tiene su propio ritmo. Conoce las etapas y los servicios.", "href": "/acompanamiento", "image": "/assets/doctora/doctora-05.webp" },
+      { "title": "Preguntas frecuentes", "description": "Respuestas sobre consultas, coberturas y cómo agendar.", "href": "/preguntas", "image": "/assets/contact-us.webp" },
+      { "title": "Consultorio y cita", "description": "Dirección, horarios y agenda tu cita.", "href": "/consultorio", "image": "/assets/consultorio-map.webp" }
     ]
   },
   "accompaniment": {

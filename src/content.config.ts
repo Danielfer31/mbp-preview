@@ -46,6 +46,7 @@ const landingSchema = z.object({
       title: z.string().min(1),
       description: z.string().min(1),
       href: z.string().min(1),
+      image: z.string().min(1),
     })).length(4),
   }),
   accompaniment: z.object({
