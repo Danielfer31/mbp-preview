@@ -26,8 +26,28 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
           <a class="button button--outline" href={data.hero.secondaryCta.href}>{data.hero.secondaryCta.label}</a>
         </div>
       </div>
-      <figure class="hero-band__media">
-        <img src={data.hero.image.src} alt={data.hero.image.alt} width="900" height="1100" fetchpriority="high" />
+      <figure class="hero-band__media hero-carousel" data-hero-carousel role="group" aria-roledescription="carrusel" aria-label="Fotografías de la Dra. María Bernarda Pacheco">
+        <div class="hero-carousel__track" aria-live="off">
+          {data.hero.slides.map((slide, index) => (
+            <img
+              class="hero-carousel__slide"
+              data-slide
+              data-active={index === 0 ? 'true' : 'false'}
+              src={slide.src}
+              alt={slide.alt}
+              width="683"
+              height="1024"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+              aria-hidden={index === 0 ? 'false' : 'true'}
+            />
+          ))}
+        </div>
+        <div class="hero-carousel__dots" role="group" aria-label="Elegir fotografía">
+          {data.hero.slides.map((_, index) => (
+            <button type="button" class="hero-carousel__dot" data-dot={index} aria-label={`Ver fotografía ${index + 1} de ${data.hero.slides.length}`} aria-current={index === 0 ? 'true' : 'false'}></button>
+          ))}
+        </div>
       </figure>
     </div>
   </section>
@@ -67,7 +87,12 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
 
   <section id="integral" class="landing-band integral-band" data-band aria-labelledby="integral-heading">
     <div class="page-shell integral-band__inner">
-      <h2 id="integral-heading">{data.integral.title}</h2>
+      <div class="integral-band__aside">
+        <h2 id="integral-heading">{data.integral.title}</h2>
+        <figure class="integral-band__visual">
+          <img src={data.integral.image.src} alt={data.integral.image.alt} width="683" height="1024" loading="lazy" />
+        </figure>
+      </div>
       <div class="integral-band__copy">
         {data.integral.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <p class="integral-band__emphasis">{data.integral.emphasis}</p>
@@ -77,10 +102,9 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
 
   <section id="dra" class="landing-band profile-band" data-band aria-labelledby="profile-heading">
     <div class="page-shell profile-band__inner">
-      <div class="profile-band__visual" aria-label="Identidad de la pediatra">
-        <span class="profile-band__visual-mark" aria-hidden="true">MBP</span>
-        <span class="profile-band__visual-caption">{data.hero.eyebrow}</span>
-      </div>
+      <figure class="profile-band__visual">
+        <img src={data.profile.image.src} alt={data.profile.image.alt} width="683" height="1024" loading="lazy" />
+      </figure>
       <div class="profile-band__copy">
         <h2 id="profile-heading">{data.profile.name}</h2>
         <p class="profile-band__lead">{data.profile.lead}</p>
@@ -157,8 +181,8 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
     <div id="agendar" class="appointment-panel" aria-labelledby="appointment-heading">
       <figure class="appointment-panel__image">
         <img
-          src="/assets/contact-us.webp"
-          alt="Mano de un bebé con manga lila sobre una manta tejida."
+          src={data.appointment.image.src}
+          alt={data.appointment.image.alt}
           width="1400"
           height="1400"
           loading="lazy"
@@ -226,6 +250,7 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   <SplashScreen />
 </BaseLayout>
 
+<script type="module" src="/scripts/hero-carousel.mjs" is:inline></script>
 <script type="module" src="/scripts/appointment.mjs" is:inline></script>
 
 <style>
@@ -254,6 +279,16 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   .hero-band__media { height: 100%; min-height: 670px; margin: 0; overflow: hidden; }
   .hero-band__media img, .office-band__map img, .appointment-panel > img { width: 100%; height: 100%; object-fit: cover; }
   .hero-band__media img { object-position: center; }
+  .hero-carousel { position: relative; background: var(--color-cream); }
+  .hero-carousel__track { position: absolute; inset: 0; }
+  .hero-band__media .hero-carousel__slide { position: absolute; inset: 0; opacity: 0; object-position: center 18%; transition: opacity 600ms ease-out; }
+  .hero-band__media .hero-carousel__slide[data-active='true'] { opacity: 1; }
+  .hero-carousel__dots { position: absolute; left: 50%; bottom: 1.25rem; z-index: 2; display: flex; gap: 0.35rem; padding: 0.15rem 0.5rem; border-radius: 9999px; background: var(--color-cream); transform: translateX(-50%); }
+  .hero-carousel__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .hero-carousel__dot::before { content: ''; position: absolute; inset: 8px; border-radius: 9999px; border: 1px solid var(--color-primary); transition: background-color 200ms ease; }
+  .hero-carousel__dot[aria-current='true']::before { background: var(--color-primary); }
+  .hero-carousel__dot:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; border-radius: 9999px; }
+  @media (prefers-reduced-motion: reduce) { .hero-band__media .hero-carousel__slide { transition: none; } }
   .pillars-band { background: var(--color-white); padding-block: 7rem 8rem; }
   .pillars-band__inner { display: flex; flex-direction: column; align-items: center; }
   .pillars-band h2, .pillars-band__subtitle { text-align: center; }
@@ -265,14 +300,15 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
   .stage-list__item strong { color: var(--color-primary); }
   .integral-band { background: var(--color-cream); padding-block: 6rem; }
   .integral-band__inner { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr); gap: clamp(3rem, 9vw, 9rem); }
+  .integral-band__visual { width: min(100%, 340px); aspect-ratio: 4 / 5; margin: 2.5rem 0 0; overflow: hidden; background: var(--color-cream); }
+  .integral-band__visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .integral-band__copy { color: #555643; font-size: 0.95rem; line-height: 1.7; }
   .integral-band__copy p + p { margin-top: 1.15rem; }
   .integral-band__emphasis { color: var(--color-primary); font-weight: 600; }
   .profile-band { background: #dfe9e9; padding-block: 5.5rem; }
   .profile-band__inner { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(3rem, 9vw, 8rem); }
-  .profile-band__visual { display: flex; min-height: 360px; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #d5d9da, #c5ccce); color: var(--color-primary); }
-  .profile-band__visual-mark { font-family: var(--font-display); font-size: clamp(4rem, 9vw, 8rem); line-height: 0.8; }
-  .profile-band__visual-caption { margin-top: 2.2rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+  .profile-band__visual { width: 100%; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-cream); }
+  .profile-band__visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .profile-band__copy { max-width: 540px; }
   .profile-band__copy h2 { max-width: 450px; margin-bottom: 1.5rem; }
   .profile-band__copy > p { margin-top: 0.9rem; color: #41483f; font-size: 0.91rem; line-height: 1.65; }
@@ -350,7 +386,7 @@ import { isPublicSiteBuild } from '../lib/site-indexing';
     .hero-band__inner, .profile-band__inner, .integral-band__inner, .faq-band__inner, .office-band__inner { grid-template-columns: 1fr; }
     .hero-band__copy { padding: 5rem 0 3rem; }
     .hero-band__media { min-height: 480px; }
-    .profile-band__visual { min-height: 300px; }
+    .profile-band__visual { max-width: 520px; margin-inline: auto; }
     .pillar-grid, .services-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
     .faq-band__inner { gap: 3rem; }
     .office-band__map img { height: 300px; }

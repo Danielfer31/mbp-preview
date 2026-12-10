@@ -37,6 +37,7 @@ const landingSchema = z.object({
     body: z.string().min(1),
     paragraphs: z.array(z.string().min(1)).min(1),
     image: imageSchema,
+    slides: z.array(imageSchema).min(1),
     primaryCta: linkSchema,
     secondaryCta: linkSchema,
   }),
@@ -52,11 +53,13 @@ const landingSchema = z.object({
   }),
   integral: z.object({
     title: z.string().min(1),
+    image: imageSchema,
     paragraphs: z.array(z.string().min(1)).min(1),
     emphasis: z.string().min(1),
   }),
   profile: z.object({
     eyebrow: z.string(),
+    image: imageSchema,
     name: z.string().min(1),
     lead: z.string().min(1),
     paragraphs: z.array(z.string().min(1)).min(1),
