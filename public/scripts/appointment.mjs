@@ -120,7 +120,7 @@ function renderStatus(status, message, handoffUrl = null) {
     link.href = handoffUrl.href;
     link.target = '_blank';
     link.rel = 'noreferrer';
-    link.textContent = ' Vincular en WhatsApp';
+    link.textContent = 'Confirmar por WhatsApp';
     status.append(link);
   }
   status.hidden = false;

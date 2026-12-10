@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as calendar from "../src/calendar/client";
+import * as email from "../src/email/client";
 import { crearReserva } from "../src/core/reservas";
 import type { CrearReservaInput } from "../src/types";
 import { testEnv } from "./test-env";
@@ -20,6 +21,7 @@ function input(overrides: Partial<CrearReservaInput> = {}): CrearReservaInput {
 beforeEach(() => {
   vi.restoreAllMocks();
   vi.spyOn(calendar, "freebusy").mockResolvedValue([]);
+  vi.spyOn(email, "sendBookingConfirmation").mockResolvedValue(undefined);
 });
 
 describe("crearReserva", () => {
@@ -73,5 +75,48 @@ describe("crearReserva", () => {
       .bind(inicio)
       .first<{ id: string }>();
     expect(row).toBeNull();
+  });
+
+  it("sends a confirmation email to the doctor's calendar address once confirmed", async () => {
+    vi.spyOn(calendar, "createEvent").mockResolvedValue({ id: "gcal-reserva-email" });
+    const emailSpy = vi.spyOn(email, "sendBookingConfirmation").mockResolvedValue(undefined);
+
+    const reserva = await crearReserva(
+      testEnv,
+      input({
+        inicio: "2026-10-20T13:30:00.000Z",
+        fin: "2026-10-20T14:15:00.000Z",
+      }),
+      "web"
+    );
+
+    expect(emailSpy).toHaveBeenCalledTimes(1);
+    expect(emailSpy).toHaveBeenCalledWith(
+      testEnv,
+      expect.objectContaining({
+        to: testEnv.GOOGLE_CALENDAR_ID,
+        referencia: reserva.referencia,
+        acudienteNombre: "Ana Perez",
+        menorNombre: "Sofia Perez",
+      })
+    );
+  });
+
+  it("confirms the reservation even if the confirmation email fails to send", async () => {
+    vi.spyOn(calendar, "createEvent").mockResolvedValue({ id: "gcal-reserva-email-fail" });
+    vi.spyOn(email, "sendBookingConfirmation").mockRejectedValue(new Error("resend caido"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const reserva = await crearReserva(
+      testEnv,
+      input({
+        inicio: "2026-10-23T13:30:00.000Z",
+        fin: "2026-10-23T14:15:00.000Z",
+      }),
+      "web"
+    );
+
+    expect(reserva.estado).toBe("CONFIRMADA");
+    expect(reserva.gcalEventId).toBe("gcal-reserva-email-fail");
   });
 });

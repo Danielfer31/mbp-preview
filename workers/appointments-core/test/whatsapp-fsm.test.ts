@@ -41,11 +41,65 @@ async function insertLinkedReservation(
     .run();
 }
 
+async function insertUnlinkedReservation(
+  id: string,
+  reference: string,
+  start: string
+): Promise<void> {
+  await testEnv.APPTS_DB
+    .prepare(
+      `INSERT INTO reservas (
+        id, referencia, profesional_id, servicio_id, inicio, fin, estado,
+        acudiente_nombre, menor_nombre, purgar_en, gcal_event_id, canal, creada_en
+      ) VALUES (?, ?, 1, 1, ?, ?, 'CONFIRMADA', ?, ?, ?, ?, 'web', ?)`
+    )
+    .bind(
+      id,
+      reference,
+      start,
+      new Date(Date.parse(start) + 45 * 60_000).toISOString(),
+      "Ana Perez",
+      "Sofia Perez",
+      "2027-01-01T00:00:00.000Z",
+      `gcal-${id}`,
+      "2026-12-01T00:00:00.000Z"
+    )
+    .run();
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 beforeEach(() => {
   vi.restoreAllMocks();
 });
 
 describe("FSM administrativa de WhatsApp", () => {
+  it("replies with the booking details (service, time, reference) when linking a web reservation", async () => {
+    await insertUnlinkedReservation("wa-reserva-link", "REF-LINK-1", "2026-12-18T13:30:00.000Z");
+    const token = "handoff-token-link-1";
+    await testEnv.APPTS_KV.put(`handoff:${await sha256Hex(token)}`, "wa-reserva-link");
+
+    const response = await procesarMensaje(testEnv, "+573005551234", {
+      id: "wamid-vincular",
+      type: "text",
+      text: `VINCULAR:${token}`,
+    });
+
+    expect(response[0]?.text).toContain("Consulta Pediatrica General");
+    expect(response[0]?.text).toContain("REF-LINK-1");
+    expect(response[0]?.text).toMatch(/MIS_CITAS/);
+
+    const row = await testEnv.APPTS_DB
+      .prepare("SELECT contacto_hmac FROM reservas WHERE id = ?")
+      .bind("wa-reserva-link")
+      .first<{ contacto_hmac: string | null }>();
+    expect(row?.contacto_hmac).toBeTruthy();
+  });
+
+
   it("does not allow one WhatsApp number to cancel another number's reservation", async () => {
     const owner = await protegerContacto(
       "+573001234567",
