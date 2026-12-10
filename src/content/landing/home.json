@@ -241,8 +241,8 @@
     "body": "Elige un servicio y un horario disponible. La confirmación se realiza de forma segura y solo con datos administrativos.",
     "notice": "No envíe información clínica por este canal. Ante una emergencia, diríjase al servicio de urgencias más cercano.",
     "image": {
-      "src": "/assets/doctora/doctora-08.webp",
-      "alt": "La Dra. María Bernarda Pacheco sentada en un taburete de madera, sonriendo"
+      "src": "/assets/contact-us.webp",
+      "alt": "Mano de un bebé con manga lila sobre una manta tejida."
     },
     "cta": {
       "label": "Escribir por WhatsApp",
